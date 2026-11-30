@@ -1,5 +1,5 @@
 {
-  "generiert": "2026-11-30T03:06:46.611Z",
+  "generiert": "2026-11-30T21:14:21.902Z",
   "events": [
     {
       "datum": "03.12.2026",
@@ -56,6 +56,12 @@
       "notizen": [],
       "abwesend": null,
       "endzeit": "12:30 Uhr",
+      "disposition": [
+        "10:00 Roland Böer – Konzert für Klavier und Orchester Nr.3 (Sz 119, BB 127) (Bearbeitung für Kammerorchester) (Bartók) – dazu: Sergi Pacheco Portalés",
+        "11:15 — Pause —",
+        "11:35 Roland Böer – „Gotcha“ (Uraufführung) (Yin)",
+        "12:02 Roland Böer – „bitte lächeln!“ (Uraufführung) (Zaczek)"
+      ],
       "_eventId": "37q57vjk490g76vrnb4cjbnt5c@google.com",
       "_titel": "13/14 OA"
     },
@@ -73,6 +79,12 @@
       "notizen": [],
       "abwesend": null,
       "endzeit": "19:30 Uhr",
+      "disposition": [
+        "17:00 Roland Böer – Konzert für Violoncello und Orchester (1966) (Ligeti) – dazu: Clara Eglhuber",
+        "17:58 Roland Böer – Kammermusik Nr. 3, op. 36 Nr. 2 (Cellokonzert) (Hindemith) (Teil 1) – dazu: Oliwia Meiser",
+        "18:20 — Pause —",
+        "18:40 Roland Böer – Kammermusik Nr. 3, op. 36 Nr. 2 (Cellokonzert) (Hindemith) (Teil 2) – dazu: Oliwia Meiser"
+      ],
       "_eventId": "6moe5gurcjoasd05h99n9ugjm1@google.com",
       "_titel": "13/14 OA"
     },
@@ -90,6 +102,12 @@
       "notizen": [],
       "abwesend": null,
       "endzeit": "12:30 Uhr",
+      "disposition": [
+        "10:00 Roland Böer – Konzert für Klavier und Orchester Nr.3 (Sz 119, BB 127) (Bearbeitung für Kammerorchester) (Bartók) – dazu: Sergi Pacheco Portalés",
+        "11:15 — Pause —",
+        "11:35 Roland Böer – „Gotcha“ (Uraufführung) (Yin)",
+        "12:02 Roland Böer – „bitte lächeln!“ (Uraufführung) (Zaczek)"
+      ],
       "_eventId": "1hbk7oud337uhb71lr6ke44bro@google.com",
       "_titel": "13/14 OA"
     },
@@ -107,6 +125,12 @@
       "notizen": [],
       "abwesend": null,
       "endzeit": "19:30 Uhr",
+      "disposition": [
+        "17:00 Roland Böer – Konzert für Violoncello und Orchester (1966) (Ligeti) – dazu: Clara Eglhuber",
+        "17:58 Roland Böer – Kammermusik Nr. 3, op. 36 Nr. 2 (Cellokonzert) (Hindemith) (Teil 1) – dazu: Oliwia Meiser",
+        "18:20 — Pause —",
+        "18:40 Roland Böer – Kammermusik Nr. 3, op. 36 Nr. 2 (Cellokonzert) (Hindemith) (Teil 2) – dazu: Oliwia Meiser"
+      ],
       "_eventId": "6o8uajhsg1sbtpn8dkjemo5sdk@google.com",
       "_titel": "13/14 OA"
     },
@@ -124,6 +148,14 @@
       "notizen": [],
       "abwesend": null,
       "endzeit": "12:30 Uhr",
+      "disposition": [
+        "10:00 Roland Böer – Konzert für Klavier und Orchester Nr.3 (Sz 119, BB 127) (Bearbeitung für Kammerorchester) (Bartók) – dazu: Sergi Pacheco Portalés",
+        "10:41 Roland Böer – „Gotcha“ (Uraufführung) (Yin)",
+        "10:57 Roland Böer – „bitte lächeln!“ (Uraufführung) (Zaczek)",
+        "11:15 — Pause —",
+        "11:35 Roland Böer – Konzert für Violoncello und Orchester (1966) (Ligeti) – dazu: Clara Eglhuber",
+        "11:58 Roland Böer – Kammermusik Nr. 3, op. 36 Nr. 2 (Cellokonzert) (Hindemith) – dazu: Oliwia Meiser"
+      ],
       "_eventId": "7lt47r8cae1r3b2rqur2ut7b8n@google.com",
       "_titel": "13/14 OA"
     },
@@ -141,23 +173,48 @@
       "notizen": [],
       "abwesend": null,
       "endzeit": "21:00 Uhr",
+      "disposition": [
+        "18:00 Roland Böer – Kammermusik Nr. 3, op. 36 Nr. 2 (Cellokonzert) (Hindemith) – dazu: Oliwia Meiser",
+        "18:39 Roland Böer – „Gotcha“ (Uraufführung) (Yin)",
+        "18:59 Roland Böer – Konzert für Violoncello und Orchester (1966) (Ligeti) – dazu: Clara Eglhuber",
+        "19:30 — Pause —",
+        "19:50 Roland Böer – „bitte lächeln!“ (Uraufführung) (Zaczek)",
+        "20:09 Roland Böer – Konzert für Klavier und Orchester Nr.3 (Sz 119, BB 127) (Bearbeitung für Kammerorchester) (Bartók) – dazu: Sergi Pacheco Portalés"
+      ],
       "_eventId": "5n4s3lg0ie154b6skv16m33pbj@google.com",
       "_titel": "13/14 OA"
     },
     {
       "datum": "10.12.2026",
       "uhrzeit": "10:00 Uhr",
+      "endzeit": "13:00 Uhr",
       "ort": "Forum",
       "konzertart": null,
       "marker": null,
-      "werke": [],
+      "werke": [
+        {
+          "pause": true
+        }
+      ],
       "solisten": [],
-      "ensemble": null,
+      "ensemble": "4. „bitte lächeln!“ (Uraufführung) (Zaczek) (ca. 10 Min.)",
       "leitung": [],
       "aufbauplan": null,
       "notizen": [],
+      "probenplan": [],
       "abwesend": null,
-      "endzeit": "13:00 Uhr",
+      "eintritt": [],
+      "disposition": [
+        "GP in der Reihenfolge des Konzertes:",
+        "1. Kammermusik Nr. 3, op. 36 Nr. 2 (Cellokonzert) (Hindemith) (ca. 20 Min.)",
+        "2. „Gotcha“ (Uraufführung) (Yin) (ca. 10 Min.)",
+        "— Pause —",
+        "3. Konzert für Violoncello und Orchester (1966) (Ligeti) (ca. 16 Min.)",
+        "4. „bitte lächeln!“ (Uraufführung) (Zaczek) (ca. 10 Min.)",
+        "5. Konzert für Klavier und Orchester Nr.3 (Sz 119, BB 127) (Bearbeitung für Kammerorchester) (Bartók) (ca. 26 Min.)",
+        "Reine Spielzeit: ca. 82 Min. (zzgl. 20 Min. Pause)",
+        "Konzertende: ca. 20:42 Uhr"
+      ],
       "_eventId": "4hhphkctcm5j8rosml40kkjvp2@google.com",
       "_titel": "13/14 GP"
     },
@@ -283,7 +340,9 @@
       ],
       "aufbauplan": null,
       "notizen": [],
-      "probenplan": [],
+      "probenplan": [
+        "* Konzertende ca. 20:42 Uhr"
+      ],
       "abwesend": null,
       "eintritt": [
         "Eintritt: 14 €, ermäßigt: 8 €",
@@ -436,7 +495,8 @@
       "notizen": [],
       "probenplan": [
         "*",
-        "Klavier: Uschik Choi (Hindemith), Rémi Geniet (Bartok), Chenyu Wan (Ligeti)"
+        "Klavier: Uschik Choi (Hindemith), Rémi Geniet (Bartok), Chenyu Wan (Ligeti)",
+        "* Konzertende ca. 20:42 Uhr"
       ],
       "abwesend": null,
       "eintritt": [
@@ -3996,7 +4056,12 @@
           "solisten": [
             {
               "instrument": "Fagott",
-              "name": "N.N",
+              "name": "Chris Buckley",
+              "zusatz": ""
+            },
+            {
+              "instrument": "Fagott",
+              "name": "Malte Wagener",
               "zusatz": ""
             }
           ]
@@ -4052,7 +4117,12 @@
       "solisten": [
         {
           "instrument": "Fagott",
-          "name": "N.N",
+          "name": "Chris Buckley",
+          "zusatz": ""
+        },
+        {
+          "instrument": "Fagott",
+          "name": "Malte Wagener",
           "zusatz": ""
         },
         {
