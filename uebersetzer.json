@@ -1,5 +1,5 @@
 {
-  "generiert": "2026-12-01T11:05:05.522Z",
+  "generiert": "2026-12-01T13:32:53.424Z",
   "events": [
     {
       "datum": "03.12.2026",
@@ -1033,24 +1033,7 @@
     },
     {
       "datum": "10.02.2027",
-      "uhrzeit": "16:00 Uhr",
-      "ort": "Laeiszhalle",
-      "konzertart": null,
-      "marker": null,
-      "werke": [],
-      "solisten": [],
-      "ensemble": null,
-      "leitung": [],
-      "aufbauplan": null,
-      "notizen": [],
-      "abwesend": null,
-      "endzeit": "18:00 Uhr",
-      "_eventId": "4j5foglrsb9higko97oa4jpk58@google.com",
-      "_titel": "Aufbau"
-    },
-    {
-      "datum": "10.02.2027",
-      "uhrzeit": "18:00 Uhr",
+      "uhrzeit": "17:00 Uhr",
       "ort": "Laeiszhalle",
       "konzertart": null,
       "marker": null,
@@ -1062,13 +1045,30 @@
       "notizen": [],
       "abwesend": null,
       "endzeit": "19:00 Uhr",
+      "_eventId": "4j5foglrsb9higko97oa4jpk58@google.com",
+      "_titel": "Aufbau"
+    },
+    {
+      "datum": "10.02.2027",
+      "uhrzeit": "19:00 Uhr",
+      "ort": "Laeiszhalle",
+      "konzertart": null,
+      "marker": null,
+      "werke": [],
+      "solisten": [],
+      "ensemble": null,
+      "leitung": [],
+      "aufbauplan": null,
+      "notizen": [],
+      "abwesend": null,
+      "endzeit": "20:00 Uhr",
       "_eventId": "43r6ltlevm05epp16irqdhap12@google.com",
       "_titel": "HSO 2 Anspielprobe "
     },
     {
       "datum": "10.02.2027",
-      "uhrzeit": "19:30 Uhr",
-      "endzeit": "21:30 Uhr",
+      "uhrzeit": "20:00 Uhr",
+      "endzeit": "22:00 Uhr",
       "ort": "Laeiszhalle",
       "konzertart": "Symphoniekonzert",
       "marker": "Vorstellung",
