@@ -1222,7 +1222,13 @@ async function springeZuTermin(){
     const q=new URLSearchParams(window.location.search);
     const pn=(q.get('p')||'').trim().toLowerCase(), t=(q.get('t')||'').trim(), z=(q.get('z')||'').trim();
     if(!pn||!/^\d{4}-\d{2}-\d{2}$/.test(t)) return;
-    const card=[...document.querySelectorAll('.proj-card[data-pname]')].find(c=>(c.dataset.pname||'').toLowerCase()===pn);
+    const karten=[...document.querySelectorAll('.proj-card[data-pname]')];
+    let card=karten.find(c=>(c.dataset.pname||'').toLowerCase()===pn);
+    // Fallback: Terminnamen wie „HSO 2 (1)“ oder „HSO 2 GP“ → Projekt „HSO 2“ (längster passender Projektname am Wortanfang)
+    if(!card){
+      card=karten.filter(c=>{const n=(c.dataset.pname||'').toLowerCase(); return n && (pn.startsWith(n+' ')||pn.startsWith(n+'('));})
+                 .sort((a,b)=>b.dataset.pname.length-a.dataset.pname.length)[0];
+    }
     if(!card) return;
     const cId=card.dataset.cid, sj=card.dataset.sj, br=!!card.dataset.br;
     const pName=card.dataset.pa.replace(/&#39;/g,"'").replace(/&quot;/g,'"');
