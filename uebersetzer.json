@@ -1,5 +1,5 @@
 {
-  "generiert": "2026-12-01T03:06:42.598Z",
+  "generiert": "2026-12-01T10:19:24.544Z",
   "events": [
     {
       "datum": "03.12.2026",
@@ -969,7 +969,7 @@
           "titel": "\"Romeo und Julia\" Fantasieouvertüre nach Shakespeare",
           "saetze": [],
           "dauer": "ca. 12 min",
-          "besetzung": "3.2.2.2-4.2.3.1-Pk+2, Hrf.-Str. (10.8.6.5.4)",
+          "besetzung": "3.3.2.2-4.2.3.1-Pk+2, Hrf.-Str. (10.8.6.5.4)",
           "urauffuehrung": false,
           "pause": false,
           "schlagwerkAnzahl": 2
@@ -1105,7 +1105,7 @@
           "titel": "\"Romeo und Julia\" Fantasieouvertüre nach Shakespeare",
           "saetze": [],
           "dauer": "ca. 12 min",
-          "besetzung": "3.2.2.2-4.2.3.1-Pk+2, Hrf.-Str. (10.8.6.5.4)",
+          "besetzung": "3.3.2.2-4.2.3.1-Pk+2, Hrf.-Str. (10.8.6.5.4)",
           "urauffuehrung": false,
           "pause": false,
           "schlagwerkAnzahl": 2
@@ -1148,7 +1148,7 @@
       "ensemble": "Symphonieorchester der HfMT",
       "leitung": [
         {
-          "name": "Xin Yuan (Schnittke), Sukjong Kim (Tchaikovsky), Chenyu Wan (Prologue, Somewhere, Scherzo), Uschik Choi (Mambo, Cha-Cha, Meeting Scene), Miquel Bosch Roca (Cool Fugue, Rumble, Finale) (Kursleitung: Markus L. Frank)",
+          "name": "Xin Yuan (Schnittke), Sukjong Kim (Tchaikovsky), Chenyu Wan (Prologue, Somewhere, Scherzo), Uschik Choi (Mambo, Cha-Cha, Meeting Scene), Miquel Bosch Roca (Cool Fugue, Rumble, Finale) (Kursleitung: Markus Frank)",
           "werk": "",
           "klasse": ""
         }
@@ -1400,7 +1400,7 @@
           "titel": "Arbeitstitel (Uraufführung)",
           "saetze": [],
           "dauer": "ca. 10 min",
-          "besetzung": "2.2.2.2-4.2.3.1-Pk+1-Str. (8.6.5.4.3)",
+          "besetzung": "2.2.2.2-2.2.0.0-Pk+1-Str. (8.6.5.4.3)",
           "urauffuehrung": false,
           "pause": false
         },
@@ -1410,18 +1410,18 @@
           "titel": "Konzert für Klavier und Orchester a-Moll op. 54",
           "saetze": [
             "Allegro affettuoso",
-            "Intermezzo. Andantino grazioso",
+            "Andantino grazioso",
             "Allegro vivace"
           ],
-          "dauer": "ca. 31 min",
-          "besetzung": "2.2.2.2-4.2.3.0-Pk-Str. (8.6.5.4.3)",
+          "dauer": "ca. 30 min",
+          "besetzung": "2.2.2.2-2.2.0.0-Pk, Klavier solo-Str. (8.6.5.4.3)",
           "urauffuehrung": false,
           "pause": false,
           "solisten": [
             {
               "instrument": "Klavier",
-              "name": "N.N",
-              "zusatz": ""
+              "name": "",
+              "zusatz": "offen"
             }
           ],
           "schlagwerkAnzahl": 0
@@ -1449,14 +1449,14 @@
       "solisten": [
         {
           "instrument": "Klavier",
-          "name": "N.N",
-          "zusatz": ""
+          "name": "",
+          "zusatz": "offen"
         }
       ],
       "ensemble": "Symphoniker Hamburg",
       "leitung": [
         {
-          "name": "Sukjong Kim (UA, Konzert); Jacob Gröper (Schubert) (Kursleitung: Sylvain Cambreling)",
+          "name": "Sukjong Kim (UA, Konzert), Jacob Gröper (Schubert) (Kursleitung: Sylvain Cambreling)",
           "werk": "",
           "klasse": ""
         }
@@ -1465,7 +1465,7 @@
       "notizen": [],
       "probenplan": [
         "*",
-        "Klavier: Rémi Geniet (Schumann); Philine Lembeck, Uschik Choi, Chenyu Wan, Doğa Çetin, Yuan Xin, Miquel Bosch Roca (Schubert)"
+        "Klavier: Rémi Geniet (Schumann); Philine Lembeck, Uschik Choi, Chenyu Wan, Doğa Çetin, Xin Yuan, Miquel Bosch Roca (Schubert)"
       ],
       "abwesend": null,
       "eintritt": [
