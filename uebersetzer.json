@@ -1,5 +1,5 @@
 {
-  "generiert": "2026-12-01T10:19:24.544Z",
+  "generiert": "2026-12-01T11:05:05.522Z",
   "events": [
     {
       "datum": "03.12.2026",
@@ -4154,20 +4154,22 @@
       "probenplan": [
         "Probenplan:",
         "Probendisposition:",
-        "14:15 Uschik Choi – Konzert für Fagott und Orchester B-Dur, KV 191 (1774) (Mozart)",
-        "14:55 Philine Lembeck – Konzert für Horn und Orchester Nr. 4 Es-Dur KV 495 (Mozart) (Teil 1)",
-        "15:35 — Pause —",
-        "15:55 Philine Lembeck – Konzert für Horn und Orchester Nr. 4 Es-Dur KV 495 (Mozart) (Teil 2)",
-        "16:04 Rémi Geniet – Konzert für Flöte und Orchester G-Dur KV 313 (285c) (Mozart)"
+        "14:15 Fagott 1 (Uschik Choi) – Mozart Fagottkonzert KV 191",
+        "14:45 Fagott 2 – Mozart Fagottkonzert KV 191",
+        "15:15 Horn (Philine Lembeck) – Mozart Hornkonzert Nr. 4 KV 495",
+        "15:45 Pause",
+        "16:05 Flöte 1 (Rémi Geniet) – Mozart Flötenkonzert G-Dur KV 313",
+        "16:35 Flöte 2 – Mozart Flötenkonzert G-Dur KV 313"
       ],
       "abwesend": null,
       "eintritt": [],
       "disposition": [
-        "14:15 Uschik Choi – Konzert für Fagott und Orchester B-Dur, KV 191 (1774) (Mozart)",
-        "14:55 Philine Lembeck – Konzert für Horn und Orchester Nr. 4 Es-Dur KV 495 (Mozart) (Teil 1)",
-        "15:35 — Pause —",
-        "15:55 Philine Lembeck – Konzert für Horn und Orchester Nr. 4 Es-Dur KV 495 (Mozart) (Teil 2)",
-        "16:04 Rémi Geniet – Konzert für Flöte und Orchester G-Dur KV 313 (285c) (Mozart)"
+        "14:15 Fagott 1 (Uschik Choi) – Mozart Fagottkonzert KV 191",
+        "14:45 Fagott 2 – Mozart Fagottkonzert KV 191",
+        "15:15 Horn (Philine Lembeck) – Mozart Hornkonzert Nr. 4 KV 495",
+        "15:45 Pause",
+        "16:05 Flöte 1 (Rémi Geniet) – Mozart Flötenkonzert G-Dur KV 313",
+        "16:35 Flöte 2 – Mozart Flötenkonzert G-Dur KV 313"
       ],
       "_eventId": "15apmiqmrd1n7rli0123e8kfk5@google.com",
       "_titel": "HSO Blattspiel"
