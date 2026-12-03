@@ -829,7 +829,7 @@ async function ladeUeEvents(projektName, sj){
     const werke = (ev.werke||[]);
     const leitung = ev.leitung||[];
     const tp = datAnzeige.split('.');
-    const tabLabel = wt+' '+String(tp[0]||'?').padStart(2,'0')+'.'+String(tp[1]||'?').padStart(2,'0')+'.';
+    const tabLabel = wt+'., '+String(tp[0]||'?').padStart(2,'0')+'.'+String(tp[1]||'?').padStart(2,'0')+'.';
     const ppAlle=ev.probenplan||[]; const _di=ppAlle.findIndex(function(z){return /^Probendisposition:\s*$/i.test(String(z).trim());});
     const ppRoh=_di<0?ppAlle:ppAlle.slice(0,_di);
     const dispo=(ev.disposition&&ev.disposition.length)?ev.disposition:(_di<0?[]:ppAlle.slice(_di+1).filter(function(z){return String(z).trim();}));
@@ -964,7 +964,7 @@ async function toggleStd(cId,docId,projektName,sj){
       const dEl=document.getElementById(cId+'-dispo'), dTab=document.getElementById(cId+'-dtab');
       if(dEl&&dEv.length){
         if(dTab) dTab.style.display='';
-        const dLab=function(ev){return ev.tabLabel+(ev.uhrzeit?' '+String(ev.uhrzeit).replace(/\s*Uhr\s*$/,''):'');};
+        const dLab=function(ev){return ev.tabLabel+(ev.uhrzeit?', '+String(ev.uhrzeit).replace(/\s*Uhr\s*$/,''):'');};
         const dt=dEv.map(function(ev,i){return `<button class="event-tab ${i===0?'active':''}" onclick="showEvTabIn(event,'${cId}-dispo',${i})">${esc(dLab(ev))}</button>`;}).join('');
         const ds=dEv.map(function(ev,i){return `<div class="event-section ${i===0?'active':''}" id="${cId}-dispo-ev-${i}"><div class="event-kopf">${esc(ev.kopf)}</div>${ev.abw?textBlock('Abwesend',[ev.abw],true):''}${(ev.dispo&&ev.dispo.length)?textBlock(ev.abw?'Probendisposition':'',ev.dispo,true,dispoZeile):''}</div>`;}).join('');
         dEl.innerHTML=`<div class="event-tabs-wrap"><div class="event-tabs">${dt}</div></div><div class="event-sections">${ds}</div>`;
