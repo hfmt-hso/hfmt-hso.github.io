@@ -1,5 +1,5 @@
 {
-  "generiert": "2026-12-03T03:07:15.409Z",
+  "generiert": "2026-12-03T13:48:07.760Z",
   "events": [
     {
       "datum": "03.12.2026",
@@ -162,6 +162,7 @@
     {
       "datum": "09.12.2026",
       "uhrzeit": "18:00 Uhr",
+      "endzeit": "21:00 Uhr",
       "ort": "Forum",
       "konzertart": null,
       "marker": null,
@@ -171,8 +172,17 @@
       "leitung": [],
       "aufbauplan": null,
       "notizen": [],
-      "abwesend": null,
-      "endzeit": "21:00 Uhr",
+      "probenplan": [
+        "Probendisposition:",
+        "18:00 Roland Böer – Kammermusik Nr. 3, op. 36 Nr. 2 (Cellokonzert) (Hindemith) – dazu: Oliwia Meiser",
+        "18:39 Roland Böer – „Gotcha“ (Uraufführung) (Yin)",
+        "18:59 Roland Böer – Konzert für Violoncello und Orchester (1966) (Ligeti) – dazu: Clara Eglhuber",
+        "19:30 — Pause —",
+        "19:50 Roland Böer – „bitte lächeln!“ (Uraufführung) (Zaczek)",
+        "20:09 Roland Böer – Konzert für Klavier und Orchester Nr.3 (Sz 119, BB 127) (Bearbeitung für Kammerorchester) (Bartók) – dazu: Sergi Pacheco Portalés"
+      ],
+      "abwesend": "Horn (Pei Yin Xu) – Ersatz ist anwesend",
+      "eintritt": [],
       "disposition": [
         "18:00 Roland Böer – Kammermusik Nr. 3, op. 36 Nr. 2 (Cellokonzert) (Hindemith) – dazu: Oliwia Meiser",
         "18:39 Roland Böer – „Gotcha“ (Uraufführung) (Yin)",
@@ -4659,6 +4669,7 @@
     {
       "datum": "04.12.2026",
       "uhrzeit": "14:00 Uhr",
+      "endzeit": "16:30 Uhr",
       "ort": "Forum",
       "konzertart": null,
       "marker": null,
@@ -4668,8 +4679,9 @@
       "leitung": [],
       "aufbauplan": null,
       "notizen": [],
-      "abwesend": null,
-      "endzeit": "16:30 Uhr",
+      "probenplan": [],
+      "abwesend": "Horn (Pei Yin Xu) – Ersatz ist anwesend",
+      "eintritt": [],
       "_eventId": "7jahtl2q8fmp6fmiq20lecgu7q@google.com",
       "_titel": "13/14 OA"
     },
