@@ -290,7 +290,10 @@ function besAutoSoll(pr){
   return best?best.join('.'):'';
 }
 var BES_G=['Vl. 1','Vl. 2','Vla.','Vc.','Kb.'], BES_PL=['geplant','angefragt','bestätigt'];
+// Mehrere Instrumente in einem Eintrag (z. B. "Chorleitung, Cello"): erstes Streicherinstrument
+function strInst(s){ var a=String(s||'').split(/[,;\/]/); for(var k=0;k<a.length;k++){ var x=a[k].trim(); if(x==='Violoncello') x='Cello'; if(['Violine','Viola','Cello','Kontrabass'].indexOf(x)>=0) return x; } return ''; }
 function besGr(pos, ins){
+  ins=strInst(ins)||ins;
   pos=String(pos||'').trim();
   if(/^Vl\.?\s*1/i.test(pos)) return 'Vl. 1'; if(/^Vl\.?\s*2/i.test(pos)) return 'Vl. 2';
   if(/^Vla/i.test(pos)) return 'Vla.'; if(/^Vc/i.test(pos)) return 'Vc.'; if(/^Kb/i.test(pos)) return 'Kb.';
@@ -303,7 +306,7 @@ function besetzung(j){
   PN.forEach(function(n,i){
     var c={'Vl. 1':0,'Vl. 2':0,'Vla.':0,'Vc.':0,'Kb.':0,'?':0};
     (j.personen||[]).forEach(function(p){
-      if(p.g!=='Streicher') return;
+      if(p.g!=='Streicher'&&!strInst(p.i)) return;
       var x=String((p.p||[])[i]||''); if(!x) return;
       var st=x.split(' · ')[0].trim().toLowerCase(); if(BES_PL.indexOf(st)<0) return;
       var g=besGr(x.indexOf(' · ')>=0 ? x.slice(x.indexOf(' · ')+3) : '', p.i); if(g in c) c[g]++;
