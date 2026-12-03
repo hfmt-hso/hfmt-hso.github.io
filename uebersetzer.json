@@ -1,5 +1,5 @@
 {
-  "generiert": "2026-12-02T03:08:27.755Z",
+  "generiert": "2026-12-03T03:07:15.409Z",
   "events": [
     {
       "datum": "03.12.2026",
@@ -3990,47 +3990,6 @@
       "eintritt": [],
       "_eventId": "9abj4n89vkv9p2qsdoe0ls5nmc@google.com",
       "_titel": "HSO 4 (2)"
-    },
-    {
-      "datum": "02.12.2026",
-      "uhrzeit": "14:15 Uhr",
-      "endzeit": "17:00 Uhr",
-      "ort": "Forum",
-      "konzertart": null,
-      "marker": "Blattspiel",
-      "werke": [
-        {
-          "komponist": "Ludwig van Beethoven",
-          "lebensdaten": "1770–1827",
-          "titel": "Sinfonie Nr. 5 op. 67 c-Moll",
-          "saetze": [
-            "Allegro con brio",
-            "Andante con moto",
-            "Scherzo. Allegro",
-            "Allegro"
-          ],
-          "dauer": "ca. 31 min",
-          "besetzung": "3.2.2.3-2.2.3.0-Pk-Str. (10.8.6.5.4)",
-          "urauffuehrung": false,
-          "pause": false
-        }
-      ],
-      "solisten": [],
-      "ensemble": null,
-      "leitung": [
-        {
-          "name": "An Hoon Song | Doğa Çetin, Philine Lembeck (1, 2), Miquel Bosch Roca, Sukjong Kim (3, 4)",
-          "werk": "",
-          "klasse": ""
-        }
-      ],
-      "aufbauplan": null,
-      "notizen": [],
-      "probenplan": [],
-      "abwesend": null,
-      "eintritt": [],
-      "_eventId": "5f3b3vu21dcb5at8vtk6n93efc@google.com",
-      "_titel": "HSO Blattspiel"
     },
     {
       "datum": "09.12.2026",
