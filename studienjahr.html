@@ -100,7 +100,7 @@ td.n{cursor:pointer;text-decoration:underline dotted var(--ink3);text-underline-
 #kkBox input{width:100%}
 #kkBox input.ok{border-color:var(--green);background:#f1faf4}#kkBox input.err{border-color:var(--red);background:var(--red-bg)}
 .kkP{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px}.kkP:last-child{border-bottom:0}
-@media(max-width:700px){#kk{display:none!important}}
+@media(max-width:700px){#kk{display:none!important}.hk{display:none}}
 .pr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pn{font-size:12px;font-weight:700;color:var(--ink3);min-width:64px}
 </style>
 </head>
@@ -151,6 +151,7 @@ td.n{cursor:pointer;text-decoration:underline dotted var(--ink3);text-underline-
     <div style="min-width:0"><button class="linkbtn" id="kopBtn" type="button" style="font-size:12px;color:var(--ink3);padding:6px 0">Auswahl kopieren</button></div>
   </div>
   <div id="projWahl" class="chips" style="margin:0 0 8px"></div>
+  <p class="msg hk" style="margin:0 0 8px;color:var(--ink)"><b>Tipp:</b> Ein Klick auf einen Namen öffnet die Kontaktkarte. Dort können Sie E-Mail, Abschluss und LehrerIn direkt ändern.</p>
   <div class="tw"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
   <div id="ansicht" style="display:none"><button type="button" class="btn" id="ansL">Liste</button><button type="button" class="btn" id="ansK">Karten</button></div>
   <div id="cards"></div>
