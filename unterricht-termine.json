@@ -1,38 +1,6 @@
 {
-  "generiert": "2026-12-03T15:16:32.549Z",
+  "generiert": "2026-12-04T03:09:47.610Z",
   "data": [
-    {
-      "id": "UT_20261127_31",
-      "datum": "26.11.2026",
-      "projekt": "Einzelunterricht Song",
-      "marker": "Einzelunterricht",
-      "dozent": "Song",
-      "uhrzeit": "14:30",
-      "ort": "Blau 206",
-      "slots": [
-        {
-          "slotId": "s_0",
-          "uhrzeit": "14:30"
-        },
-        {
-          "slotId": "s_1",
-          "uhrzeit": "15:30"
-        },
-        {
-          "slotId": "s_2",
-          "uhrzeit": "16:30"
-        },
-        {
-          "slotId": "s_3",
-          "uhrzeit": "17:30"
-        },
-        {
-          "slotId": "s_4",
-          "uhrzeit": "18:30"
-        }
-      ],
-      "notizen": ""
-    },
     {
       "id": "UT_20261130_32",
       "datum": "30.11.2026",
@@ -323,7 +291,7 @@
       "notizen": "",
       "verschobenAm": "2026-11-13",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Fri Dec 11 2026 13:00:00 GMT+0100 (Mitteleuropäische Normalzeit)"
+      "verschobenAlt": "Fri Dec 11 2026 13:00:00 GMT+0100 (Central European Standard Time)"
     },
     {
       "id": "UT_20261211_40",
@@ -784,7 +752,7 @@
       "notizen": "",
       "verschobenAm": "2026-11-15",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Tue Jan 20 2026 09:00:00 GMT+0100 (Mitteleuropäische Normalzeit)"
+      "verschobenAlt": "Tue Jan 20 2026 09:00:00 GMT+0100 (Central European Standard Time)"
     },
     {
       "id": "UT_20270120_1",
@@ -1074,7 +1042,7 @@
         }
       ],
       "notizen": "",
-      "verschobenAm": "2026-12-03",
+      "verschobenAm": "2026-12-04",
       "verschobenArt": "zeit",
       "verschobenAlt": "Di 02.02., 15:30"
     },
@@ -1197,7 +1165,7 @@
         }
       ],
       "notizen": "",
-      "verschobenAm": "2026-12-03",
+      "verschobenAm": "2026-12-04",
       "verschobenArt": "zeit",
       "verschobenAlt": "Fr 05.02., 14:30"
     },
