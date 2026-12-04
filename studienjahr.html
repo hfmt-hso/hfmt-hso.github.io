@@ -444,7 +444,7 @@ $('projWahl').addEventListener('change', function(){
   zeichnen();
 });
 function kopfBauen(){
-  $('thead').innerHTML = '<tr><th class="n">Name</th><th>Instr.</th><th>Abschluss</th><th>LehrerIn</th><th>E-Mail</th><th>FS</th><th>Status</th><th title="Projekte gesamt">Gesamt</th><th title="Befreiung bis">Befreit bis</th>' +
+  $('thead').innerHTML = '<tr><th class="n">Name</th><th>Instr.</th><th>FS</th><th>Status</th><th title="Projekte gesamt">Gesamt</th><th title="Befreiung bis">Befreit bis</th>' +
     projIdxM().map(function(i){ var p=S.d.projekte[i]; return '<th class="pj" title="'+esc(p)+'">'+esc(projKurz(p))+((S.bes||{})[i]||'')+'</th>'; }).join('') + '</tr>';
 }
 function projKurz(n){ return String(n).replace(/^\d\d_\d\d_/,'').replace(/_/g,' '); }
@@ -502,10 +502,7 @@ function zeichnen(){
   if(MOBIL.matches){ var an=ansicht(); $('ansL').className='btn'+(an==='liste'?' on':''); $('ansK').className='btn'+(an==='karten'?' on':''); $('tbody').innerHTML=''; $('cards').innerHTML = l.map(an==='liste' ? zeile : karte).join(''); return; }
   $('cards').innerHTML='';
   $('tbody').innerHTML = l.map(function(p){
-    return '<tr><td class="n" title="'+esc(p.n)+'">'+esc(p.n)+'</td><td class="i" title="'+esc(p.i)+'">'+esc(p.i)+'</td>'+
-      '<td><input data-z="'+p.z+'" data-n="'+esc(p.n)+'" data-f="Abschluss" list="dlAbs" value="'+esc(p.a)+'"></td>'+
-      '<td><input data-z="'+p.z+'" data-n="'+esc(p.n)+'" data-f="LehrerIn" list="dlLehr" value="'+esc(p.l)+'"></td>'+
-      '<td><input data-z="'+p.z+'" data-n="'+esc(p.n)+'" data-f="E-Mail" type="email" value="'+esc(p.e)+'"></td>'+
+    return '<tr data-z="'+p.z+'"><td class="n" title="'+esc(p.n)+' (Klick: Kontaktkarte)">'+esc(p.n)+'</td><td class="i" title="'+esc(p.i)+'">'+esc(p.i)+'</td>'+
       '<td>'+esc(p.f)+'</td><td class="s" title="'+esc(p.s)+'">'+esc(p.s)+'</td><td class="g">'+esc(p.t||'')+'</td><td class="b">'+esc(p.b||'')+'</td>'+
       PI.map(function(i){ return '<td class="p">'+pill(p.p[i])+'</td>'; }).join('')+'</tr>';
   }).join('');
@@ -551,7 +548,7 @@ function kartenOeffnen(z){
 function kartenSchliessen(){ if($('kk').className!=='auf') return; $('kk').className=''; $('kkInh').innerHTML=''; if(S.d) zeichnen(); }
 $('tbody').addEventListener('click', function(ev){
   var td=ev.target.closest('td.n'); if(!td) return;
-  var tr=td.parentNode, inp=tr.querySelector('input[data-z]'); if(inp) kartenOeffnen(inp.dataset.z);
+  kartenOeffnen(td.parentNode.getAttribute('data-z'));
 });
 $('kkX').onclick=kartenSchliessen;
 $('kk').addEventListener('mousedown', function(ev){ if(ev.target===$('kk')) kartenSchliessen(); });
