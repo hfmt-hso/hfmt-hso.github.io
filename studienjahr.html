@@ -535,7 +535,7 @@ function kartenBauen(p){
   var pr=projIdxM().map(function(i){ var x=p.p[i]; return x ? '<div class="kkP"><span>'+esc(projKurz(S.d.projekte[i]))+'</span>'+pill(x)+'</div>' : ''; }).join('');
   var g=[['Instrument',p.i],['Status',p.s],['Fachsemester',p.f],['Projekte gesamt',p.t],['Befreit bis',p.b]].filter(function(x){ return x[1]!==undefined && x[1]!==null && String(x[1])!==''; })
     .map(function(x){ return '<span>'+x[0]+'</span><span>'+esc(x[1])+'</span>'; }).join('');
-  return '<h2>'+esc(p.n)+'</h2><div class="kkSub">'+esc([p.g,p.i].filter(Boolean).join(' · '))+'</div>'+
+  return '<h2>'+esc(p.n)+'</h2><div class="kkSub">'+esc([p.g,p.i].filter(function(x,k,a){ return x && a.indexOf(x)===k; }).join(' · '))+'</div>'+
     (g?'<div class="kkG">'+g+'</div>':'')+
     '<h3>Angaben ändern</h3>'+
     '<label>E-Mail</label><input'+at+' data-f="E-Mail" type="email" value="'+esc(p.e)+'">'+
