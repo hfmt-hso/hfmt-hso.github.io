@@ -1,9 +1,10 @@
 {
-  "generiert": "2026-12-04T03:09:40.108Z",
+  "generiert": "2026-12-04T08:31:48.447Z",
   "events": [
     {
       "datum": "04.12.2026",
       "uhrzeit": "10:00 Uhr",
+      "endzeit": "12:30 Uhr",
       "ort": "Forum",
       "konzertart": null,
       "marker": null,
@@ -13,8 +14,14 @@
       "leitung": [],
       "aufbauplan": null,
       "notizen": [],
-      "abwesend": null,
-      "endzeit": "12:30 Uhr",
+      "probenplan": [
+        "Probendisposition:",
+        "10:00 Ligeti",
+        "11:15 — Pause —",
+        "11:30 Bartok"
+      ],
+      "abwesend": "Tenorposaune (Zichong Wang)",
+      "eintritt": [],
       "disposition": [
         "10:00 Ligeti",
         "11:15 — Pause —",
