@@ -1,5 +1,5 @@
 {
-  "generiert": "2026-12-04T03:09:47.610Z",
+  "generiert": "2026-12-04T08:31:53.988Z",
   "data": [
     {
       "id": "UT_20261130_32",
@@ -291,7 +291,7 @@
       "notizen": "",
       "verschobenAm": "2026-11-13",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Fri Dec 11 2026 13:00:00 GMT+0100 (Central European Standard Time)"
+      "verschobenAlt": "Fri Dec 11 2026 13:00:00 GMT+0100 (Mitteleuropäische Normalzeit)"
     },
     {
       "id": "UT_20261211_40",
@@ -752,7 +752,7 @@
       "notizen": "",
       "verschobenAm": "2026-11-15",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Tue Jan 20 2026 09:00:00 GMT+0100 (Central European Standard Time)"
+      "verschobenAlt": "Tue Jan 20 2026 09:00:00 GMT+0100 (Mitteleuropäische Normalzeit)"
     },
     {
       "id": "UT_20270120_1",
