@@ -1,30 +1,6 @@
 {
-  "generiert": "2026-12-03T15:16:28.129Z",
+  "generiert": "2026-12-04T03:09:40.108Z",
   "events": [
-    {
-      "datum": "03.12.2026",
-      "uhrzeit": "10:00 Uhr",
-      "ort": "Forum",
-      "konzertart": null,
-      "marker": null,
-      "werke": [],
-      "solisten": [],
-      "ensemble": null,
-      "leitung": [],
-      "aufbauplan": null,
-      "notizen": [],
-      "abwesend": null,
-      "endzeit": "12:30 Uhr",
-      "disposition": [
-        "10:00 Rémi – Ligeti",
-        "10:50 Uschik – Bartok",
-        "11:07 — Pause —",
-        "11:22 Uschik – Bartok",
-        "11:55 Philine – Hindemith"
-      ],
-      "_eventId": "0to28hmpc2773gvjcaua1tu2us@google.com",
-      "_titel": "13/14 OA"
-    },
     {
       "datum": "04.12.2026",
       "uhrzeit": "10:00 Uhr",
@@ -4639,37 +4615,6 @@
       "endzeit": "17:00 Uhr",
       "_eventId": "2ug097ita11g2453u3e0q4q0k1@google.com",
       "_titel": "HSO Blattspiel"
-    },
-    {
-      "datum": "03.12.2026",
-      "uhrzeit": "14:00 Uhr",
-      "endzeit": "16:30 Uhr",
-      "ort": "Forum",
-      "konzertart": null,
-      "marker": null,
-      "werke": [],
-      "solisten": [],
-      "ensemble": null,
-      "leitung": [],
-      "aufbauplan": null,
-      "notizen": [],
-      "probenplan": [
-        "Probendisposition:",
-        "14:00 Philine – Hindemith",
-        "14:15 Miquel – Zaczek",
-        "15:07 — Pause —",
-        "15:22 Doga – Yin"
-      ],
-      "abwesend": "Cello (Robert Schlotter)",
-      "eintritt": [],
-      "disposition": [
-        "14:00 Philine – Hindemith",
-        "14:15 Miquel – Zaczek",
-        "15:07 — Pause —",
-        "15:22 Doga – Yin"
-      ],
-      "_eventId": "2ne9b56hevg3vgorjccvpkq7sk@google.com",
-      "_titel": "13/14 OA"
     },
     {
       "datum": "04.12.2026",
