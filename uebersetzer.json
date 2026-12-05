@@ -1,35 +1,6 @@
 {
-  "generiert": "2026-12-04T09:19:26.727Z",
+  "generiert": "2026-12-05T03:07:37.472Z",
   "events": [
-    {
-      "datum": "04.12.2026",
-      "uhrzeit": "10:00 Uhr",
-      "endzeit": "12:30 Uhr",
-      "ort": "Forum",
-      "konzertart": null,
-      "marker": null,
-      "werke": [],
-      "solisten": [],
-      "ensemble": null,
-      "leitung": [],
-      "aufbauplan": null,
-      "notizen": [],
-      "probenplan": [
-        "Probendisposition:",
-        "10:00 Ligeti",
-        "11:15 — Pause —",
-        "11:30 Bartok"
-      ],
-      "abwesend": "Tenorposaune (Zichong Wang)",
-      "eintritt": [],
-      "disposition": [
-        "10:00 Ligeti",
-        "11:15 — Pause —",
-        "11:30 Bartok"
-      ],
-      "_eventId": "0osvh862v7c1pjfotsicvc4hgg@google.com",
-      "_titel": "13/14 OA"
-    },
     {
       "datum": "07.12.2026",
       "uhrzeit": "10:00 Uhr",
@@ -4622,39 +4593,6 @@
       "endzeit": "17:00 Uhr",
       "_eventId": "2ug097ita11g2453u3e0q4q0k1@google.com",
       "_titel": "HSO Blattspiel"
-    },
-    {
-      "datum": "04.12.2026",
-      "uhrzeit": "14:00 Uhr",
-      "endzeit": "16:30 Uhr",
-      "ort": "Forum",
-      "konzertart": null,
-      "marker": null,
-      "werke": [],
-      "solisten": [],
-      "ensemble": null,
-      "leitung": [],
-      "aufbauplan": null,
-      "notizen": [],
-      "probenplan": [
-        "Probendisposition:",
-        "14:00 Hindemith",
-        "14:45 — Pause —",
-        "15:00 Yin",
-        "15:40 — Pause —",
-        "15:50 Zazcek"
-      ],
-      "abwesend": "Horn (Pei Yin Xu) – Ersatz ist anwesend, Tenorposaune (Zichong Wang)",
-      "eintritt": [],
-      "disposition": [
-        "14:00 Hindemith",
-        "14:45 — Pause —",
-        "15:00 Yin",
-        "15:40 — Pause —",
-        "15:50 Zazcek"
-      ],
-      "_eventId": "7jahtl2q8fmp6fmiq20lecgu7q@google.com",
-      "_titel": "13/14 OA"
     },
     {
       "datum": "04.07.2027",
