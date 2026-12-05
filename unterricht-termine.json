@@ -1,5 +1,5 @@
 {
-  "generiert": "2026-12-04T09:19:30.699Z",
+  "generiert": "2026-12-05T03:07:41.896Z",
   "data": [
     {
       "id": "UT_20261130_32",
@@ -291,7 +291,7 @@
       "notizen": "",
       "verschobenAm": "2026-11-13",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Fri Dec 11 2026 13:00:00 GMT+0100 (Mitteleuropäische Normalzeit)"
+      "verschobenAlt": "Fri Dec 11 2026 13:00:00 GMT+0100 (Central European Standard Time)"
     },
     {
       "id": "UT_20261211_40",
@@ -752,7 +752,7 @@
       "notizen": "",
       "verschobenAm": "2026-11-15",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Tue Jan 20 2026 09:00:00 GMT+0100 (Mitteleuropäische Normalzeit)"
+      "verschobenAlt": "Tue Jan 20 2026 09:00:00 GMT+0100 (Central European Standard Time)"
     },
     {
       "id": "UT_20270120_1",
@@ -1042,7 +1042,7 @@
         }
       ],
       "notizen": "",
-      "verschobenAm": "2026-12-04",
+      "verschobenAm": "2026-12-05",
       "verschobenArt": "zeit",
       "verschobenAlt": "Di 02.02., 15:30"
     },
@@ -1165,7 +1165,7 @@
         }
       ],
       "notizen": "",
-      "verschobenAm": "2026-12-04",
+      "verschobenAm": "2026-12-05",
       "verschobenArt": "zeit",
       "verschobenAlt": "Fr 05.02., 14:30"
     },
