@@ -622,6 +622,7 @@ let _awEditId        = null;
 let _awAdminModus    = false; // Formular wird von Lehrenden für die eigene Abwesenheit genutzt
 let _awDaten         = [];
 let _awUebersicht    = [];
+let _awOeffentlich   = []; // öffentliche Liste (ohne Login): nur Name + Zeitraum, alles "abwesend"
 let _awAdminDaten    = null;
 let _awAdminFilter   = 'alle';
 let _awAdminSort     = 'datum'; // 'datum' (Standard) | 'person'
@@ -1127,8 +1128,24 @@ function renderTerminKartePublic(t) {
       </div>
       <div class="termin-status">${badge}</div>
     </div>
+    ${oeffentlicherAbwHinweis(t)}
     ${t.notizen ? `<div class="termin-notizen"><span class="termin-notizen-label">📝 Inhalt</span>${esc(t.notizen)}</div>` : ''}
   </div>`;
+}
+
+// Öffentliche Ansicht: nur Namen, immer als "abwesend" (kein Grund, keine Unterscheidung krank/beurlaubt)
+function oeffentlicherAbwHinweis(t) {
+  const namen = [];
+  (_awOeffentlich || []).filter(a => awUeberschneidet(a, t)).forEach(a => {
+    const n = String(a.name || '').trim();
+    if (n && namen.indexOf(n) < 0) namen.push(n);
+  });
+  return namen.length ? `<div class="termin-abw"><div>Abwesend: ${namen.map(esc).join(', ')}</div></div>` : '';
+}
+function holeAbwesenheitenOeffentlich() {
+  return fetch(WEBAPP_URL + '?' + new URLSearchParams({ action:'abwesenheitenOeffentlich' }))
+    .then(r => r.json())
+    .then(j => { if (!j.ok) throw new Error(j.error || 'Fehler'); return j.data; });
 }
 
 async function ladeStartTermine() {
@@ -1141,7 +1158,12 @@ async function ladeStartTermine() {
       el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📅</div>Noch keine Termine eingetragen.</div>';
       return;
     }
-    el.innerHTML = daten.filter(t => { const d = parseDate(t.datum); const h = new Date(); h.setHours(0,0,0,0); return !d || d >= h; }).map(renderTerminKartePublic).join('');
+    const heute = new Date(); heute.setHours(0,0,0,0);
+    const kommende = daten.filter(t => { const d = parseDate(t.datum); return !d || d >= heute; });
+    const zeichne = () => { el.innerHTML = kommende.map(renderTerminKartePublic).join(''); };
+    zeichne();
+    // Abwesenheiten nachladen (öffentlich, ohne Login) – schlägt das fehl, bleibt die Liste einfach ohne Hinweis
+    holeAbwesenheitenOeffentlich().then(a => { _awOeffentlich = a || []; if (_awOeffentlich.length) zeichne(); }).catch(() => {});
   } catch(e) {
     el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⚠️</div>Laden fehlgeschlagen.</div>';
   }
