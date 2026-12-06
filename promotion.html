@@ -29,7 +29,7 @@ button:disabled{opacity:.5;cursor:default}
 .bar select{width:auto;min-width:150px}
 .count{font-size:14px;color:#666}
 .list{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.hd,.it{display:grid;grid-template-columns:2fr 1.6fr 2.2fr 1.6fr;gap:12px;padding:10px 14px;align-items:start}
+.hd,.it{display:grid;grid-template-columns:1.2fr 2fr;gap:12px;padding:10px 14px;align-items:start}
 .hd{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#777;border-bottom:1px solid #e5e5ea;background:#fafafa}
 .it{border-bottom:1px solid #f0f0f3;cursor:pointer}
 .it:last-child{border-bottom:0}
@@ -39,19 +39,22 @@ button:disabled{opacity:.5;cursor:default}
 .it a{color:inherit;text-decoration:none}
 .empty{padding:24px;text-align:center;color:#777}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:flex-start;justify-content:center;padding:6vh 12px;overflow:auto;z-index:10}
-.card{background:#fff;border-radius:14px;max-width:520px;width:100%;padding:20px 22px;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+.card{background:#fff;border-radius:14px;max-width:640px;width:100%;padding:20px 22px;box-shadow:0 8px 30px rgba(0,0,0,.2)}
 .card h2{margin:0 0 2px;font-size:20px;font-weight:600}
 .card .sub{color:#666;margin-bottom:14px;font-size:15px}
 .kv{display:grid;grid-template-columns:90px 1fr auto;gap:6px 10px;align-items:baseline;margin:8px 0;font-size:15px}
 .kv .k{color:#777;font-size:13px}
 .kv a{color:#0b5fff;text-decoration:none;word-break:break-all}
 .kv .cp{padding:2px 9px;font-size:13px}
-.card .close{margin-top:14px;width:100%}
+.card .close{margin-top:16px;width:100%}
+.person{border-top:1px solid #eee;padding-top:10px;margin-top:12px}
+.person .pn{font-weight:600}
+.person .sub{margin-bottom:4px}
 @media(max-width:700px){
   .wrap{padding:10px}
   .hd{display:none}
   .it{grid-template-columns:1fr;gap:2px;padding:12px 14px}
-  .it .c2,.it .c3,.it .c4{font-size:14px;color:#555}
+  .it .c2{font-size:14px;color:#555}
 }
 </style>
 </head>
@@ -86,10 +89,9 @@ button:disabled{opacity:.5;cursor:default}
   </div>
   <div class="bar">
     <input id="q" type="search" class="grow" placeholder="Suchen: Ensemble, Ort, Name, E-Mail …" autocomplete="off">
-    <select id="rolle"><option value="">Alle Rollen</option></select>
   </div>
   <div class="list">
-    <div class="hd"><div>Name</div><div>Ensemble</div><div>E-Mail</div><div>Telefon</div></div>
+    <div class="hd"><div>Ensemble</div><div>Ansprechpersonen</div></div>
     <div id="items"></div>
   </div>
 </div>
@@ -198,28 +200,24 @@ button:disabled{opacity:.5;cursor:default}
     $('count').textContent = 'Lade …';
     api({ action: 'data', session: session.s }).then(function (res) {
       if (!res || !res.ok) { logout('Bitte neu anmelden.'); return; }
-      all = res.contacts.map(prepare);
-      fillRoles();
+      all = res.ensembles.map(prepare);
       render();
     }).catch(function () { $('count').textContent = 'Laden fehlgeschlagen'; });
   }
 
   function salutation(a) { return txt(a).replace(/^Sehr geehrte[r]?\s+/i, ''); }
-  function personName(c) {
-    var n = [c.titel, c.vorname, c.nachname].filter(Boolean).join(' ');
-    return n || c.funktion || '(ohne Namen)';
+  function personName(p) {
+    var n = [p.titel, p.vorname, p.nachname].filter(Boolean).join(' ');
+    return n || p.funktion || '(ohne Namen)';
   }
-  function prepare(c) {
-    c._name = personName(c);
-    c._hay = [c.ensemble, c.ort, c.rolle, c.titel, c.vorname, c.nachname, c.funktion, c.email, c.email2, c.telefon, c.strasse, c.plz].join(' ').toLowerCase();
-    return c;
-  }
-  function fillRoles() {
-    var set = {}; all.forEach(function (c) { if (c.rolle) set[c.rolle] = 1; });
-    var sel = $('rolle');
-    Object.keys(set).sort(function (a, b) { return a.localeCompare(b, 'de'); }).forEach(function (r) {
-      var o = document.createElement('option'); o.value = r; o.textContent = r; sel.appendChild(o);
+  function prepare(e) {
+    var parts = [e.ensemble, e.ort];
+    e.contacts.forEach(function (p) {
+      p._name = personName(p);
+      parts.push(p.rolle, p.titel, p.vorname, p.nachname, p.funktion, p.email, p.email2, p.telefon, p.strasse, p.plz);
     });
+    e._hay = parts.join(' ').toLowerCase();
+    return e;
   }
 
   function mk(tag, cls, text) {
@@ -246,27 +244,23 @@ button:disabled{opacity:.5;cursor:default}
 
   function render() {
     var terms = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
-    var role = $('rolle').value;
-    var list = all.filter(function (c) {
-      if (role && c.rolle !== role) return false;
-      for (var i = 0; i < terms.length; i++) if (c._hay.indexOf(terms[i]) < 0) return false;
+    var list = all.filter(function (e) {
+      for (var i = 0; i < terms.length; i++) if (e._hay.indexOf(terms[i]) < 0) return false;
       return true;
     });
-    $('count').textContent = list.length + ' von ' + all.length;
+    $('count').textContent = list.length + ' von ' + all.length + ' Ensembles';
     var box = $('items'); box.textContent = '';
     if (!list.length) { box.appendChild(mk('div', 'empty', 'Keine Treffer')); return; }
     var frag = document.createDocumentFragment();
-    list.forEach(function (c) {
+    list.forEach(function (e) {
       var row = mk('div', 'it');
-      var c1 = mk('div', 'c1'); c1.appendChild(mk('div', 'n', c._name));
-      var sub = [c.funktion, c.rolle && c.rolle !== 'Sonstige' ? c.rolle : ''].filter(Boolean).join(' · ');
-      if (sub) c1.appendChild(mk('div', 's', sub));
-      var c2 = mk('div', 'c2'); c2.appendChild(mk('div', '', c.ensemble || '–'));
-      if (c.ort) c2.appendChild(mk('div', 's', c.ort));
-      var c3 = mk('div', 'c3', c.email || '');
-      var c4 = mk('div', 'c4', c.telefon || '');
-      row.appendChild(c1); row.appendChild(c2); row.appendChild(c3); row.appendChild(c4);
-      row.onclick = function () { openCard(c); };
+      var c1 = mk('div', 'c1'); c1.appendChild(mk('div', 'n', e.ensemble));
+      if (e.ort) c1.appendChild(mk('div', 's', e.ort));
+      var names = e.contacts.slice(0, 3).map(function (p) { return p._name; }).join(', ');
+      if (e.contacts.length > 3) names += ' + ' + (e.contacts.length - 3) + ' weitere';
+      var c2 = mk('div', 'c2', names);
+      row.appendChild(c1); row.appendChild(c2);
+      row.onclick = function () { openCard(e); };
       frag.appendChild(row);
     });
     box.appendChild(frag);
@@ -288,24 +282,24 @@ button:disabled{opacity:.5;cursor:default}
     } else card.appendChild(mk('div', ''));
   }
 
-  function openCard(c) {
+  function openCard(e) {
     var card = $('card'); card.textContent = '';
-    var title = [salutation(c.anrede), c._name].filter(Boolean).join(' ');
-    card.appendChild(mk('h2', '', title));
-    var sub = [c.funktion, c.rolle].filter(Boolean).join(' · ');
-    if (sub) card.appendChild(mk('div', 'sub', sub));
-    var grid = document.createElement('div');
-    kv(grid, 'Ensemble', null, c.ensemble + (c.ort ? ', ' + c.ort : ''), false);
-    kv(grid, 'Website', 'web', c.website, false);
-    kv(grid, 'E-Mail', 'mail', c.email, true);
-    kv(grid, 'E-Mail 2', 'mail', c.email2, true);
-    kv(grid, 'Telefon', 'tel', c.telefon, true);
-    var addr = [c.strasse, [c.plz, c.ort].filter(Boolean).join(' ')].filter(Boolean).join(', ');
-    if (c.strasse || c.plz) kv(grid, 'Anschrift', null, addr, true);
-    // Zeilen als Grid-Elemente direkt in einen Container
-    var wrap = mk('div', 'kv');
-    while (grid.firstChild) wrap.appendChild(grid.firstChild);
-    card.appendChild(wrap);
+    card.appendChild(mk('h2', '', e.ensemble));
+    if (e.ort) card.appendChild(mk('div', 'sub', e.ort));
+    if (safeHref('web', e.website)) { var w = mk('div', 'sub'); w.appendChild(link('web', e.website)); card.appendChild(w); }
+    e.contacts.forEach(function (p) {
+      var box = mk('div', 'person');
+      box.appendChild(mk('div', 'pn', [salutation(p.anrede), p._name].filter(Boolean).join(' ')));
+      var ps = [p.funktion, p.rolle].filter(Boolean).join(' · ');
+      if (ps) box.appendChild(mk('div', 'sub', ps));
+      var grid = mk('div', 'kv');
+      kv(grid, 'E-Mail', 'mail', p.email, true);
+      kv(grid, 'E-Mail 2', 'mail', p.email2, true);
+      kv(grid, 'Telefon', 'tel', p.telefon, true);
+      if (p.strasse || p.plz) kv(grid, 'Anschrift', null, [p.strasse, [p.plz, e.ort].filter(Boolean).join(' ')].filter(Boolean).join(', '), true);
+      box.appendChild(grid);
+      card.appendChild(box);
+    });
     var close = mk('button', 'sec close', 'Schließen');
     close.onclick = function () { show('detail', false); };
     card.appendChild(close);
@@ -315,7 +309,6 @@ button:disabled{opacity:.5;cursor:default}
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') show('detail', false); });
 
   $('q').addEventListener('input', render);
-  $('rolle').addEventListener('change', render);
   $('btnOut').onclick = function () { logout('Abgemeldet.'); };
 
   ['click', 'keydown', 'touchstart', 'scroll', 'input'].forEach(function (ev) {
