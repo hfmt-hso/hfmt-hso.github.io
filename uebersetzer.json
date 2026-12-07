@@ -1,9 +1,10 @@
 {
-  "generiert": "2026-12-07T03:06:44.940Z",
+  "generiert": "2026-12-07T11:38:28.628Z",
   "events": [
     {
       "datum": "07.12.2026",
       "uhrzeit": "10:00 Uhr",
+      "endzeit": "12:30 Uhr",
       "ort": "Forum",
       "konzertart": null,
       "marker": null,
@@ -13,8 +14,15 @@
       "leitung": [],
       "aufbauplan": null,
       "notizen": [],
-      "abwesend": null,
-      "endzeit": "12:30 Uhr",
+      "probenplan": [
+        "Probendisposition:",
+        "10:00 Roland Böer – Konzert für Klavier und Orchester Nr.3 (Sz 119, BB 127) (Bearbeitung für Kammerorchester) (Bartók) – dazu: Sergi Pacheco Portalés",
+        "11:15 — Pause —",
+        "11:35 Roland Böer – „Gotcha“ (Uraufführung) (Yin)",
+        "12:02 Roland Böer – „bitte lächeln!“ (Uraufführung) (Zaczek)"
+      ],
+      "abwesend": "Schlagzeug (Shenqiu Lin)",
+      "eintritt": [],
       "disposition": [
         "10:00 Roland Böer – Konzert für Klavier und Orchester Nr.3 (Sz 119, BB 127) (Bearbeitung für Kammerorchester) (Bartók) – dazu: Sergi Pacheco Portalés",
         "11:15 — Pause —",
@@ -4122,10 +4130,23 @@
           "dauer": "ca. 23 min",
           "besetzung": "2.2.2.2-2.1.1.0-Pk+1, Hrf., Klav.-Str. (10.8.6.5.4)",
           "urauffuehrung": false,
-          "pause": false
+          "pause": false,
+          "solisten": [
+            {
+              "instrument": "Klavier",
+              "name": "Minyue Leng",
+              "zusatz": ""
+            }
+          ]
         }
       ],
-      "solisten": [],
+      "solisten": [
+        {
+          "instrument": "Klavier",
+          "name": "Minyue Leng",
+          "zusatz": ""
+        }
+      ],
       "ensemble": null,
       "leitung": [
         {
