@@ -95,6 +95,7 @@ td.n{cursor:pointer;text-decoration:underline dotted var(--ink3);text-underline-
 #kkBox h2{font-size:20px;margin-bottom:2px;padding-right:30px}
 #kkX{position:absolute;top:12px;right:14px;background:none;border:0;font-size:24px;line-height:1;cursor:pointer;color:var(--ink3)}
 .kkSub{color:var(--ink3);font-size:13px;margin-bottom:12px}
+.warn{color:var(--red);white-space:nowrap}.warnbox{background:var(--red-bg);border:1px solid #f0c4cb;color:var(--red);border-radius:8px;padding:6px 9px;margin:6px 0;font-size:13px}
 .kkG{display:grid;grid-template-columns:130px 1fr;gap:5px 12px;font-size:13px;margin-bottom:6px}.kkG span:nth-child(odd){color:var(--ink3)}
 #kkBox h3{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3);margin:16px 0 6px;border-top:1px solid var(--border);padding-top:12px}
 #kkBox input{width:100%}
@@ -465,12 +466,23 @@ function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ retu
 
 var MOBIL = window.matchMedia('(max-width:700px)');
 if(MOBIL.addEventListener) MOBIL.addEventListener('change', function(){ if(S.d) zeichnen(); });
+// Warnung: zu viele Projekte (Bachelor/B.Ed. höchstens 9, Master/M.Ed. höchstens 4); gezählt: HSO und 13/14, Bestätigt/Angefragt/Geplant, mit Zählgewicht
+var GEW={'25_26_HSO_3':2}; // dieselbe Liste wie PROJEKT_GEWICHT im Skript Verwaltung und HS2_GEW in Eigenes
+function projGew(n){ var g=GEW[String(n||'').trim()]; return g>0?g:1; }
+function projLimit(p){ var g=abGr(p.a); if(/^Master/.test(g)||g==='M.Ed.') return 4; if(/^Bachelor/.test(g)||g==='B.Ed.') return 9; return 0; }
+function projWarn(p){
+  var l=projLimit(p); if(!l) return null; var n=0;
+  projIdx().forEach(function(i){ var x=String((p.p||[])[i]||'').split(' · ')[0].trim(); if(x==='Bestätigt'||x==='Angefragt'||x==='Geplant') n+=projGew(S.d.projekte[i]); });
+  return n>l ? {n:n,l:l} : null;
+}
+function warnKurz(p){ var w=projWarn(p); return w ? ' <b class="warn" title="Mit angefragten und geplanten Projekten: '+w.n+'. Erlaubt höchstens '+w.l+'.">⚠ '+w.n+'/'+w.l+'</b>' : ''; }
+function warnBox(p){ var w=projWarn(p); return w ? '<div class="warnbox">⚠ Zu viele Projekte: '+w.n+' mit angefragten und geplanten, erlaubt höchstens '+w.l+' ('+(w.l===4?'Master':'Bachelor')+').</div>' : ''; }
 // Karte einer Person (Handy-Ansicht); gleiche Felder und derselbe Speicherweg wie in der Tabelle
 function karte(p){
   var at=' data-z="'+p.z+'" data-n="'+esc(p.n)+'"';
   var pr=projIdxM().map(function(i){ var x=p.p[i]; return x ? '<div class="pr"><span class="pn">'+esc(projKurz(S.d.projekte[i]))+'</span>'+pill(x)+'</div>' : ''; }).join('');
   var m=[p.f?'FS '+esc(p.f):'', p.t?'Gesamt '+esc(p.t):'', p.b?'befreit bis '+esc(p.b):''].filter(Boolean).join(' · ');
-  return '<div class="pc"><div class="pk"><b>'+esc(p.n)+'</b><span>'+esc([p.i,p.s].filter(Boolean).join(' · '))+'</span></div>'+(m?'<div class="pm">'+m+'</div>':'')+
+  return '<div class="pc"><div class="pk"><b>'+esc(p.n)+'</b><span>'+esc([p.i,p.s].filter(Boolean).join(' · '))+'</span></div>'+(m?'<div class="pm">'+m+'</div>':'')+warnBox(p)+
     (pr?'<div class="pp">'+pr+'</div>':'')+
     '<details class="pd"><summary>Angaben bearbeiten</summary>'+
     '<label>Abschluss</label><input'+at+' data-f="Abschluss" list="dlAbs" value="'+esc(p.a)+'">'+
@@ -480,7 +492,7 @@ function karte(p){
 function zeile(p){
   var at=' data-z="'+p.z+'" data-n="'+esc(p.n)+'"';
   var pq=projIdxM().map(function(i){ var x=p.p[i]; return x ? '<span><i>'+esc(projKurz(S.d.projekte[i]))+'</i> '+pill(x)+'</span>' : ''; }).join('');
-  return '<details class="pz"><summary><div class="pk"><b>'+esc(p.n)+'</b><span>'+esc([p.i,p.s].filter(Boolean).join(' · '))+'</span></div>'+(pq?'<div class="pq">'+pq+'</div>':'')+'</summary>'+
+  return '<details class="pz"><summary><div class="pk"><b>'+esc(p.n)+'</b><span>'+esc([p.i,p.s].filter(Boolean).join(' · '))+'</span>'+warnKurz(p)+'</div>'+(pq?'<div class="pq">'+pq+'</div>':'')+'</summary>'+
     '<div class="pd">'+
     '<label>Abschluss</label><input'+at+' data-f="Abschluss" list="dlAbs" value="'+esc(p.a)+'">'+
     '<label>LehrerIn</label><input'+at+' data-f="LehrerIn" list="dlLehr" value="'+esc(p.l)+'">'+
@@ -506,7 +518,7 @@ function zeichnen(){
   $('cards').innerHTML='';
   $('tbody').innerHTML = l.map(function(p){
     return '<tr data-z="'+p.z+'"><td class="n" title="'+esc(p.n)+' (Klick: Kontaktkarte)">'+esc(p.n)+'</td><td class="i" title="'+esc(p.i)+'">'+esc(p.i)+'</td>'+
-      '<td>'+esc(p.f)+'</td><td class="s" title="'+esc(p.s)+'">'+esc(p.s)+'</td><td class="g">'+esc(p.t||'')+'</td><td class="b">'+esc(p.b||'')+'</td>'+
+      '<td>'+esc(p.f)+'</td><td class="s" title="'+esc(p.s)+'">'+esc(p.s)+'</td><td class="g">'+esc(p.t||'')+warnKurz(p)+'</td><td class="b">'+esc(p.b||'')+'</td>'+
       PI.map(function(i){ return '<td class="p">'+pill(p.p[i])+'</td>'; }).join('')+'</tr>';
   }).join('');
 }
@@ -536,7 +548,7 @@ function kartenBauen(p){
   var g=[['Instrument',p.i],['Status',p.s],['Fachsemester',p.f],['Projekte gesamt',p.t],['Befreit bis',p.b]].filter(function(x){ return x[1]!==undefined && x[1]!==null && String(x[1])!==''; })
     .map(function(x){ return '<span>'+x[0]+'</span><span>'+esc(x[1])+'</span>'; }).join('');
   return '<h2>'+esc(p.n)+'</h2><div class="kkSub">'+esc([p.g,p.i].filter(function(x,k,a){ return x && a.indexOf(x)===k; }).join(' · '))+'</div>'+
-    (g?'<div class="kkG">'+g+'</div>':'')+
+    (g?'<div class="kkG">'+g+'</div>':'')+warnBox(p)+
     '<h3>Angaben ändern</h3>'+
     '<label>E-Mail</label><input'+at+' data-f="E-Mail" type="email" value="'+esc(p.e)+'">'+
     '<label>Abschluss</label><input'+at+' data-f="Abschluss" list="dlAbs" value="'+esc(p.a)+'">'+
