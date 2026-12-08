@@ -1,60 +1,6 @@
 {
-  "generiert": "2026-12-07T11:38:28.628Z",
+  "generiert": "2026-12-08T03:08:41.782Z",
   "events": [
-    {
-      "datum": "07.12.2026",
-      "uhrzeit": "10:00 Uhr",
-      "endzeit": "12:30 Uhr",
-      "ort": "Forum",
-      "konzertart": null,
-      "marker": null,
-      "werke": [],
-      "solisten": [],
-      "ensemble": null,
-      "leitung": [],
-      "aufbauplan": null,
-      "notizen": [],
-      "probenplan": [
-        "Probendisposition:",
-        "10:00 Roland Böer – Konzert für Klavier und Orchester Nr.3 (Sz 119, BB 127) (Bearbeitung für Kammerorchester) (Bartók) – dazu: Sergi Pacheco Portalés",
-        "11:15 — Pause —",
-        "11:35 Roland Böer – „Gotcha“ (Uraufführung) (Yin)",
-        "12:02 Roland Böer – „bitte lächeln!“ (Uraufführung) (Zaczek)"
-      ],
-      "abwesend": "Schlagzeug (Shenqiu Lin)",
-      "eintritt": [],
-      "disposition": [
-        "10:00 Roland Böer – Konzert für Klavier und Orchester Nr.3 (Sz 119, BB 127) (Bearbeitung für Kammerorchester) (Bartók) – dazu: Sergi Pacheco Portalés",
-        "11:15 — Pause —",
-        "11:35 Roland Böer – „Gotcha“ (Uraufführung) (Yin)",
-        "12:02 Roland Böer – „bitte lächeln!“ (Uraufführung) (Zaczek)"
-      ],
-      "_eventId": "37q57vjk490g76vrnb4cjbnt5c@google.com",
-      "_titel": "13/14 OA"
-    },
-    {
-      "datum": "07.12.2026",
-      "uhrzeit": "17:00 Uhr",
-      "ort": "Forum",
-      "konzertart": null,
-      "marker": null,
-      "werke": [],
-      "solisten": [],
-      "ensemble": null,
-      "leitung": [],
-      "aufbauplan": null,
-      "notizen": [],
-      "abwesend": null,
-      "endzeit": "19:30 Uhr",
-      "disposition": [
-        "17:00 Roland Böer – Konzert für Violoncello und Orchester (1966) (Ligeti) – dazu: Clara Eglhuber",
-        "17:58 Roland Böer – Kammermusik Nr. 3, op. 36 Nr. 2 (Cellokonzert) (Hindemith) (Teil 1) – dazu: Oliwia Meiser",
-        "18:20 — Pause —",
-        "18:40 Roland Böer – Kammermusik Nr. 3, op. 36 Nr. 2 (Cellokonzert) (Hindemith) (Teil 2) – dazu: Oliwia Meiser"
-      ],
-      "_eventId": "6moe5gurcjoasd05h99n9ugjm1@google.com",
-      "_titel": "13/14 OA"
-    },
     {
       "datum": "08.12.2026",
       "uhrzeit": "10:00 Uhr",
