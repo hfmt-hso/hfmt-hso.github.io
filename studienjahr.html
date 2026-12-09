@@ -30,19 +30,20 @@ button.btn:hover{background:var(--blue2)}button.btn:disabled{opacity:.5;cursor:d
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
 .bar>div{min-width:150px}.bar label{margin-top:0}
 .count{color:var(--ink3);font-size:12px;margin:4px 0 8px}
-.tw{overflow:auto;max-height:72vh;border:1px solid var(--border);border-radius:var(--radius);background:#fff}
-table{border-collapse:collapse;width:max-content;font-size:12px}
-th{position:sticky;top:0;background:var(--blue-bg);text-align:left;padding:5px 5px;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink3);line-height:1.2;vertical-align:bottom;z-index:2}
+.tw{overflow:auto;max-height:80vh;border:1px solid var(--border);border-radius:var(--radius);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{position:sticky;top:0;background:var(--blue-bg);text-align:left;padding:10px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3);line-height:1.25;vertical-align:bottom;z-index:2;border-bottom:1px solid var(--border)}
 th.pj{white-space:nowrap}
 .bes{font-size:11px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink3);white-space:nowrap}.bt{color:#888;padding:0 1px}
-td{padding:0 5px;line-height:1.2;border-top:1px solid var(--border);vertical-align:middle}
+td{padding:7px 12px;line-height:1.25;border-top:1px solid var(--border);vertical-align:middle}
 td input{padding:1px 5px;font-size:12px;line-height:1.2;border-radius:4px;min-width:0;width:100%}
 td input[data-f="Abschluss"]{width:112px}td input[data-f="LehrerIn"]{width:136px}td input[data-f="E-Mail"]{width:184px}
 td input.ok{border-color:var(--green);background:#f1faf4}td input.err{border-color:var(--red);background:var(--red-bg)}
-td.p{white-space:nowrap;padding:0 4px}
+td.p{white-space:nowrap}
 td.g{text-align:center}
-td.b{white-space:nowrap;font-size:12px}
-.pill{display:inline-block;padding:0 8px;border-radius:999px;font-size:12px;border:1px solid rgba(0,0,0,.12);color:#1d2430;line-height:1.4}
+td.b{white-space:nowrap}td.im{white-space:nowrap}td.g{white-space:nowrap}
+td.n b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis}td.n small{display:block;font-weight:400;font-size:11px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:12px;border:1px solid rgba(0,0,0,.12);color:#1d2430;line-height:1.4}
 tbody tr:hover td{background:#f7f9fd}tbody tr:hover td.n{background:#f7f9fd}
 #fChips{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:flex-start}
 #fChips details{border:1px solid var(--border);border-radius:6px;padding:2px 9px;background:#fff;font-size:12px;order:0}
@@ -51,8 +52,8 @@ tbody tr:hover td{background:#f7f9fd}tbody tr:hover td.n{background:#f7f9fd}
 #fChips>.mini{order:-1}
 .mini{padding:2px 9px;font-size:12px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer;font-family:inherit}.mini:hover{background:var(--blue-bg)}
 .fbody{padding:4px 0 6px}.fbulk{margin-bottom:3px}
-td.n{font-weight:600;white-space:nowrap;max-width:165px;overflow:hidden;text-overflow:ellipsis}
-td.i,td.s{white-space:nowrap;max-width:96px;overflow:hidden;text-overflow:ellipsis}
+td.n{font-weight:600;white-space:nowrap;max-width:260px;min-width:170px;overflow:hidden;text-overflow:ellipsis}
+td.i,td.s{white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
 td.n,th.n{position:sticky;left:0;background:#fff;z-index:1}th.n{background:var(--blue-bg);z-index:3}
 .chips{display:flex;flex-wrap:wrap;gap:1px 9px;align-items:center;margin:1px 0}
 .chips b{font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink3);min-width:74px}
@@ -65,6 +66,15 @@ td.n,th.n{position:sticky;left:0;background:#fff;z-index:1}th.n{background:var(-
 .chips label{display:inline-flex;gap:3px;align-items:center;font-size:12px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink);margin:0;white-space:nowrap}
 .chips input{width:auto;padding:0}
 .chips .linkbtn{font-size:11px}
+.tb{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px}
+.tb label,.tb2 label{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink);margin:0}
+.tb select,.tb input[type=search]{width:auto;padding:6px 9px;font-size:13px;border-radius:8px}
+.tb input[type=search]{min-width:230px;flex:0 1 270px}
+.tb input[type=checkbox],.tb2 input[type=checkbox]{width:auto;padding:0}
+.tb2{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:8px 0 6px}
+.legend{font-size:12px;color:var(--ink3);margin:0 0 8px}
+.pwl{font-size:13px;color:var(--ink3)}.muted{color:var(--ink3)}
+#projWahl{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
 footer{margin:22px auto 0;font-size:12px;color:var(--ink3);text-align:center;max-width:620px}
 /* Handy: iOS zoomt beim Antippen eines Feldes, wenn die Schrift kleiner als 16px ist. Deshalb dort 16px, Pinch-Zoom bleibt erhalten. */
 @media (hover:none) and (pointer:coarse){
@@ -84,11 +94,11 @@ footer{margin:22px auto 0;font-size:12px;color:var(--ink3);text-align:center;max
 .pm{font-size:12px;color:var(--ink3);margin-top:2px}
 .pc label{margin:8px 0 3px;font-size:11px}
 .pc input.ok{border-color:var(--green);background:#f1faf4}.pc input.err{border-color:var(--red);background:var(--red-bg)}
-.pp{margin-top:8px;display:flex;flex-direction:column;gap:5px}.pd{margin-top:10px;padding-top:6px;border-top:1px solid var(--border)}#ansicht{gap:8px;margin:0 0 8px}#ansicht .btn{flex:1;width:auto;margin:0;padding:6px 10px}#ansicht .btn.on{outline:2px solid var(--ink3)}@media(max-width:700px){#ansicht{display:flex!important}#projWahl{gap:4px 10px}}
+.pp{margin-top:8px;display:flex;flex-direction:column;gap:5px}.pd{margin-top:10px;padding-top:6px;border-top:1px solid var(--border)}#ansicht{gap:8px;margin:0 0 8px}#ansicht .btn{flex:1;width:auto;margin:0;padding:6px 10px}#ansicht .btn.on{outline:2px solid var(--ink3)}@media(max-width:700px){#ansicht{display:flex!important}#projWahl{gap:4px 10px}.tb input[type=search]{flex:1 1 100%}}
 .pz{background:#fff;border-bottom:1px solid var(--border);padding:6px 4px}.pz summary{list-style:none;cursor:pointer}.pz summary::-webkit-details-marker{display:none}.pz .pk{flex-direction:row;gap:6px;align-items:baseline;flex-wrap:wrap}.pz .pk b{font-size:15px}.pz .pq{display:flex;flex-wrap:wrap;gap:3px 6px;margin-top:3px}.pz .pq .pill{font-size:11px}.pz .pq i{font-style:normal;font-size:11px;color:var(--ink3)}.pz .pd{border-top:0;margin-top:4px}
 .pd summary{font-size:13px;color:var(--ink3);padding:6px 0;cursor:pointer}
 /* Kontaktkarte (Desktop): Klick auf den Namen */
-td.n{cursor:pointer;text-decoration:underline dotted var(--ink3);text-underline-offset:2px}td.n:hover{color:var(--blue)}
+td.n{cursor:pointer}td.n b{text-decoration:underline dotted var(--ink3);text-underline-offset:2px}td.n:hover{color:var(--blue)}
 #kk{position:fixed;inset:0;background:rgba(22,22,29,.45);display:none;align-items:flex-start;justify-content:center;padding:6vh 12px;z-index:50;overflow:auto}
 #kk.auf{display:flex}
 #kkBox{background:#fff;border-radius:14px;width:100%;max-width:520px;padding:22px 24px;box-shadow:0 10px 40px rgba(0,0,0,.25);position:relative}
@@ -142,19 +152,23 @@ td.n{cursor:pointer;text-decoration:underline dotted var(--ink3);text-underline-
     <div><h1>Studienjahr <span id="jahrTitel"></span></h1><p class="sub" id="wer"></p></div>
     <button class="linkbtn" id="abm" type="button">Abmelden</button>
   </div>
-  <div class="bar">
-    <div><label for="fJahr">Studienjahr</label><select id="fJahr"></select></div>
-    <div style="flex:1;min-width:200px"><label for="fQ">Suche (Name, LehrerIn)</label><input id="fQ" type="search"></div>
-    <div style="min-width:0"><label style="display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink);margin:0 0 8px"><input type="checkbox" id="fMein" style="width:auto"> Nur meine Studierenden</label></div>
+  <p class="legend hk">Alle Projekte des Studienjahrs in einer Tabelle: pro Person Status und Position je Projekt, dazu die Zählung der Projekte. Ein Klick auf den Namen öffnet die Kontaktkarte; dort können Sie E-Mail, Abschluss und LehrerIn ändern.</p>
+  <div class="tb">
+    <label>Studienjahr <select id="fJahr"></select></label>
+    <div id="projWahl" class="chips"></div>
+    <input id="fQ" type="search" placeholder="Name oder Lehrkraft suchen" aria-label="Suche (Name, LehrerIn)">
+    <label>Sortierung <select id="fSort"><option value="ins">Instrument, Name</option><option value="name">Name</option><option value="ges">Projekte gesamt (wenige zuerst)</option></select></label>
+    <label><input type="checkbox" id="fMein"> Nur meine Studierenden</label>
   </div>
-  <div id="fChips" style="margin-bottom:8px"></div>
-  <div class="bar" style="margin-bottom:6px">
-    <p class="count" id="count" style="margin:0 12px 0 0;align-self:center"></p>
-    <div style="min-width:180px"><label for="kForm">Kopieren als</label><select id="kForm"><option value="tab">Tabelle (Name, Instrument, Abschluss, LehrerIn, E-Mail)</option><option value="namen">Nur Namen (eine pro Zeile)</option><option value="mails">Nur E-Mail-Adressen (Semikolon)</option></select></div>
-    <div style="min-width:0"><button class="linkbtn" id="kopBtn" type="button" style="font-size:12px;color:var(--ink3);padding:6px 0">Auswahl kopieren</button></div>
+  <div id="fChips"></div>
+  <div class="tb2">
+    <label><input type="checkbox" id="fBef"> Befreite ausblenden (Befreiung bis ≥ heute)</label>
+    <label><input type="checkbox" id="fEin"> nur Personen mit Eintrag im Studienjahr</label>
+    <span class="count" id="count" style="margin:0"></span>
+    <label>Kopieren als <select id="kForm" style="padding:3px 7px;font-size:12px"><option value="tab">Tabelle (Name, Instrument, Abschluss, LehrerIn, E-Mail)</option><option value="namen">Nur Namen (eine pro Zeile)</option><option value="mails">Nur E-Mail-Adressen (Semikolon)</option></select></label>
+    <button class="mini" id="kopBtn" type="button">Auswahl kopieren</button>
   </div>
-  <div id="projWahl" class="chips" style="margin:0 0 8px"></div>
-  <p class="msg hk" style="margin:0 0 8px;color:var(--ink)"><b>Tipp:</b> Ein Klick auf einen Namen öffnet die Kontaktkarte. Dort können Sie E-Mail, Abschluss und LehrerIn direkt ändern.</p>
+  <p class="legend hk">Spaltenkopf: besetzt / Soll der Streicher je Projekt (1. Violine ‖ 2. Violine ‖ Viola ‖ Cello ‖ Kontrabass), gezählt Geplant + Angefragt + Bestätigt, unabhängig von den Filtern.</p>
   <div class="tw"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
   <div id="ansicht" style="display:none"><button type="button" class="btn" id="ansL">Liste</button><button type="button" class="btn" id="ansK">Karten</button></div>
   <div id="cards"></div>
@@ -381,13 +395,15 @@ function abGr(a){
 }
 S.f = null; // Filterzustand: { i:{}, s:{}, a:{} }
 function filterWerte(erst){
-  var d=S.d, ins={}, sta={}, ab={};
-  d.personen.forEach(function(p){ ins[p.i||'']=1; sta[p.s||'']=1; ab[abGr(p.a)]=1; });
+  var d=S.d, ins={}, sta={}, ab={}, gat={};
+  d.personen.forEach(function(p){ ins[p.i||'']=1; sta[p.s||'']=1; ab[abGr(p.a)]=1; gat[p.g||'']=1; });
   var insK=Object.keys(ins).sort(insVgl);
   var STA_ORD=['Regulär','Rückmeldung','Neueinschreibung','Ersteinschreibung','Erasmus'];
   var staK=Object.keys(sta).sort(function(a,b){ var x=STA_ORD.indexOf(a), y=STA_ORD.indexOf(b); return ((x<0?99:x)-(y<0?99:y)) || a.localeCompare(b,'de'); });
   var abK=Object.keys(ab).sort(function(a,b){ var x=AB_ORD.indexOf(a), y=AB_ORD.indexOf(b); return (x<0?99:x)-(y<0?99:y); });
-  var neu=!S.f; if(neu) S.f={i:{},s:{},a:{}};
+  var neu=!S.f; if(neu) S.f={g:{},i:{},s:{},a:{}};
+  var GAT_ORD=['Streicher','Bläser','Schlagwerk','Sänger','Gesang','Sonstige'], gatK=Object.keys(gat).sort(function(a,b){ var x=GAT_ORD.indexOf(a), y=GAT_ORD.indexOf(b); return ((x<0?99:x)-(y<0?99:y)) || a.localeCompare(b,'de'); });
+  gatK.forEach(function(k){ if(!(k in S.f.g)) S.f.g[k]=true; });
   var mein='';
   if(neu){ // Instrument der Lehrkraft voreinstellen (nur bei eindeutigem Treffer)
     var li=(d.instrument||'').toLowerCase();
@@ -397,7 +413,7 @@ function filterWerte(erst){
   insK.forEach(function(k){ if(!(k in S.f.i)) S.f.i[k]= mein ? k===mein : true; });
   staK.forEach(function(k){ if(!(k in S.f.s)) S.f.s[k]= ST_VOR.indexOf(k.toLowerCase())>=0; });
   abK.forEach(function(k){ if(!(k in S.f.a)) S.f.a[k]= !!AB_VOR[k]; });
-  S.fk={i:insK,s:staK,a:abK};
+  S.fk={g:gatK,i:insK,s:staK,a:abK};
 }
 function chipBox(w,k){
   return '<label><input type="checkbox" data-w="'+w+'" data-k="'+esc(k)+'"'+(S.f[w][k]?' checked':'')+'> '+esc(k===''?'(leer)':(k==='–'?'ohne Angabe':k))+'</label>';
@@ -414,7 +430,8 @@ function chipsBauen(){
   var insH=famK.map(function(f){ return '<div class="chips"><span class="fn">'+esc(f)+'</span>'+fam[f].map(function(k){ return chipBox('i',k); }).join('')+'</div>'; }).join('');
   var staH='<div class="chips">'+S.fk.s.map(function(k){ return chipBox('s',k); }).join('')+'</div>';
   var abH='<div class="chips">'+S.fk.a.map(function(k){ return chipBox('a',k); }).join('')+'</div>';
-  $('fChips').innerHTML='<button type="button" class="mini" data-fa="auf" id="fAuf">alle aufklappen</button>'+filtDet('i','Instrument',S.fk.i,insH,op.i)+filtDet('s','Status',S.fk.s,staH,op.s)+filtDet('a','Abschluss',S.fk.a,abH,op.a);
+  var gatH='<div class="chips">'+S.fk.g.map(function(k){ return chipBox('g',k); }).join('')+'</div>';
+  $('fChips').innerHTML='<button type="button" class="mini" data-fa="auf" id="fAuf">alle aufklappen</button>'+filtDet('g','Gattung',S.fk.g,gatH,op.g)+filtDet('i','Instrument',S.fk.i,insH,op.i)+filtDet('s','Status',S.fk.s,staH,op.s)+filtDet('a','Abschluss',S.fk.a,abH,op.a);
 }
 $('fChips').addEventListener('change',function(ev){
   var el=ev.target; if(!el.getAttribute||!el.getAttribute('data-k')&&el.getAttribute('data-k')!=='') return;
@@ -438,7 +455,7 @@ function projIdx(){ var l=[]; S.d.projekte.forEach(function(n,i){ if(/HSO|13\/14
 function projAbw(){ try{ var a=JSON.parse(localStorage.getItem('lehre_proj')||'null'); return Array.isArray(a)?a:null; }catch(e){ return null; } }
 function projIdxM(){ var a=projAbw(); return projIdx().filter(function(i){ return !a || a.indexOf(S.d.projekte[i])>=0; }); }
 function projWahlBauen(){
-  var a=projAbw(), h='<span style="font-size:12px;font-weight:700;color:var(--ink3);width:100%">Projekte anzeigen</span>';
+  var a=projAbw(), h='<span class="pwl">Projekte:</span>';
   projIdx().forEach(function(i){ var n=S.d.projekte[i]; h+='<label><input type="checkbox" data-pw="'+esc(n)+'"'+(!a||a.indexOf(n)>=0?' checked':'')+'> '+esc(projKurz(n))+'</label>'; });
   $('projWahl').innerHTML=h;
 }
@@ -448,7 +465,7 @@ $('projWahl').addEventListener('change', function(){
   zeichnen();
 });
 function kopfBauen(){
-  $('thead').innerHTML = '<tr><th class="n">Name</th><th>Instr.</th><th>FS</th><th>Status</th><th title="Projekte gesamt">Gesamt</th><th title="Befreiung bis">Befreit bis</th>' +
+  $('thead').innerHTML = '<tr><th class="n">Name</th><th>Im Studienjahr</th><th title="Projekte gesamt (Zählung bis zum Höchstmaß)">Gesamt</th><th>Instr.</th><th>Abschluss</th><th title="Fachsemester">FS</th><th>Status</th><th title="Befreiung bis">Befreit bis</th>' +
     projIdxM().map(function(i){ var p=S.d.projekte[i]; return '<th class="pj" title="'+esc(p)+'">'+esc(projKurz(p))+((S.bes||{})[i]||'')+'</th>'; }).join('') + '</tr>';
 }
 function projKurz(n){ return String(n).replace(/^\d\d_\d\d_/,'').replace(/_/g,' '); }
@@ -492,6 +509,29 @@ function karte(p){
     '<label>LehrerIn</label><input'+at+' data-f="LehrerIn" list="dlLehr" value="'+esc(p.l)+'">'+
     '<label>E-Mail</label><input'+at+' data-f="E-Mail" type="email" value="'+esc(p.e)+'"></details></div>';
 }
+// Abschluss kurz (wie in Eigenes)
+var AB_KURZ={'Bachelor':'Bach.','Bachelor IP':'Bach. IP','Master':'Ms.','Master IP':'Ms. IP','Konzertexamen':'KEX','Konzertexamen IP':'KEX IP','–':''};
+function abKurz(a){ var g=abGr(a); return g in AB_KURZ ? AB_KURZ[g] : g; }
+// "Im Studienjahr": Anzahl der Projekte (Geplant, Angefragt, Bestätigt) mit Position bzw. Instrument, z. B. "2 · Vl. 1 ×2"
+function imStudienjahr(p){
+  var n=0, g={}, o=[];
+  projIdx().forEach(function(i){
+    var x=String((p.p||[])[i]||''); if(!x) return;
+    var st=x.split(' · ')[0].trim(); if(BES_PL.indexOf(st.toLowerCase())<0) return;
+    var pos=x.indexOf(' · ')>=0 ? x.slice(x.indexOf(' · ')+3).trim() : ''; pos=pos||p.i||'–';
+    n++; if(!(pos in g)){ g[pos]=0; o.push(pos); } g[pos]++;
+  });
+  return n ? n+' · '+o.map(function(k){ return esc(k)+' ×'+g[k]; }).join(', ') : '–';
+}
+// Gesamt als n/Höchstmaß: grün darunter, blau erreicht, rot darüber
+function gesamtHtml(p){
+  var n=parseFloat(p.t); if(isNaN(n)) n=0; var l=projLimit(p);
+  if(!l) return esc(String(p.t==null||p.t===''?'0':p.t));
+  var col = (n>l||projWarn(p)) ? 'var(--red)' : (n===l ? 'var(--blue)' : 'var(--green)');
+  return '<b style="color:'+col+'"'+(n>l?' title="Erlaubt höchstens '+l+'."':'')+'>'+n+'/'+l+'</b>';
+}
+function hatEintrag(p){ return projIdx().some(function(i){ return !!String((p.p||[])[i]||'').trim(); }); }
+function befreit(p){ var d=besDatum(p.b); if(!d) return false; var h=new Date(); h.setHours(0,0,0,0); return d>=h; }
 function zeile(p){
   var at=' data-z="'+p.z+'" data-n="'+esc(p.n)+'"';
   var pq=projIdxM().map(function(i){ var x=p.p[i]; return x ? '<span><i>'+esc(projKurz(S.d.projekte[i]))+'</i> '+pill(x)+'</span>' : ''; }).join('');
@@ -509,24 +549,35 @@ function zeichnen(){
   var d=S.d, mein=$('fMein').checked ? norm(d.lk) : '', q=$('fQ').value.trim().toLowerCase();
   var l = d.personen.filter(function(p){
     if(mein && norm(p.l)!==mein) return false;
+    if(!S.f.g[p.g||'']) return false;
     if(!S.f.i[p.i||'']) return false;
     if(!S.f.s[p.s||'']) return false;
     if(!S.f.a[abGr(p.a)]) return false;
     if(q && (p.n+' '+p.l).toLowerCase().indexOf(q)<0) return false;
+    if($('fBef').checked && befreit(p)) return false;
+    if($('fEin').checked && !hatEintrag(p)) return false;
     return true;
-  }).sort(function(a,b){ return insVgl(a.i,b.i) || a.n.localeCompare(b.n,'de'); });
+  }).sort(function(a,b){
+    var so=$('fSort').value, ta=parseFloat(a.t)||0, tb=parseFloat(b.t)||0;
+    if(so==='name') return a.n.localeCompare(b.n,'de');
+    if(so==='ges') return (ta-tb) || insVgl(a.i,b.i) || a.n.localeCompare(b.n,'de');
+    return insVgl(a.i,b.i) || a.n.localeCompare(b.n,'de');
+  });
   S.liste = l; var PI = projIdxM(); kopfBauen(); projWahlBauen();
-  $('count').textContent = l.length + ' von ' + d.personen.length + ' Personen';
+  $('count').textContent = '(' + l.length + ' von ' + d.personen.length + ')';
   if(MOBIL.matches){ var an=ansicht(); $('ansL').className='btn'+(an==='liste'?' on':''); $('ansK').className='btn'+(an==='karten'?' on':''); $('tbody').innerHTML=''; $('cards').innerHTML = l.map(an==='liste' ? zeile : karte).join(''); return; }
   $('cards').innerHTML='';
   $('tbody').innerHTML = l.map(function(p){
-    return '<tr data-z="'+p.z+'"><td class="n" title="'+esc(p.n)+' (Klick: Kontaktkarte)">'+esc(p.n)+'</td><td class="i" title="'+esc(p.i)+'">'+esc(p.i)+'</td>'+
-      '<td>'+esc(p.f)+'</td><td class="s" title="'+esc(p.s)+'">'+esc(p.s)+'</td><td class="g">'+esc(p.t||'')+warnKurz(p)+'</td><td class="b">'+esc(p.b||'')+'</td>'+
+    return '<tr data-z="'+p.z+'"><td class="n" title="'+esc(p.n)+' (Klick: Kontaktkarte)"><b>'+esc(p.n)+'</b><small>'+esc(p.l||'keine Lehrkraft')+'</small></td>'+
+      '<td class="im">'+imStudienjahr(p)+'</td><td class="g">'+gesamtHtml(p)+'</td>'+
+      '<td class="i" title="'+esc(p.i)+'">'+esc(p.i)+'</td><td title="'+esc(p.a)+'">'+esc(abKurz(p.a))+'</td><td>'+esc(p.f)+'</td>'+
+      '<td class="s" title="'+esc(p.s)+'">'+esc(p.s)+'</td><td class="b">'+esc(p.b||'')+'</td>'+
       PI.map(function(i){ return '<td class="p">'+pill(p.p[i])+'</td>'; }).join('')+'</tr>';
   }).join('');
 }
 $('fQ').oninput = zeichnen;
-$('fMein').onchange = function(){ if(this.checked){ S.fk.i.forEach(function(k){ S.f.i[k]=true; }); chipsBauen(); } zeichnen(); };
+$('fMein').onchange = function(){ if(this.checked){ S.fk.i.forEach(function(k){ S.f.i[k]=true; }); S.fk.g.forEach(function(k){ S.f.g[k]=true; }); chipsBauen(); } zeichnen(); };
+$('fSort').onchange = zeichnen; $('fBef').onchange = zeichnen; $('fEin').onchange = zeichnen;
 $('fJahr').onchange = function(){ laden(this.value, false); };
 
 async function speichern(ev){
