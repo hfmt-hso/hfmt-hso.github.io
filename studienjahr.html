@@ -51,7 +51,7 @@ tbody tr:hover td{background:#f7f9fd}tbody tr:hover td.n{background:#f7f9fd}
 #fChips summary{cursor:pointer;list-style:none}#fChips summary::-webkit-details-marker{display:none}
 #fChips>.mini{order:-1}
 .mini{padding:2px 9px;font-size:12px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer;font-family:inherit}.mini:hover{background:var(--blue-bg)}
-.fbody{padding:4px 0 6px}.fbulk{margin-bottom:3px}
+.fbody{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:flex-start;padding:4px 0 6px}.fbulk{display:flex;gap:4px;flex:none;margin:0}.fin{flex:1 1 320px;min-width:0}
 td.n{font-weight:600;white-space:nowrap;max-width:260px;min-width:170px;overflow:hidden;text-overflow:ellipsis}
 td.i,td.s{white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
 td.n,th.n{position:sticky;left:0;background:#fff;z-index:1}th.n{background:var(--blue-bg);z-index:3}
@@ -421,7 +421,7 @@ function chipBox(w,k){
 function filtDet(w,t,keys,inner,offen){
   var an=keys.filter(function(k){ return S.f[w][k]; }), sm=an.length===keys.length?'alle':(!an.length?'keine':(an.length<=3?an.map(function(k){ return k===''?'(leer)':(k==='–'?'ohne Angabe':k); }).join(', '):an.length+' von '+keys.length));
   return '<details data-fd="'+w+'"'+(offen?' open':'')+'><summary>'+t+' <span class="muted">· '+esc(sm)+'</span></summary>'
-    +'<div class="fbody"><div class="fbulk"><button type="button" class="mini" data-w="'+w+'" data-v="1">Alle</button> <button type="button" class="mini" data-w="'+w+'" data-v="0">Keine</button></div>'+inner+'</div></details>';
+    +'<div class="fbody"><div class="fbulk"><button type="button" class="mini" data-w="'+w+'" data-v="1">Alle</button> <button type="button" class="mini" data-w="'+w+'" data-v="0">Keine</button></div><div class="fin">'+inner+'</div></div></details>';
 }
 function chipsBauen(){
   var op={}; document.querySelectorAll('#fChips details[data-fd]').forEach(function(d){ op[d.getAttribute('data-fd')]=d.open; });
