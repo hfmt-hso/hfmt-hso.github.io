@@ -423,15 +423,17 @@ function filtDet(w,t,keys,inner,offen){
   return '<details data-fd="'+w+'"'+(offen?' open':'')+'><summary>'+t+' <span class="muted">· '+esc(sm)+'</span></summary>'
     +'<div class="fbody"><div class="fbulk"><button type="button" class="mini" data-w="'+w+'" data-v="1">Alle</button> <button type="button" class="mini" data-w="'+w+'" data-v="0">Keine</button></div><div class="fin">'+inner+'</div></div></details>';
 }
+// Wie in Eigenes: Das Instrument-Filterfeld zeigt nur Instrumente der angehakten Gattungen; Alle/Keine wirken nur auf die angezeigten
+function sichtIns(){ var v={}; S.d.personen.forEach(function(p){ if(S.f.g[p.g||'']) v[p.i||'']=1; }); return S.fk.i.filter(function(k){ return v[k]; }); }
 function chipsBauen(){
   var op={}; document.querySelectorAll('#fChips details[data-fd]').forEach(function(d){ op[d.getAttribute('data-fd')]=d.open; });
-  var fam={}, famK=[];
-  S.fk.i.forEach(function(k){ var f=famVon(k); if(!fam[f]){ fam[f]=[]; famK.push(f); } fam[f].push(k); });
-  var insH=famK.map(function(f){ return '<div class="chips"><span class="fn">'+esc(f)+'</span>'+fam[f].map(function(k){ return chipBox('i',k); }).join('')+'</div>'; }).join('');
+  var vi=sichtIns();
+  var insH='<div class="chips">'+vi.map(function(k){ return chipBox('i',k); }).join('')+'</div>';
   var staH='<div class="chips">'+S.fk.s.map(function(k){ return chipBox('s',k); }).join('')+'</div>';
   var abH='<div class="chips">'+S.fk.a.map(function(k){ return chipBox('a',k); }).join('')+'</div>';
   var gatH='<div class="chips">'+S.fk.g.map(function(k){ return chipBox('g',k); }).join('')+'</div>';
-  $('fChips').innerHTML='<button type="button" class="mini" data-fa="auf" id="fAuf">alle aufklappen</button>'+filtDet('g','Gattung',S.fk.g,gatH,op.g)+filtDet('i','Instrument',S.fk.i,insH,op.i)+filtDet('s','Status',S.fk.s,staH,op.s)+filtDet('a','Abschluss',S.fk.a,abH,op.a);
+  $('fChips').innerHTML='<button type="button" class="mini" data-fa="auf" id="fAuf">alle aufklappen</button>'+filtDet('g','Gattung',S.fk.g,gatH,op.g)+filtDet('i','Instrument',vi,insH,op.i)+filtDet('s','Status',S.fk.s,staH,op.s)+filtDet('a','Abschluss',S.fk.a,abH,op.a);
+  var fa=$('fAuf'); if(fa) fa.textContent=[].slice.call(document.querySelectorAll('#fChips details')).every(function(d){ return d.open; })?'alle zuklappen':'alle aufklappen';
 }
 $('fChips').addEventListener('change',function(ev){
   var el=ev.target; if(!el.getAttribute||!el.getAttribute('data-k')&&el.getAttribute('data-k')!=='') return;
@@ -441,7 +443,7 @@ $('fChips').addEventListener('click',function(ev){
   var fa=ev.target.closest('[data-fa]');
   if(fa){ var ds=[].slice.call(document.querySelectorAll('#fChips details')), an=ds.some(function(d){ return !d.open; }); ds.forEach(function(d){ d.open=an; }); fa.textContent=an?'alle zuklappen':'alle aufklappen'; return; }
   var b=ev.target.closest('[data-v]'); if(!b) return; var w=b.getAttribute('data-w'), v=b.getAttribute('data-v')==='1';
-  S.fk[w].forEach(function(k){ S.f[w][k]=v; }); chipsBauen(); zeichnen();
+  (w==='i'?sichtIns():S.fk[w]).forEach(function(k){ S.f[w][k]=v; }); chipsBauen(); zeichnen();
 });
 
 var PILL_FARBE={'Geplant':'#cfe2ff','Angefragt':'#ffe0b2','Bestätigt':'#d4edda','Abgesagt':'#f8d7da','Möchte':'#fff9c4','Könnte':'#d7efe9','Gast':'#e8d5f5'};
