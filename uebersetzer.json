@@ -1,176 +1,6 @@
 {
-  "generiert": "2026-12-10T03:07:07.030Z",
+  "generiert": "2026-12-11T03:08:42.047Z",
   "events": [
-    {
-      "datum": "10.12.2026",
-      "uhrzeit": "10:00 Uhr",
-      "endzeit": "13:00 Uhr",
-      "ort": "Forum",
-      "konzertart": null,
-      "marker": null,
-      "werke": [
-        {
-          "pause": true
-        }
-      ],
-      "solisten": [],
-      "ensemble": "4. „bitte lächeln!“ (Uraufführung) (Zaczek) (ca. 10 Min.)",
-      "leitung": [],
-      "aufbauplan": null,
-      "notizen": [],
-      "probenplan": [],
-      "abwesend": null,
-      "eintritt": [],
-      "disposition": [
-        "GP in der Reihenfolge des Konzertes:",
-        "1. Kammermusik Nr. 3, op. 36 Nr. 2 (Cellokonzert) (Hindemith) (ca. 20 Min.)",
-        "2. „Gotcha“ (Uraufführung) (Yin) (ca. 10 Min.)",
-        "— Pause —",
-        "3. Konzert für Violoncello und Orchester (1966) (Ligeti) (ca. 16 Min.)",
-        "4. „bitte lächeln!“ (Uraufführung) (Zaczek) (ca. 10 Min.)",
-        "5. Konzert für Klavier und Orchester Nr.3 (Sz 119, BB 127) (Bearbeitung für Kammerorchester) (Bartók) (ca. 26 Min.)",
-        "Reine Spielzeit: ca. 82 Min. (zzgl. 20 Min. Pause)",
-        "Konzertende: ca. 20:42 Uhr"
-      ],
-      "_eventId": "4hhphkctcm5j8rosml40kkjvp2@google.com",
-      "_titel": "13/14 GP"
-    },
-    {
-      "datum": "10.12.2026",
-      "uhrzeit": "19:00 Uhr",
-      "endzeit": "21:00 Uhr",
-      "ort": "Forum",
-      "konzertart": "Kammerkonzert",
-      "marker": "Vorstellung",
-      "werke": [
-        {
-          "komponist": "Paul Hindemith",
-          "lebensdaten": "1895–1963",
-          "titel": "Kammermusik Nr. 3, op. 36 Nr. 2 (Cellokonzert)",
-          "saetze": [
-            "Sehr lebhafte Viertel",
-            "Sehr langsame Achtel ( ♩= 54)",
-            "Kleines Potpourri. Schnelle Viertel",
-            "Finale. Themes with variations"
-          ],
-          "dauer": "ca. 20 min",
-          "besetzung": "1.1.1.1-1.1.1.0-Str. (1.0.0.1.1)",
-          "urauffuehrung": false,
-          "pause": false,
-          "solisten": [
-            {
-              "instrument": "Violoncello",
-              "name": "Oliwia Meiser",
-              "zusatz": "Konzertexamen, Klasse Prof. Alexey Stadler"
-            }
-          ]
-        },
-        {
-          "komponist": "Niko Yin",
-          "lebensdaten": "2002*",
-          "titel": "„Gotcha“ (Uraufführung)",
-          "saetze": [],
-          "dauer": "ca. 10 min",
-          "besetzung": "1.1.2.1-1.1.1.0-Perk., Hrf.-Str. (1.1.1.1.1)",
-          "urauffuehrung": false,
-          "pause": false
-        },
-        {
-          "pause": true
-        },
-        {
-          "komponist": "György Ligeti",
-          "lebensdaten": "1923–2006",
-          "titel": "Konzert für Violoncello und Orchester (1966)",
-          "saetze": [
-            "Dialogo (Adagio, rubato, cantabile)",
-            "Capriccio (Presto con slancio)"
-          ],
-          "dauer": "ca. 16 min",
-          "besetzung": "1.1.2.1-1.1.1.0-Hrf.-Str. (1.1.1.1.1)",
-          "urauffuehrung": false,
-          "pause": false,
-          "solisten": [
-            {
-              "instrument": "Violoncello",
-              "name": "Clara Eglhuber",
-              "zusatz": "Klasse Prof. Sebastian Klinger"
-            }
-          ]
-        },
-        {
-          "komponist": "Sebastian Zaczek",
-          "lebensdaten": "2002*",
-          "titel": "„bitte lächeln!“ (Uraufführung)",
-          "saetze": [],
-          "dauer": "ca. 10 min",
-          "besetzung": "1.1.2.1-1.1.1.0-Perk., Hrf.-Str. (1.1.1.1.1)",
-          "urauffuehrung": false,
-          "pause": false
-        },
-        {
-          "komponist": "Béla Bartók",
-          "lebensdaten": "1881–1945",
-          "titel": "Konzert für Klavier und Orchester Nr.3 (Sz 119, BB 127) (Bearbeitung für Kammerorchester)",
-          "saetze": [
-            "Allegretto",
-            "Adagio religioso",
-            "Allegro vivace"
-          ],
-          "dauer": "ca. 26 min",
-          "besetzung": "1.1.2.1-1.1.1.0-Perk., Hrf.-Str. (1.1.1.1.1)",
-          "urauffuehrung": false,
-          "pause": false,
-          "solisten": [
-            {
-              "instrument": "Klavier",
-              "name": "Sergi Pacheco Portalés",
-              "zusatz": "Konzertexamen, Klasse Prof. Stepan Simonyan"
-            }
-          ]
-        }
-      ],
-      "solisten": [
-        {
-          "instrument": "Violoncello",
-          "name": "Oliwia Meiser",
-          "zusatz": "Konzertexamen, Klasse Prof. Alexey Stadler"
-        },
-        {
-          "instrument": "Violoncello",
-          "name": "Clara Eglhuber",
-          "zusatz": "Klasse Prof. Sebastian Klinger"
-        },
-        {
-          "instrument": "Klavier",
-          "name": "Sergi Pacheco Portalés",
-          "zusatz": "Konzertexamen, Klasse Prof. Stepan Simonyan"
-        }
-      ],
-      "ensemble": "Kammerorchester der HfMT",
-      "leitung": [
-        {
-          "name": "Roland Böer",
-          "werk": "",
-          "klasse": ""
-        }
-      ],
-      "aufbauplan": null,
-      "notizen": [],
-      "probenplan": [
-        "* Konzertende ca. 20:42 Uhr"
-      ],
-      "abwesend": null,
-      "eintritt": [
-        "Eintritt: 14 €, ermäßigt: 8 €",
-        "Ermäßigungen gelten für Schüler:innen und Studierende sowie Berechtigte nach SGB.",
-        "Tickets gibt es bei Eventim (Ticketlink hier einfügen).",
-        "Unsere",
-        "Abendkasse öffnet eine Stunde vor Veranstaltungsbeginn."
-      ],
-      "_eventId": "6kjv6b3s2nm7umhhr3ej5ohgs3@google.com",
-      "_titel": "13/14 (1)"
-    },
     {
       "datum": "11.12.2026",
       "uhrzeit": "17:30 Uhr",
@@ -4866,9 +4696,9 @@
       "hinweis": "Programm folgt"
     },
     {
-      "datum": "10.12.2026",
-      "uhrzeit": "16:00 Uhr",
-      "ort": "blau 103",
+      "datum": "01.10.2027",
+      "uhrzeit": "00:00 Uhr",
+      "ort": "",
       "konzertart": null,
       "marker": null,
       "werke": [],
@@ -4878,14 +4708,14 @@
       "aufbauplan": null,
       "notizen": [],
       "abwesend": null,
-      "endzeit": "22:00 Uhr",
-      "_eventId": "1ppf3a2o18jq5mne1c47krq6pj@google.com",
-      "_titel": "13/14 Garderobe"
+      "endzeit": "00:00 Uhr",
+      "_eventId": "3tr8vn6fis1ghr0orsqa316elc@google.com",
+      "_titel": "HSO 1"
     },
     {
-      "datum": "10.12.2026",
-      "uhrzeit": "16:00 Uhr",
-      "ort": "blau 102",
+      "datum": "01.04.2028",
+      "uhrzeit": "00:00 Uhr",
+      "ort": "",
       "konzertart": null,
       "marker": null,
       "werke": [],
@@ -4895,9 +4725,26 @@
       "aufbauplan": null,
       "notizen": [],
       "abwesend": null,
-      "endzeit": "22:00 Uhr",
-      "_eventId": "3i56vj075g2ta00onlsfgknte8@google.com",
-      "_titel": "13/14 Garderobe"
+      "endzeit": "00:00 Uhr",
+      "_eventId": "5ai1so32gki15uvj4gfcttcts8@google.com",
+      "_titel": "Phase Gilbert"
+    },
+    {
+      "datum": "03.07.2028",
+      "uhrzeit": "00:00 Uhr",
+      "ort": "",
+      "konzertart": null,
+      "marker": null,
+      "werke": [],
+      "solisten": [],
+      "ensemble": null,
+      "leitung": [],
+      "aufbauplan": null,
+      "notizen": [],
+      "abwesend": null,
+      "endzeit": "00:00 Uhr",
+      "_eventId": "4cforcpp0d0vn19nejao3ad6eo@google.com",
+      "_titel": "HSO 4 optional"
     }
   ]
 }
