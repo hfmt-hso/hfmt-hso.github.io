@@ -92,6 +92,25 @@ svg{display:block;margin:0 auto;touch-action:none}
 .bes-solorow{display:flex;gap:6px;align-items:center;margin-bottom:4px}
 .bes-solorow input{min-width:0}
 .bes-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+/* Umbauplan (Ablauf je Werk) */
+.um-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+.um-table th{text-align:left;font-size:10.5px;color:var(--text-muted);font-weight:600;padding:4px 6px;border-bottom:1px solid var(--border)}
+.um-table td{vertical-align:top;padding:6px;border-bottom:0.5px solid var(--border)}
+.um-table tr.um-pause td{background:var(--amber-light)}
+.um-table tr.um-erst td{background:var(--blue-light)}
+.um-table tr.um-bleibt td.um-was{opacity:.55;text-decoration:line-through}
+.um-table ul{margin:0;padding-left:16px}
+.um-table input[type=text],.um-table textarea,.um-felder input,.um-felder textarea{font-family:inherit;font-size:12px;padding:4px 6px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--text);width:100%}
+.um-table textarea,.um-felder textarea{resize:vertical;min-height:34px}
+.um-felder{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.um-felder label{display:flex;flex-direction:column;gap:3px;font-size:10.5px;color:var(--text-muted);flex:1;min-width:200px}
+.um-kopf{font-weight:600;font-size:12px}
+.um-sub{color:var(--text-muted);font-size:11px}
+.um-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.um-print{font-family:inherit;color:#000}
+.um-print table{width:100%;border-collapse:collapse;font-size:8.5pt}
+.um-print th,.um-print td{border:0.5pt solid #888;padding:2mm;text-align:left;vertical-align:top}
+.um-print ul{margin:0;padding-left:4mm}
 /* Druck/PDF: jeder Aufbau auf einer eigenen A4-Hochformat-Seite, Bühnenplan so skaliert, dass er komplett auf die Seite passt
    (Aufbau wird in #print-area aufgebaut, siehe baueDruckBereich()). */
 #print-area{display:none}
@@ -195,6 +214,7 @@ body.readonly .readonly-badge{display:flex;flex-direction:column;align-items:cen
 
 <div id="status" class="status-line"></div>
 <div class="stage-wrap"><svg id="stage"></svg></div>
+<div id="umbau-panel" class="aufbau-panel"></div>
 <div id="print-area"></div>
 
 <script>
@@ -445,7 +465,7 @@ function ladeAusgewaehltesEvent(vorabState){
   const idx=+document.getElementById('event-select').value;
   const ev=EVENTS[idx]; if(!ev) return;
   CURRENT={ev, total:leereBesetzung()};
-  AUFBAU=1; STASH={}; AUTO_SIG={}; WERK_AUFBAU={}; BESETZUNG_EDIT={}; SOLO_EDIT={}; SOLO_ON={};
+  AUFBAU=1; STASH={}; AUTO_SIG={}; WERK_AUFBAU={}; BESETZUNG_EDIT={}; SOLO_EDIT={}; SOLO_ON={}; umLeer();
   CURRENT.total=totalFuer(1);
   zeigeStat();
   /* Wichtig (Session 10 – vorher toter Code): Ist für diesen Termin bereits ein Aufbauplan gespeichert
@@ -1042,6 +1062,7 @@ function renderAufbauUi(){
     info.textContent=`Aufbau ${AUFBAU} – Werke: `+werkeFuer(AUFBAU).map(w=>(w.komponist?w.komponist+': ':'')+(w.titel||'')).join(' · ');
   } else { tabs.innerHTML=''; info.textContent=''; }
   renderBesetzungUi();
+  renderUmbauUi();
 }
 
 /* ───────────────────────── Podest-Editor (Höhe/Breite/Tiefe pro Reihe) ───────────────────────── */
@@ -1687,6 +1708,7 @@ function serCfg(){
   if(Object.keys(s).length) c.s=s;
   if(Object.keys(so).length) c.so=so;
   if(Object.keys(bo).length) c.bo=bo;
+  const um=umCfg(); if(um) c.um=um;
   return Object.keys(c).length ? c : null;
 }
 function baueplanLink(){
@@ -1754,6 +1776,7 @@ function applyState(state){
     const b=cfg.bo[a]||{};
     BESETZUNG_EDIT[a]=Object.assign(leereBesetzung(), b, {percNamen:Array.isArray(b.percNamen)?b.percNamen.slice():[]});
   });
+  umAusCfg(cfg.um);
   const pods = podestsFromState(state.podests);
   if(pods.length) PODESTS = pods;
   BOXES = boxesFromState(state.boxes);
@@ -1797,6 +1820,7 @@ function baueDruckBereich(){
       +'<div class="pa-svg">'+svg.outerHTML+'</div></section>';
   });
   if(AUFBAU!==start) wechsleAufbau(start); else renderStage();
+  html+=umDruckHtml();
   area.innerHTML=html;
 }
 function raeumeDruckBereichAuf(){ const a=document.getElementById('print-area'); if(a) a.innerHTML=''; }
@@ -1807,6 +1831,158 @@ function druckeAufbauplan(){
 }
 window.addEventListener('beforeprint',()=>{ if(CURRENT) baueDruckBereich(); });
 window.addEventListener('afterprint',raeumeDruckBereichAuf);
+
+
+/* ───────────────────────── Umbauplan: Ablauf je Werk (für Studierende / Aufbauhelfer:innen) ─────────────────────────
+   Leitet aus den Besetzungen der Werke (Konzertreihenfolge) ab, was zwischen zwei Stücken auf- bzw. abgebaut wird:
+   Streicher/Bläser (Stühle), Pauken, Harfe, Tasten, Schlagwerk, Solist:innen. "Wer" und "Notiz" je Werk, externe
+   Zulieferer und Empfänger:innen der Mail werden im Plan mitgespeichert (cfg.um, siehe serCfg()/applyState()). */
+let UM = {rows:{}, to:'', ext:'', start:''};
+function escA(x){ return esc(x).replace(/"/g,'&quot;'); }
+function umLeer(){ UM = {rows:{}, to:'', ext:'', start:''}; }
+const UM_NAMEN = [['vl1','1. Violine','1. Violinen'],['vl2','2. Violine','2. Violinen'],['va','Viola','Violen'],['vc','Cello','Celli'],['kb','Kontrabass','Kontrabässe'],
+  ['fl','Flöte','Flöten'],['ob','Oboe','Oboen'],['cl','Klarinette','Klarinetten'],['fg','Fagott','Fagotte'],['hr','Horn','Hörner'],['tp','Trompete','Trompeten'],['tb','Posaune','Posaunen'],['tu','Tuba','Tuben']];
+const UM_EXTRA = [['pk','Pauken'],['hrf','Harfe'],['cel','Celesta'],['kl','Klavier/Flügel'],['org','Orgel'],['cem','Cembalo']];
+function umStuehle(o){ return o.fl+o.ob+o.cl+o.fg+o.hr+o.tp+o.tb+o.tu+o.pk+o.percNamen.length+o.percExtra+o.vl1+o.vl2+o.va+o.vc; }
+function umSolisten(w){ return (w&&w.solisten||[]).filter(s=>s&&(s.instrument||soloNameOk(s.name))).map(s=>soloText({instrument:s.instrument,name:s.name})); }
+function umDiff(a,b,wa,wb){
+  const it=[];
+  const grp=[['Streicher',['vl1','vl2','va','vc','kb']],['Holzbläser',['fl','ob','cl','fg']],['Blechbläser',['hr','tp','tb','tu']]];
+  const kurz={vl1:'1. Vl.',vl2:'2. Vl.',va:'Va.',vc:'Vc.',kb:'Kb.',fl:'Fl.',ob:'Ob.',cl:'Kl.',fg:'Fg.',hr:'Hr.',tp:'Trp.',tb:'Pos.',tu:'Tb.'};
+  grp.forEach(([n,ks])=>{
+    const t=ks.filter(k=>(b[k]||0)!==(a[k]||0)).map(k=>kurz[k]+' '+(a[k]||0)+' → '+(b[k]||0));
+    if(t.length) it.push(n+': '+t.join(', '));
+  });
+  UM_EXTRA.forEach(([k,n])=>{
+    const x=a[k]||0, y=b[k]||0; if(x===y) return;
+    if(k==='hrf'&&(x>0&&y>0)) it.push('Harfen: '+x+' → '+y);
+    else it.push(n+(y>x?' aufbauen':' abbauen'));
+  });
+  const neu=b.percNamen.filter(n=>!a.percNamen.includes(n)), weg=a.percNamen.filter(n=>!b.percNamen.includes(n));
+  if(neu.length) it.push('Schlagwerk aufbauen: '+neu.join(', '));
+  if(weg.length) it.push('Schlagwerk abbauen: '+weg.join(', '));
+  const dp=b.percExtra-a.percExtra; if(dp) it.push((dp>0?'+':'−')+Math.abs(dp)+' Schlagwerker:in');
+  const sa=umSolisten(wa), sb=umSolisten(wb);
+  const sn=sb.filter(x=>!sa.includes(x)), sw=sa.filter(x=>!sb.includes(x));
+  if(sn.length) it.push('Solist:in aufstellen: '+sn.join('; '));
+  if(sw.length) it.push('Solist:in abbauen: '+sw.join('; '));
+  const dst=umStuehle(b)-umStuehle(a);
+  if(it.length && dst) it.unshift('Stühle gesamt ca. '+umStuehle(a)+' → '+umStuehle(b)+' ('+(dst>0?'+':'−')+Math.abs(dst)+')');
+  return it;
+}
+function umZeilen(){
+  if(!CURRENT) return [];
+  const W=CURRENT.ev.werke, rows=[];
+  W.forEach((w,i)=>{
+    const key=werkKey(w), b=parseBesetzung(w.besetzung);
+    const titel=(w.komponist?w.komponist+': ':'')+(w.titel||'');
+    const bes=formatBesetzung(b)+(besetzungExtras(b)?', '+besetzungExtras(b):'');
+    if(i===0){
+      const so=umSolisten(w);
+      rows.push({key,titel,bes,typ:'erst',kopf:'Erstaufbau im Saal',
+        items:['Aufbau lt. Plan („Aufbau 1“) – Stühle für dieses Stück ca. '+umStuehle(b)+(b.kb?', '+b.kb+' Basshocker':'')+', Dirigierpodest, Pulte']
+          .concat(b.hrf||b.pk||b.kl||b.cel||b.org||b.cem?['Dazu: '+besetzungExtras(b)]:[]).concat(so.length?['Solist:in: '+so.join('; ')]:[])});
+      return;
+    }
+    const prev=W[i-1], a=parseBesetzung(prev.besetzung);
+    const pause = (w.nachPause && !prev.nachPause) || werkAufbau(w)!==werkAufbau(prev);
+    let items=umDiff(a,b,prev,w);
+    if(!items.length) items=['keine Änderung der Besetzung'];
+    rows.push({key,titel,bes,typ:pause?'pause':'umbau',kopf:pause?'Pausenumbau':'Umbau',items});
+  });
+  return rows;
+}
+function umSet(key,f,v){ UM.rows[key]=UM.rows[key]||{}; UM.rows[key][f]=v; }
+function umSetI(i,f,v){ const w=CURRENT&&CURRENT.ev.werke[i]; if(w) umSet(werkKey(w),f,v); }
+function umSetG(f,v){ UM[f]=v; }
+function umHatInhalt(){ return !!(UM.to||UM.ext||UM.start||Object.keys(UM.rows).some(k=>{const r=UM.rows[k]; return r&&(r.wer||r.notiz||r.bleibt);})); }
+function umCfg(){
+  if(!umHatInhalt()) return null;
+  const rows={};
+  Object.keys(UM.rows).forEach(k=>{ const r=UM.rows[k]; if(r&&(r.wer||r.notiz||r.bleibt)) rows[k]={w:r.wer||'',n:r.notiz||'',b:r.bleibt?1:0}; });
+  return {r:rows, to:UM.to||'', ext:UM.ext||'', st:UM.start||''};
+}
+function umAusCfg(c){
+  umLeer(); if(!c) return;
+  UM.to=c.to||''; UM.ext=c.ext||''; UM.start=c.st||'';
+  Object.keys(c.r||{}).forEach(k=>{ const r=c.r[k]; UM.rows[k]={wer:r.w||'',notiz:r.n||'',bleibt:!!r.b}; });
+}
+function umUmbauToggle(i,on){ const w=CURRENT.ev.werke[i]; umSet(werkKey(w),'bleibt',on); renderUmbauUi(); }
+function renderUmbauUi(){
+  const box=document.getElementById('umbau-panel'); if(!box) return;
+  if(!CURRENT){ box.innerHTML=''; return; }
+  const rows=umZeilen(); const ro=READONLY;
+  const ev=CURRENT.ev;
+  const tr=rows.map((r,i)=>{
+    const u=UM.rows[r.key]||{}; const bleibt=!!u.bleibt&&r.typ!=='erst';
+    const cls=(r.typ==='erst'?'um-erst':r.typ==='pause'?'um-pause':'')+(bleibt?' um-bleibt':'');
+    const was='<div class="um-kopf">'+esc(r.kopf)+'</div><div>'+esc(r.titel)+'</div><div class="um-sub">'+esc(r.bes)+'</div>';
+    const list='<ul>'+r.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+    const bleibtUi = (!ro&&r.typ!=='erst') ? '<label class="um-sub" style="display:block;margin-top:4px"><input type="checkbox" '+(bleibt?'checked':'')+' onchange="umUmbauToggle('+i+',this.checked)"> bleibt stehen</label>' : (bleibt?'<div class="um-sub">bleibt stehen</div>':'');
+    const wer = ro ? esc(u.wer||'') : '<input type="text" value="'+escA(u.wer||'')+'" placeholder="Name(n)" oninput="umSetI('+i+',\'wer\',this.value)">';
+    const notiz = ro ? esc(u.notiz||'').replace(/\n/g,'<br>') : '<textarea placeholder="Notiz" oninput="umSetI('+i+',\'notiz\',this.value)">'+esc(u.notiz||'')+'</textarea>';
+    return '<tr class="'+cls+'"><td class="um-was">'+was+'</td><td>'+list+bleibtUi+'</td><td>'+wer+'</td><td>'+notiz+'</td></tr>';
+  }).join('');
+  const felder = ro ? (
+      (UM.start?'<div class="um-sub" style="margin-top:6px"><b>Start / Treffpunkt:</b> '+esc(UM.start)+'</div>':'')
+     +(UM.ext?'<div class="um-sub" style="margin-top:6px"><b>Externe Zulieferer:</b> '+esc(UM.ext).replace(/\n/g,'<br>')+'</div>':'')
+    ) : '<div class="um-felder">'
+      +'<label>Start / Treffpunkt (z. B. Aufbau ab 14:00, Treffpunkt Bühneneingang)<input type="text" value="'+escA(UM.start)+'" oninput="umSetG(\'start\',this.value)"></label>'
+      +'<label>Externe Zulieferer (Firma, Ansprechperson, Anlieferzeit)<textarea oninput="umSetG(\'ext\',this.value)">'+esc(UM.ext)+'</textarea></label>'
+      +'<label>Empfänger:innen der Mail (E-Mail-Adressen, mit Komma)<input type="text" value="'+escA(UM.to)+'" oninput="umSetG(\'to\',this.value)"></label>'
+      +'</div>';
+  const actions = ro ? '' : '<div class="um-actions no-print"><button class="btn" onclick="umMailOeffnen()">✉ Mail an Beteiligte vorbereiten</button>'
+      +'<button class="btn secondary" onclick="umTextKopieren()">📋 Ablauf als Text kopieren</button></div>'
+      +'<div class="um-sub no-print" style="margin-top:6px">Wer, Notizen und Zulieferer werden mit „💾 Plan speichern“ gesichert. Die Mail verlinkt die gespeicherte Nur-Ansicht – also vorher speichern.</div>';
+  box.innerHTML='<details open><summary>Ablauf / Umbauplan je Werk – '+esc(ev.titel||'')+' – '+esc(ev.datum||'')+'</summary>'
+    +'<div class="hinweis">Vorschlag aus den Besetzungen in Konzertreihenfolge. Pausenumbau gelb markiert. „bleibt stehen“ streicht einen Umbau durch, wenn der Aufbau für dieses Stück unverändert bleibt.</div>'
+    +'<table class="um-table"><thead><tr><th style="width:26%">Stück</th><th style="width:36%">Auf-/Abbau</th><th style="width:16%">Wer</th><th style="width:22%">Notiz</th></tr></thead><tbody>'+tr+'</tbody></table>'
+    +felder+actions+'</details>';
+}
+function umText(){
+  const ev=CURRENT.ev, rows=umZeilen();
+  const L=['Ablauf Aufbau/Umbau – '+(ev.titel||'')+' – '+(ev.datum||''),''];
+  if(UM.start) L.push('Start / Treffpunkt: '+UM.start,'');
+  rows.forEach((r,i)=>{
+    const u=UM.rows[r.key]||{}; const bleibt=!!u.bleibt&&r.typ!=='erst';
+    L.push((i+1)+'. '+r.kopf+' – '+r.titel);
+    if(bleibt) L.push('   bleibt stehen');
+    else r.items.forEach(x=>L.push('   • '+x));
+    if(u.wer) L.push('   Wer: '+u.wer);
+    if(u.notiz) L.push('   Hinweis: '+String(u.notiz).replace(/\n/g,' '));
+  });
+  if(UM.ext) L.push('','Externe Zulieferer: '+UM.ext.replace(/\n/g,' · '));
+  return L.join('\n');
+}
+function umLink(){ return location.origin+location.pathname+'?ev='+encodeURIComponent(CURRENT.ev.eventId)+'&ansicht=readonly'; }
+function umTextKopieren(){
+  if(!CURRENT) return;
+  navigator.clipboard.writeText(umText()).then(()=>alert('Ablauf als Text kopiert.')).catch(()=>prompt('Text kopieren:', umText()));
+}
+function umMailOeffnen(){
+  if(!CURRENT) return;
+  const ev=CURRENT.ev;
+  const betreff='Aufbau/Umbau – '+(ev.titel||'')+' – '+(ev.datum||'');
+  const kopf='Liebe Beteiligte,\n\nhier der Ablauf für Aufbau und Umbau zu '+(ev.titel||'')+' am '+(ev.datum||'')+'. Den Bühnenplan und den Ablauf je Werk finden Sie hier:\n'+umLink()+'\n\n';
+  let body=kopf+umText()+'\n\nBitte melden Sie sich kurz, wenn Sie nicht dabei sein können.\n\nBeste Grüße';
+  let mailto='mailto:'+encodeURIComponent(UM.to||'').replace(/%2C/gi,',').replace(/%40/g,'@')+'?subject='+encodeURIComponent(betreff)+'&body='+encodeURIComponent(body);
+  if(mailto.length>6000){
+    navigator.clipboard&&navigator.clipboard.writeText(body).catch(()=>{});
+    body=kopf+'(Der ausführliche Ablauf steht im Link; der vollständige Text liegt in der Zwischenablage.)\n\nBeste Grüße';
+    mailto='mailto:'+encodeURIComponent(UM.to||'').replace(/%2C/gi,',').replace(/%40/g,'@')+'?subject='+encodeURIComponent(betreff)+'&body='+encodeURIComponent(body);
+  }
+  location.href=mailto;
+}
+function umDruckHtml(){
+  if(!CURRENT) return '';
+  const ev=CURRENT.ev, rows=umZeilen();
+  const tr=rows.map(r=>{ const u=UM.rows[r.key]||{}; const bleibt=!!u.bleibt&&r.typ!=='erst';
+    return '<tr><td><b>'+esc(r.kopf)+'</b><br>'+esc(r.titel)+'<br><small>'+esc(r.bes)+'</small></td><td>'+(bleibt?'bleibt stehen':'<ul>'+r.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>')+'</td><td>'+esc(u.wer||'')+'</td><td>'+esc(u.notiz||'')+'</td></tr>'; }).join('');
+  return '<section class="pa-sec um-print"><div class="pa-head"><h1>Ablauf Aufbau/Umbau – '+esc(ev.titel||'')+' – '+esc(ev.datum||'')+'</h1>'
+    +(UM.start?'<div class="pa-werke">Start / Treffpunkt: '+esc(UM.start)+'</div>':'')
+    +(UM.ext?'<div class="pa-werke">Externe Zulieferer: '+esc(UM.ext)+'</div>':'')+'</div>'
+    +'<table><thead><tr><th>Stück</th><th>Auf-/Abbau</th><th>Wer</th><th>Notiz</th></tr></thead><tbody>'+tr+'</tbody></table></section>';
+}
 
 /* ───────────────────────── Automatisches Speichern ins Übersetzer-Sheet ───────────────────────── */
 function speichereAufbauplan(){
