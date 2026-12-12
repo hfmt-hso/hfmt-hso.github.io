@@ -377,7 +377,15 @@ button:disabled{opacity:.5;cursor:default}
     box.appendChild(fl);
     var res = mk('div', 'res'); var big = mk('div', 'big'); var pre = mk('pre'); res.appendChild(big); res.appendChild(pre); box.appendChild(res);
     var hint = '';
+    var PI = {};
+    function cur() {
+      var Q = { basis: num(PI.basis.value), folge: num(PI.folge.value), minimum: num(PI.minimum.value), runden: num(PI.runden.value) || 1, ref: num(PI.ref.value) || 60, tvk: {}, pl: [] };
+      MAT_KEYS.forEach(function (k) { Q.tvk[k] = num(PI['t' + k].value); });
+      for (var i = 0; i < 5; i++) Q.pl.push([i < 4 ? num(PI['b' + i].value) : 100000, num(PI['f' + i].value)]);
+      return Q;
+    }
     function calc() {
+      var P = cur();
       var pl = num(inP.value), n = Math.max(1, Math.round(num(inN.value)) || 1), min = num(inD.value);
       var ft = num(P.tvk[sel.value]) || 1;
       var fp = num(P.pl[P.pl.length - 1][1]), stufe = 'ab ' + P.pl[P.pl.length - 2][0] + ' Plätzen';
@@ -411,14 +419,21 @@ button:disabled{opacity:.5;cursor:default}
     });
     sel.addEventListener('change', function () { hint = ''; calc(); });
     [inP, inN, inD].forEach(function (el) { el.addEventListener('input', calc); });
+    var det = mk('details'); det.appendChild(mk('summary', '', 'Faktoren und Stufen (zum Ausprobieren änderbar, wird nicht gespeichert)'));
+    var wrap = mk('div'); wrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;margin:10px 0';
+    function pin(key, label, val, w) {
+      var l = mk('label', '', label); l.style.cssText = 'display:flex;flex-direction:column;gap:3px;font-size:12px;color:#555';
+      var i = mk('input'); i.type = 'number'; i.step = 'any'; i.value = val; i.style.cssText = 'width:' + (w || 80) + 'px;font-size:15px;padding:6px 8px;border:1px solid #c9c9ce;border-radius:8px';
+      i.addEventListener('input', calc); PI[key] = i; l.appendChild(i); wrap.appendChild(l);
+    }
+    pin('basis', 'Grundbetrag (€)', num(P.basis), 90); pin('folge', 'Weitere Vorst. (%)', num(P.folge), 90); pin('minimum', 'Mindestgebühr (€)', num(P.minimum), 90); pin('runden', 'Runden auf (€)', num(P.runden), 70); pin('ref', 'Dauer-Bezug (Min.)', num(P.ref), 70);
+    MAT_KEYS.forEach(function (k) { pin('t' + k, 'Faktor ' + k, num(P.tvk[k]), 70); });
+    P.pl.forEach(function (st, i) { if (i < 4) pin('b' + i, 'Plätze unter', num(st[0]), 80); pin('f' + i, i < 4 ? 'Faktor' : 'Faktor darüber', num(st[1]), 70); });
+    det.appendChild(wrap);
+    var rs = mk('button', 'sec', 'Auf gespeicherte Werte zurücksetzen'); rs.type = 'button';
+    rs.onclick = function () { buildMat(); };
+    det.appendChild(rs); box.appendChild(det);
     calc();
-    var det = mk('details'); det.appendChild(mk('summary', '', 'Faktoren und Stufen'));
-    var t = mk('table');
-    function row(a, b) { var r = mk('tr'); r.appendChild(mk('td', '', a)); r.appendChild(mk('td', '', b)); t.appendChild(r); }
-    row('Grundbetrag', eur(num(P.basis))); row('Weitere Vorstellung', num(P.folge) + ' % des Satzes'); row('Mindestgebühr', eur(num(P.minimum))); row('Runden auf', num(P.runden) + ' €');
-    MAT_KEYS.forEach(function (k) { row('TVK-Gruppe ' + k, fak(num(P.tvk[k]))); });
-    P.pl.forEach(function (st, i) { row(i < P.pl.length - 1 ? 'Plätze unter ' + st[0] : 'Plätze darüber', fak(num(st[1]))); });
-    det.appendChild(t); box.appendChild(det);
     box.appendChild(mk('div', 'note', 'Richtwert für die Leihgebühr von Aufführungsmaterial, netto. Die TVK-Gruppe richtet sich nach den Planstellen des Orchesters (D unter 56, C ab 56, B ab 66, B/F ab 78, A ab 99, A/F1 ab 130). Endgültige Preise nach Absprache.'));
   }
 
