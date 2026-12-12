@@ -50,6 +50,22 @@ button:disabled{opacity:.5;cursor:default}
 .person{border-top:1px solid #eee;padding-top:10px;margin-top:12px}
 .person .pn{font-weight:600}
 .person .sub{margin-bottom:4px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{background:#e8e8ed;color:#1d1d1f}
+.tabs button.on{background:#1d1d1f;color:#fff}
+.mat{background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.mat .fl{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
+.mat .fl label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#555}
+.mat .fl input,.mat .fl select{font-size:16px;padding:9px 10px;border:1px solid #c9c9ce;border-radius:8px;width:auto}
+.mat .res{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.mat .big{min-width:220px;padding:12px 16px;border:1px solid #e5e5ea;border-radius:10px}
+.mat .big .v{font-size:30px;font-weight:600}
+.mat .big .h{font-size:13px;color:#666;margin-top:6px;max-width:260px}
+.mat pre{flex:1;min-width:280px;margin:0;padding:10px 12px;background:#fafafa;border:1px solid #e5e5ea;border-radius:8px;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+.mat table{border-collapse:collapse;font-size:14px;margin:8px 0}
+.mat td,.mat th{border-bottom:1px solid #eee;padding:4px 12px 4px 0;text-align:left}
+.mat details{margin-top:16px}
+.mat .note{font-size:13px;color:#666;margin-top:12px;line-height:1.5}
 @media(max-width:700px){
   .wrap{padding:10px}
   .hd{display:none}
@@ -87,6 +103,11 @@ button:disabled{opacity:.5;cursor:default}
     <span id="count" class="count"></span>
     <button id="btnOut" class="sec">Abmelden</button>
   </div>
+  <div class="tabs">
+    <button id="tabK" class="on" type="button">Kontakte</button>
+    <button id="tabM" type="button">Materialgebühr</button>
+  </div>
+  <div id="viewK">
   <div class="bar">
     <input id="q" type="search" class="grow" placeholder="Suchen: Ensemble, Ort, Name, E-Mail …" autocomplete="off">
   </div>
@@ -94,6 +115,8 @@ button:disabled{opacity:.5;cursor:default}
     <div class="hd"><div>Ensemble</div><div>Ansprechpersonen</div></div>
     <div id="items"></div>
   </div>
+  </div>
+  <div id="viewM" class="hidden"><div class="mat" id="matBox"></div></div>
 </div>
 
 <div id="detail" class="ov hidden"><div class="card" id="card"></div></div>
@@ -105,6 +128,8 @@ button:disabled{opacity:.5;cursor:default}
   var INACTIVE_MS = 20 * 60 * 1000;
   var KEY = 'kt_s';
   var all = [];
+  var matP = null;
+  var openMat = /[#&]material/.test(location.hash || '');
   var lastAct = Date.now();
   var session = null;
   var inactTimer = null;
@@ -137,7 +162,7 @@ button:disabled{opacity:.5;cursor:default}
   }
   function logout(message) {
     clearSession();
-    session = null; all = [];
+    session = null; all = []; matP = null;
     clearInterval(inactTimer);
     $('items').textContent = '';
     show('app', false); show('detail', false);
@@ -201,7 +226,10 @@ button:disabled{opacity:.5;cursor:default}
     api({ action: 'data', session: session.s }).then(function (res) {
       if (!res || !res.ok) { logout('Bitte neu anmelden.'); return; }
       all = res.ensembles.map(prepare);
+      matP = res.material || null;
       render();
+      buildMat();
+      showView(openMat ? 'M' : 'K');
     }).catch(function () { $('count').textContent = 'Laden fehlgeschlagen'; });
   }
 
@@ -307,6 +335,92 @@ button:disabled{opacity:.5;cursor:default}
   }
   $('detail').onclick = function (e) { if (e.target === $('detail')) show('detail', false); };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') show('detail', false); });
+
+  /* ----- Materialgebühr (nur lesen; Parameter kommen nach dem Login vom Server) ----- */
+  var MAT_KEYS = ['A/F1', 'A/F2', 'A', 'B/F', 'B', 'C', 'D', 'Haustarif', 'Rundfunk', 'sonstige'];
+  function showView(v) {
+    show('viewK', v === 'K'); show('viewM', v === 'M');
+    $('tabK').classList.toggle('on', v === 'K'); $('tabM').classList.toggle('on', v === 'M');
+  }
+  $('tabK').onclick = function () { showView('K'); };
+  $('tabM').onclick = function () { showView('M'); };
+  function num(x) { return Number(String(x == null ? '' : x).replace(',', '.')) || 0; }
+  function eur(x) { return x.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; }
+  function fak(x) { return x.toLocaleString('de-DE', { maximumFractionDigits: 3 }); }
+  function matGroup(e) {
+    var t = txt(e.tvk).replace(/\s*\(.*$/, '').trim().toUpperCase().replace(/\s+/g, '');
+    var pl = num(e.plan), pn = pl ? ', ' + pl + ' Planstellen' : '';
+    if (MAT_KEYS.indexOf(t) >= 0) return { key: t, hint: 'TVK-Gruppe ' + t + pn };
+    if (/^HAUS/.test(t)) return { key: 'Haustarif', hint: 'Haustarif' + pn };
+    if (/^RUND/.test(t)) return { key: 'Rundfunk', hint: 'Rundfunk' + pn };
+    if (pl > 0) {
+      var k = pl >= 130 ? 'A/F1' : pl >= 99 ? 'A' : pl >= 78 ? 'B/F' : pl >= 66 ? 'B' : pl >= 56 ? 'C' : 'D';
+      return { key: k, hint: 'Gruppe ' + k + ' aus ' + pl + ' Planstellen berechnet' };
+    }
+    return { key: 'sonstige', hint: 'Keine Gruppe hinterlegt, bitte Gruppe wählen' };
+  }
+  function buildMat() {
+    var box = $('matBox'); box.textContent = '';
+    var P = matP;
+    if (!P || !P.tvk || !P.pl) { box.appendChild(mk('div', 'empty', 'Es sind noch keine Parameter hinterlegt.')); return; }
+    var fl = mk('div', 'fl');
+    function field(label, el) { var l = mk('label', '', label); l.appendChild(el); fl.appendChild(l); return el; }
+    var inE = mk('input'); inE.type = 'text'; inE.setAttribute('list', 'matL'); inE.placeholder = 'Haus tippen oder wählen'; inE.style.width = '260px'; inE.autocomplete = 'off';
+    var dl = mk('datalist'); dl.id = 'matL';
+    all.slice().sort(function (a, b) { return txt(a.ensemble).localeCompare(txt(b.ensemble), 'de'); }).forEach(function (e) { var o = mk('option'); o.value = e.ensemble; dl.appendChild(o); });
+    var lE = mk('label', '', 'Haus / Ensemble'); lE.appendChild(inE); lE.appendChild(dl); fl.appendChild(lE);
+    var sel = mk('select'); MAT_KEYS.forEach(function (k) { var o = mk('option', '', k); if (k === 'B') o.selected = true; sel.appendChild(o); });
+    field('TVK-Gruppe', sel);
+    var inP = mk('input'); inP.type = 'number'; inP.style.width = '90px'; field('Plätze (Haus)', inP);
+    var inN = mk('input'); inN.type = 'number'; inN.value = 1; inN.style.width = '80px'; field('Vorstellungen', inN);
+    var inD = mk('input'); inD.type = 'number'; inD.value = 60; inD.style.width = '80px'; field('Dauer (Min.)', inD);
+    box.appendChild(fl);
+    var res = mk('div', 'res'); var big = mk('div', 'big'); var pre = mk('pre'); res.appendChild(big); res.appendChild(pre); box.appendChild(res);
+    var hint = '';
+    function calc() {
+      var pl = num(inP.value), n = Math.max(1, Math.round(num(inN.value)) || 1), min = num(inD.value);
+      var ft = num(P.tvk[sel.value]) || 1;
+      var fp = num(P.pl[P.pl.length - 1][1]), stufe = 'ab ' + P.pl[P.pl.length - 2][0] + ' Plätzen';
+      for (var i = 0; i < P.pl.length; i++) if (pl < P.pl[i][0]) { fp = num(P.pl[i][1]); stufe = i === 0 ? 'unter ' + P.pl[0][0] + ' Plätzen' : P.pl[i - 1][0] + ' bis ' + (P.pl[i][0] - 1) + ' Plätzen'; break; }
+      var ref = num(P.ref) || 60, fd = Math.min(2, Math.max(0.5, min / ref));
+      var je = num(P.basis) * ft * fp * fd, fo = 1 + (n - 1) * num(P.folge) / 100, roh = je * fo;
+      var rd = num(P.runden) || 1, sum = Math.round(Math.max(roh, num(P.minimum)) / rd) * rd;
+      var L = [
+        'Grundbetrag ' + eur(num(P.basis)),
+        '× TVK-Gruppe ' + sel.value + ': ' + fak(ft),
+        '× Platzzahl ' + (pl || '?') + ' (' + stufe + '): ' + fak(fp),
+        '× Dauer ' + min + ' Min. (Bezug ' + ref + ' Min., begrenzt auf 0,5 bis 2): ' + fak(fd),
+        '= je erste Vorstellung ' + eur(je),
+        n + ' Vorstellung' + (n > 1 ? 'en, jede weitere zu ' + num(P.folge) + ' %: Faktor ' + fak(fo) : ''),
+        '= ' + eur(roh) + (roh < num(P.minimum) ? ', Mindestgebühr ' + eur(num(P.minimum)) + ' greift' : ''),
+        'Materialgebühr (gerundet auf ' + rd + ' €, netto): ' + eur(sum)
+      ];
+      pre.textContent = L.join('\n');
+      big.textContent = '';
+      big.appendChild(mk('div', 's', 'Richtwert, netto'));
+      big.appendChild(mk('div', 'v', eur(sum)));
+      if (!pl) big.appendChild(mk('div', 'h err', 'Platzzahl fehlt, es gilt die kleinste Stufe.'));
+      if (hint) big.appendChild(mk('div', 'h', hint));
+    }
+    inE.addEventListener('input', function () {
+      var q = inE.value.trim().toLowerCase(), e = null;
+      for (var i = 0; i < all.length; i++) if (txt(all[i].ensemble).toLowerCase() === q) { e = all[i]; break; }
+      if (!q) { hint = ''; calc(); return; }
+      if (!e) return;
+      var g = matGroup(e); sel.value = g.key; hint = g.hint; calc();
+    });
+    sel.addEventListener('change', function () { hint = ''; calc(); });
+    [inP, inN, inD].forEach(function (el) { el.addEventListener('input', calc); });
+    calc();
+    var det = mk('details'); det.appendChild(mk('summary', '', 'Faktoren und Stufen'));
+    var t = mk('table');
+    function row(a, b) { var r = mk('tr'); r.appendChild(mk('td', '', a)); r.appendChild(mk('td', '', b)); t.appendChild(r); }
+    row('Grundbetrag', eur(num(P.basis))); row('Weitere Vorstellung', num(P.folge) + ' % des Satzes'); row('Mindestgebühr', eur(num(P.minimum))); row('Runden auf', num(P.runden) + ' €');
+    MAT_KEYS.forEach(function (k) { row('TVK-Gruppe ' + k, fak(num(P.tvk[k]))); });
+    P.pl.forEach(function (st, i) { row(i < P.pl.length - 1 ? 'Plätze unter ' + st[0] : 'Plätze darüber', fak(num(st[1]))); });
+    det.appendChild(t); box.appendChild(det);
+    box.appendChild(mk('div', 'note', 'Richtwert für die Leihgebühr von Aufführungsmaterial, netto. Die TVK-Gruppe richtet sich nach den Planstellen des Orchesters (D unter 56, C ab 56, B ab 66, B/F ab 78, A ab 99, A/F1 ab 130). Endgültige Preise nach Absprache.'));
+  }
 
   $('q').addEventListener('input', render);
   $('btnOut').onclick = function () { logout('Abgemeldet.'); };
