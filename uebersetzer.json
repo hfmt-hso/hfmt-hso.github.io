@@ -1,5 +1,5 @@
 {
-  "generiert": "2026-12-13T03:06:52.579Z",
+  "generiert": "2026-12-14T03:08:45.712Z",
   "events": [
     {
       "datum": "21.01.2027",
@@ -4644,6 +4644,23 @@
       "eintritt": [],
       "inhaltAusgeblendet": true,
       "hinweis": "Programm folgt"
+    },
+    {
+      "datum": "04.02.2027",
+      "uhrzeit": "10:00 Uhr",
+      "ort": "Forum",
+      "konzertart": null,
+      "marker": null,
+      "werke": [],
+      "solisten": [],
+      "ensemble": null,
+      "leitung": [],
+      "aufbauplan": null,
+      "notizen": [],
+      "abwesend": null,
+      "endzeit": "13:00 Uhr",
+      "_eventId": "60absouoechvttfkp0e2lj1p4s@google.com",
+      "_titel": "HSO 2 OA Schlagwerk"
     }
   ]
 }
