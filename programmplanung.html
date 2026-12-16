@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Programmplanung – HfMT-Orchester</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#16161d;--ink3:#555568;--paper:#f6f6f4;--blue:#1a4b8c;--blue2:#0d2f5c;--blue-bg:#eef3fb;--red:#9b2335;--border:#dcdad2;--radius:10px;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:14px;line-height:1.45}
+.wrap{max-width:1500px;margin:0 auto;padding:14px 12px 30px}
+h1{font-size:20px;margin-bottom:4px}
+.sub{color:var(--ink3);font-size:13px;margin-bottom:16px}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+#login{width:100%;max-width:420px;margin:12vh auto 0}
+label{display:block;font-size:12px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 4px}
+input,select{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+button.btn{margin-top:14px;width:100%;padding:11px;background:var(--blue);color:#fff;border:0;border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
+button.btn:hover{background:var(--blue2)}button.btn:disabled{opacity:.5;cursor:default}
+.linkbtn{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;font:inherit}
+.msg{margin-top:12px;font-size:13px;color:var(--ink3)}.msg.err{color:var(--red)}
+.chk{display:flex;gap:8px;align-items:flex-start;text-transform:none;letter-spacing:0;font-weight:400;font-size:13px;color:var(--ink);margin:12px 0 0}
+.chk input{width:auto;margin:3px 0 0}
+#app{display:none}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.tb{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px}
+.tb label{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink);margin:0}
+.tb select{width:auto;padding:6px 9px;font-size:13px}
+.muted{color:var(--ink3)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;margin-top:10px}
+.col h2{font-size:15px;margin:0 0 8px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+.col h2 span{font-weight:400;color:var(--ink3)}
+.k{background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 11px;margin:0 0 10px;font-size:13px;line-height:1.45}
+.kh{margin-bottom:4px}.kh .t{color:var(--ink3)}
+.r{display:flex;gap:8px;margin-top:3px}
+.l{color:var(--ink3);flex:0 0 5.2em;font-size:12px;padding-top:1px}
+.v{min-width:0}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+@media (hover:none) and (pointer:coarse){input,select{font-size:16px}}
+footer{margin:22px auto 0;font-size:12px;color:var(--ink3);text-align:center;max-width:620px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="login" class="card">
+  <h1>Programmplanung</h1>
+  <p class="sub" id="loginSub">Für ausgewählte Personen. Geben Sie Ihre E-Mail-Adresse ein; der Anmeldelink kommt per E-Mail.</p>
+  <div id="s1">
+    <label for="mail">E-Mail-Adresse</label>
+    <input id="mail" type="email" inputmode="email" autocomplete="email" placeholder="name@beispiel.de">
+    <button class="btn" id="codeBtn" type="button">Anmeldelink senden</button>
+    <p class="msg">Der Link wird nur an freigeschaltete Adressen gesendet.</p>
+  </div>
+  <div id="s2" style="display:none">
+    <p class="msg" style="margin-top:0">Bitte öffnen Sie die E-Mail und klicken Sie auf den Link darin. Alternativ können Sie stattdessen den Code aus der E-Mail eingeben.</p>
+    <label for="code">Stattdessen Code eingeben</label>
+    <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+    <label class="chk"><input type="checkbox" id="bleibenC"><span>Angemeldet bleiben (30 Tage). Nur auf Ihrem eigenen Gerät wählen.</span></label>
+    <button class="btn" id="anmBtn" type="button">Mit Code anmelden</button>
+    <p class="msg"><button class="linkbtn" id="zurueck" type="button">Andere Adresse / neuen Link anfordern</button></p>
+  </div>
+  <div id="s3" style="display:none">
+    <p class="msg" style="margin-top:0">Bitte bestätigen Sie die Anmeldung mit einem Klick.</p>
+    <label class="chk"><input type="checkbox" id="bleibenL"><span>Angemeldet bleiben (30 Tage). Nur auf Ihrem eigenen Gerät wählen.</span></label>
+    <button class="btn" id="linkBtn" type="button">Jetzt anmelden</button>
+  </div>
+  <p class="msg" id="lmsg"></p>
+</div>
+
+<div id="app">
+  <div class="top">
+    <div><h1>Programmplanung HfMT-Orchester</h1><p class="sub" id="wer"></p></div>
+    <button class="linkbtn" id="abm" type="button">Abmelden</button>
+  </div>
+  <div class="tb">
+    <label>Studienjahr <select id="fJahr"></select></label>
+    <span class="muted" id="stand"></span>
+  </div>
+  <p class="muted" style="font-size:12px">Je Projekt das erste Konzert. Die Planung ist vorläufig und kann sich ändern.</p>
+  <div class="grid" id="grid"></div>
+</div>
+
+<footer>Vertrauliche Planungsinformation der HfMT Hamburg, bitte nicht weitergeben. Rückfragen: thomas.dorsch@hfmt-hamburg.de<br><a href="https://www.hfmt-hamburg.de/impressum" target="_blank" rel="noopener">Impressum</a> · <a href="https://www.hfmt-hamburg.de/en/datenschutz" target="_blank" rel="noopener">Datenschutz</a> (HfMT Hamburg)</footer>
+</div>
+
+<script>
+// Web-App-Adresse (Projekt "Verwaltung", gleiche Bereitstellung wie die Studienjahr-Seite; Aktionen pz…)
+var API = 'https://script.google.com/macros/s/AKfycbymA96R24z5bPQLX85_5e7gk8eaOD2FjDOjT04Uy3_aaBtZRDG7ic4KwXpA3GNQZzLFBA/exec';
+var LEER_MS = 20 * 60 * 1000;
+var $ = function(id){ return document.getElementById(id); };
+var S = { token:null, bleibt:false, mail:'' };
+var leerT = null;
+
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+async function api(data){
+  var res = await fetch(API, { method:'POST', body: JSON.stringify(data) });
+  var j = await res.json();
+  if(j && j.auth){ abmelden(); }
+  return j;
+}
+function zeigeLogin(t, err){ var m=$('lmsg'); m.textContent=t||''; m.className='msg'+(err?' err':''); }
+function tokenMerken(t, bleiben){
+  S.token=t; S.bleibt=!!bleiben;
+  try{ sessionStorage.removeItem('pz_token'); localStorage.removeItem('pz_token_l'); if(bleiben) localStorage.setItem('pz_token_l', t); else sessionStorage.setItem('pz_token', t); }catch(e){}
+}
+function leerNeu(){
+  clearTimeout(leerT);
+  if(S.token && !S.bleibt) leerT = setTimeout(function(){
+    if(!S.token) return;
+    api({action:'pzAbmelden', token:S.token}).catch(function(){});
+    abmelden(); zeigeLogin('Aus Sicherheitsgründen wurden Sie nach 20 Minuten ohne Aktivität abgemeldet.');
+  }, LEER_MS);
+}
+['click','keydown','scroll','touchstart','mousemove'].forEach(function(ev){ document.addEventListener(ev, function(){ if(S.token) leerNeu(); }, {passive:true}); });
+function abmelden(){
+  S.token=null; S.bleibt=false; clearTimeout(leerT);
+  try{ sessionStorage.removeItem('pz_token'); localStorage.removeItem('pz_token_l'); }catch(e){}
+  $('app').style.display='none'; $('login').style.display='block';
+  $('s2').style.display='none'; $('s3').style.display='none'; $('s1').style.display='block'; $('code').value='';
+}
+$('abm').onclick = function(){ if(S.token) api({action:'pzAbmelden', token:S.token}).catch(function(){}); abmelden(); };
+
+// Schritt 1: Anmeldelink anfordern
+$('codeBtn').onclick = async function(){
+  var b=this, m=$('mail').value.trim(); zeigeLogin('');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){ zeigeLogin('Bitte eine gültige E-Mail-Adresse eingeben.', true); return; }
+  b.disabled=true;
+  try{
+    var j = await api({ action:'pzCodeAnfordern', mail:m });
+    S.mail=m; $('s1').style.display='none'; $('s2').style.display='block'; zeigeLogin(j.hinweis||''); $('code').focus();
+  }catch(e){ zeigeLogin('Fehler. Bitte später erneut versuchen.', true); }
+  b.disabled=false;
+};
+$('mail').addEventListener('keydown', function(e){ if(e.key==='Enter') $('codeBtn').click(); });
+$('zurueck').onclick = function(){ $('s2').style.display='none'; $('s1').style.display='block'; zeigeLogin(''); };
+// Anmeldung per Code
+$('anmBtn').onclick = async function(){
+  var b=this; b.disabled=true; zeigeLogin('');
+  try{
+    var j = await api({ action:'pzAnmelden', mail:S.mail, code:$('code').value, bleiben:$('bleibenC').checked });
+    if(!j.ok){ zeigeLogin(j.fehler||'Anmeldung fehlgeschlagen.', true); }
+    else{ tokenMerken(j.token, $('bleibenC').checked); await laden(''); leerNeu(); }
+  }catch(e){ zeigeLogin('Fehler. Bitte später erneut versuchen.', true); }
+  b.disabled=false;
+};
+// Anmeldelink aus der Mail (#a=… oder ?a=…): Token sofort aus der Adresszeile entfernen; angemeldet wird erst per Klick
+// (Mail-Scanner rufen Links vorab auf und würden ein einmaliges Token sonst verbrauchen).
+var LINKT = null;
+(function(){ var m=/[?&#]a=([0-9a-f-]{20,100})/i.exec((location.search||'')+(location.hash||'')); if(m){ LINKT=m[1]; try{ history.replaceState(null,'',location.pathname); }catch(e){} } })();
+if(LINKT){ $('s1').style.display='none'; $('s3').style.display='block'; $('loginSub').textContent='Für ausgewählte Personen.'; }
+$('linkBtn').onclick = async function(){
+  var b=this; b.disabled=true; zeigeLogin('');
+  try{
+    var j = await api({ action:'pzLinkAnmelden', t:LINKT, bleiben:$('bleibenL').checked });
+    if(!j.ok){ $('s3').style.display='none'; $('s1').style.display='block'; zeigeLogin((j.fehler||'Anmeldung fehlgeschlagen.')+' Bitte fordern Sie einen neuen Link an.', true); }
+    else{ tokenMerken(j.token, $('bleibenL').checked); await laden(''); leerNeu(); }
+  }catch(e){ zeigeLogin('Fehler. Bitte später erneut versuchen.', true); }
+  b.disabled=false;
+};
+
+// Daten und Darstellung
+async function laden(sj){
+  var j = await api({ action:'pzDaten', token:S.token, sj:sj||'' });
+  if(!j.ok){ if(!j.auth) zeigeLogin(j.fehler||'Fehler', true); return; }
+  $('login').style.display='none'; $('app').style.display='block';
+  $('wer').textContent = j.name ? 'Angemeldet: '+j.name : '';
+  var sel=$('fJahr'); sel.innerHTML=(j.jahre||[]).map(function(x){ return '<option value="'+esc(x.k)+'"'+(x.k===j.sj?' selected':'')+'>'+esc(x.t)+'</option>'; }).join('');
+  $('stand').textContent = j.stand ? 'Stand: '+j.stand : '';
+  zeichne(j.daten);
+}
+function zeichne(d){
+  var g=$('grid');
+  if(!d||!d.spalten){ g.innerHTML='<p class="muted">Es wurde noch keine Planung veröffentlicht.</p>'; return; }
+  g.innerHTML = d.spalten.map(function(c){
+    return '<div class="col"><h2>'+esc(c.k)+' <span>'+c.karten.length+'</span></h2>'
+      + (c.karten.length ? c.karten.map(karte).join('') : '<div class="muted">keine Konzerttermine</div>') + '</div>';
+  }).join('');
+}
+function zeilen(l){ return (l&&l.length) ? l.map(esc).join('<br>') : '<span class="muted">–</span>'; }
+function karte(k){
+  return '<div class="k"><div class="kh"><b>'+esc(k.pj)+'</b> <span class="t">'+esc(k.kopf)+'</span></div>'
+    + (k.dirOk ? '<div class="r"><span class="l">Dirigent</span><span class="v">'+zeilen(k.dir)+'</span></div>' : '')
+    + '<div class="r"><span class="l">Programm</span><span class="v">'+zeilen(k.prog)+'</span></div>'
+    + (k.dauer ? '<div class="r"><span class="l">Dauer</span><span class="v"><b>'+esc(k.dauer)+'</b></span></div>' : '')
+    + '<div class="r"><span class="l">Solisten</span><span class="v">'+zeilen(k.sol)+'</span></div></div>';
+}
+$('fJahr').onchange = function(){ laden(this.value).catch(function(){}); };
+
+// Sitzung wiederherstellen
+(function(){ try{ var t=sessionStorage.getItem('pz_token'), l=localStorage.getItem('pz_token_l'); if(!t && l){ t=l; S.bleibt=true; } if(t && !LINKT){ S.token=t; laden('').then(leerNeu).catch(function(){}); } }catch(e){} })();
+</script>
+</body>
+</html>
