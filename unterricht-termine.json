@@ -1,5 +1,5 @@
 {
-  "generiert": "2026-12-17T07:00:09.899Z",
+  "generiert": "2026-12-17T10:57:49.056Z",
   "data": [
     {
       "id": "UT_20261211_41",
@@ -30,7 +30,7 @@
       "notizen": "",
       "verschobenAm": "2026-11-13",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Fri Dec 11 2026 13:00:00 GMT+0100 (Mitteleuropäische Normalzeit)"
+      "verschobenAlt": "Fri Dec 11 2026 13:00:00 GMT+0100 (중부유럽 표준시)"
     },
     {
       "id": "UT_20261211_40",
@@ -182,7 +182,7 @@
           "uhrzeit": "17:30"
         }
       ],
-      "notizen": ""
+      "notizen": "Fallt aus!"
     },
     {
       "id": "UT_20270105_46",
@@ -491,7 +491,7 @@
       "notizen": "",
       "verschobenAm": "2026-11-15",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Tue Jan 20 2026 09:00:00 GMT+0100 (Mitteleuropäische Normalzeit)"
+      "verschobenAlt": "Tue Jan 20 2026 09:00:00 GMT+0100 (중부유럽 표준시)"
     },
     {
       "id": "UT_20270120_1",
