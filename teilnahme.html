@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Teilnahme am Hochschulorchester</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#16161d;--ink2:#2a2a38;--ink3:#555568;
+  --paper:#f6f6f4;--paper2:#ecece8;
+  --blue:#1a4b8c;--blue2:#0d2f5c;--blue-bg:#eef3fb;
+  --green:#1e6b3a;--green-bg:#e8f4ed;
+  --red:#9b2335;--red-bg:#fbeaed;
+  --border:#dcdad2;
+  --radius:10px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --shadow:0 1px 3px rgba(0,0,0,0.08),0 4px 12px rgba(0,0,0,0.06);
+}
+html{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:15px;line-height:1.55}
+body{min-height:100vh}
+
+.wrap{max-width:580px;margin:0 auto;padding:30px 16px 50px}
+.intro h1{font-size:21px;font-weight:700;margin-bottom:6px;letter-spacing:-0.01em}
+.intro .for{font-size:14px;color:var(--ink3);margin-bottom:14px}
+.who{background:var(--blue-bg);border:1px solid #cfdcf0;border-radius:var(--radius);padding:14px 16px;font-size:13.5px;color:var(--ink2);margin-bottom:18px}
+.who b{color:var(--ink)}
+
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 20px}
+
+.person{border:1px solid var(--border);border-radius:8px;font-size:13.5px;margin-bottom:20px}
+.person div{display:flex;justify-content:space-between;gap:16px;padding:8px 12px;border-bottom:1px solid var(--border)}
+.person div:last-child{border-bottom:none}
+.person span:first-child{color:var(--ink3)}
+.person span:last-child{text-align:right;word-break:break-word;font-weight:600}
+
+.frage{font-size:15px;font-weight:700;margin-bottom:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;cursor:pointer;font-size:14.5px;background:#fff}
+.opt:hover{border-color:var(--blue)}
+.opt input{margin-top:3px;width:18px;height:18px;flex-shrink:0}
+.opt.on{border-color:var(--blue);background:var(--blue-bg)}
+
+.tfield{margin:14px 0 4px}
+.tfield label{display:block;font-size:12px;font-weight:700;color:var(--ink3);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.05em}
+.tfield textarea{width:100%;min-height:96px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-size:15px;font-family:var(--sans);background:#fff;color:var(--ink);resize:vertical}
+.tfield textarea:focus{outline:2px solid var(--blue);outline-offset:0;border-color:var(--blue)}
+.tfield textarea.err{border-color:var(--red)}
+.tfield .hint{font-size:12px;color:var(--ink3);margin-top:4px}
+
+.submit-btn{width:100%;padding:14px;background:var(--blue);color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;font-family:var(--sans);margin-top:16px}
+.submit-btn:hover{background:var(--blue2)}
+.submit-btn:disabled{opacity:0.5;cursor:default}
+
+.msg{border-radius:8px;padding:12px 14px;font-size:13.5px;margin-top:16px;display:none}
+.msg.show{display:block}
+.msg.error{background:var(--red-bg);color:var(--red)}
+
+.linkbtn{background:none;border:none;padding:0;font:inherit;color:var(--blue);text-decoration:underline;cursor:pointer}
+.linkbtn:hover{color:var(--blue2)}
+
+footer{margin-top:26px;font-size:12.5px;color:var(--ink3);text-align:center;line-height:1.8}
+footer .sep{margin:0 8px;color:var(--border)}
+
+.success-view{padding:30px 6px 18px}
+.success-icon{width:52px;height:52px;border-radius:50%;background:var(--green-bg);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 16px}
+.success-view h2{font-size:18px;margin-bottom:8px;text-align:center}
+.success-view p{font-size:13.5px;color:var(--ink3);text-align:center;margin-bottom:8px}
+
+.bad{padding:10px 4px;font-size:14px;color:var(--ink2)}
+
+dialog{margin:auto;border:none;border-radius:14px;padding:0;max-width:560px;width:calc(100% - 28px);max-height:86vh;box-shadow:0 10px 40px rgba(0,0,0,0.25);color:var(--ink);background:#fff}
+dialog::backdrop{background:rgba(15,15,25,0.45)}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border);position:sticky;top:0;background:#fff;z-index:1}
+.dlg-head h2{font-size:16px}
+.dlg-close{border:none;background:var(--paper2);width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;color:var(--ink2);flex-shrink:0}
+.dlg-body{padding:18px 20px 24px;overflow-y:auto;max-height:calc(86vh - 66px)}
+.dlg-body p{font-size:13.5px;color:var(--ink3);line-height:1.6;margin-bottom:12px}
+.dlg-body h3{font-size:13.5px;font-weight:700;color:var(--ink);margin:18px 0 4px}
+.dlg-body ul{margin:0 0 12px 18px;font-size:13.5px;color:var(--ink3);line-height:1.6}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="intro">
+    <h1>Teilnahme am Hochschulorchester</h1>
+    <div class="for" id="fuer" hidden></div>
+  </div>
+
+  <div class="who">
+    <b>Worum geht es?</b><br>
+    Thomas Dorsch, Studiengangskoordination und Lehre Dirigieren an der Hochschule für Musik und Theater Hamburg, bittet Sie um Ihre Rückmeldung zur Teilnahme am Projekt. Sie haben den Link zu dieser Seite von ihm per E-Mail erhalten. Rückfragen jederzeit an
+    <a href="mailto:thomas.dorsch@hfmt-hamburg.de">thomas.dorsch@hfmt-hamburg.de</a>.
+  </div>
+
+  <div class="card" id="cardWrap">
+    <div class="bad" id="bad" hidden>
+      Dieser Link ist unvollständig. Bitte öffnen Sie die Seite noch einmal über den Link in der Anmeldemail oder schreiben Sie eine kurze Antwort per E-Mail an
+      <a href="mailto:thomas.dorsch@hfmt-hamburg.de">thomas.dorsch@hfmt-hamburg.de</a>.
+    </div>
+
+    <form id="tnForm" autocomplete="off" hidden>
+      <div class="person" id="person"></div>
+
+      <div class="frage" id="frage">Nehmen Sie am Projekt teil?</div>
+      <label class="opt" id="optJa"><input type="radio" name="tn" value="Ja, ich nehme teil"><span>Ja, ich nehme teil</span></label>
+      <label class="opt" id="optNein"><input type="radio" name="tn" value="Nein, ich kann nicht teilnehmen und bitte um Rücksprache"><span>Nein, ich kann nicht teilnehmen und bitte um Rücksprache</span></label>
+
+      <div class="tfield" id="grundWrap" hidden>
+        <label for="grund">Grund der Absage</label>
+        <textarea id="grund" maxlength="1500"></textarea>
+        <div class="hint">Bitte nennen Sie kurz den Grund. Ich melde mich dann bei Ihnen.</div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Antwort absenden</button>
+      <div class="msg" id="msg"></div>
+    </form>
+  </div>
+
+  <footer>
+    <button type="button" class="linkbtn" data-dlg="dlgDatenschutz">Datenschutz</button>
+    <span class="sep">|</span>
+    <button type="button" class="linkbtn" data-dlg="dlgImpressum">Impressum</button>
+  </footer>
+</div>
+
+<dialog id="dlgDatenschutz" aria-labelledby="dlgDatenschutzT">
+  <div class="dlg-head"><h2 id="dlgDatenschutzT">Hinweise zum Datenschutz</h2><button type="button" class="dlg-close" data-close aria-label="Schließen">×</button></div>
+  <div class="dlg-body">
+    <h3>Wer ist Ansprechpartner?</h3>
+    <p>Thomas Dorsch, Hochschule für Musik und Theater Hamburg, Harvestehuder Weg 12, 20148 Hamburg, E-Mail <a href="mailto:thomas.dorsch@hfmt-hamburg.de">thomas.dorsch@hfmt-hamburg.de</a>.</p>
+
+    <h3>Welche Daten werden erhoben?</h3>
+    <p>Ihre Antwort (Teilnahme ja oder nein), bei einer Absage der von Ihnen genannte Grund sowie Matrikelnummer, Name und Projekt, die im Link zu dieser Seite enthalten waren.</p>
+
+    <h3>Wofür werden die Daten verwendet?</h3>
+    <p>Ausschließlich für die Planung und Organisation des Hochschulorchesters, insbesondere für die Besetzung des Projekts. Eine andere Verwendung, Werbung oder Weitergabe an Dritte außerhalb der Hochschule findet nicht statt.</p>
+
+    <h3>Wie werden die Daten übertragen und gespeichert?</h3>
+    <ul>
+      <li>Die Seite wird über GitHub Pages ausgeliefert (GitHub, Inc.). Sie lädt keine externen Schriften und setzt keine Cookies, es gibt keine Statistik und kein Tracking.</li>
+      <li>Beim Absenden wird Ihre Antwort verschlüsselt (HTTPS) an einen Dienst von Google (Google Apps Script) übertragen und dort in einer Tabelle gespeichert, auf die nur Thomas Dorsch zugreifen kann.</li>
+    </ul>
+
+    <h3>Ihre Rechte</h3>
+    <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Wenden Sie sich dazu per E-Mail an die oben genannte Adresse. Außerdem können Sie sich bei der zuständigen Aufsichtsbehörde beschweren, in Hamburg ist das der Hamburgische Beauftragte für Datenschutz und Informationsfreiheit.</p>
+
+    <h3>Ist die Angabe freiwillig?</h3>
+    <p>Ja. Ohne Ihre Rückmeldung kann ich aber nicht planen. Wenn Sie nicht online antworten möchten, schreiben Sie bitte eine E-Mail an die oben genannte Adresse.</p>
+  </div>
+</dialog>
+
+<dialog id="dlgImpressum" aria-labelledby="dlgImpressumT">
+  <div class="dlg-head"><h2 id="dlgImpressumT">Impressum</h2><button type="button" class="dlg-close" data-close aria-label="Schließen">×</button></div>
+  <div class="dlg-body">
+    <h3>Verantwortlich für diese Seite</h3>
+    <p>Thomas Dorsch<br>Hochschule für Musik und Theater Hamburg<br>Harvestehuder Weg 12<br>20148 Hamburg</p>
+    <h3>Kontakt</h3>
+    <p>E-Mail: <a href="mailto:thomas.dorsch@hfmt-hamburg.de">thomas.dorsch@hfmt-hamburg.de</a></p>
+    <h3>Hinweis</h3>
+    <p>Diese Seite gehört nicht zum offiziellen Internetauftritt der Hochschule. Sie wird von Thomas Dorsch zur Organisation des Hochschulorchesters betrieben.</p>
+  </div>
+</dialog>
+
+<script>
+var WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbymA96R24z5bPQLX85_5e7gk8eaOD2FjDOjT04Uy3_aaBtZRDG7ic4KwXpA3GNQZzLFBA/exec';
+
+document.addEventListener('click', function(e){
+  var o = e.target.closest ? e.target.closest('[data-dlg]') : null;
+  if(o){ var d = document.getElementById(o.getAttribute('data-dlg')); if(d && d.showModal){ d.showModal(); d.querySelector('.dlg-body').scrollTop = 0; } return; }
+  if(e.target.closest && e.target.closest('[data-close]')){ e.target.closest('dialog').close(); return; }
+  if(e.target.tagName === 'DIALOG'){ e.target.close(); }
+});
+
+/* persönlicher Link: ?m=Matrikelnummer&n=Vorname Nachname&p=Projekt */
+function sauber(s){ return String(s || '').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,80); }
+var params = new URLSearchParams(location.search);
+var mtknr = sauber(params.get('m'));
+var name = sauber(params.get('n'));
+var projekt = sauber(params.get('p'));
+
+function projektAnzeige(p){
+  var m = /^(\d\d)_(\d\d)_(.+)$/.exec(p || '');
+  return m ? (m[3].replace(/_/g,' ') + ' (' + m[1] + '/' + m[2] + ')') : (p || '');
+}
+
+var form = document.getElementById('tnForm');
+var bad = document.getElementById('bad');
+if(!mtknr || !name || !projekt){
+  bad.hidden = false;
+} else {
+  form.hidden = false;
+  var fuer = document.getElementById('fuer');
+  fuer.textContent = name + ' · ' + projektAnzeige(projekt);
+  fuer.hidden = false;
+  document.getElementById('frage').textContent = 'Nehmen Sie am Projekt ' + projektAnzeige(projekt) + ' teil?';
+  var p = document.getElementById('person');
+  [['Name', name], ['Matrikelnummer', mtknr], ['Projekt', projektAnzeige(projekt)]].forEach(function(z){
+    var d = document.createElement('div');
+    var a = document.createElement('span'); a.textContent = z[0];
+    var b = document.createElement('span'); b.textContent = z[1];
+    d.appendChild(a); d.appendChild(b); p.appendChild(d);
+  });
+}
+
+var grundWrap = document.getElementById('grundWrap');
+var grund = document.getElementById('grund');
+var msgBox = document.getElementById('msg');
+var submitBtn = document.getElementById('submitBtn');
+
+form.addEventListener('change', function(){
+  var v = (form.querySelector('input[name=tn]:checked') || {}).value || '';
+  document.getElementById('optJa').className = 'opt' + (v.indexOf('Ja') === 0 ? ' on' : '');
+  document.getElementById('optNein').className = 'opt' + (v.indexOf('Nein') === 0 ? ' on' : '');
+  grundWrap.hidden = v.indexOf('Nein') !== 0;
+});
+
+function zeigMsg(t){ msgBox.textContent = t; msgBox.className = 'msg show error'; }
+
+form.addEventListener('submit', function(ev){
+  ev.preventDefault();
+  msgBox.className = 'msg';
+  grund.classList.remove('err');
+  var sel = form.querySelector('input[name=tn]:checked');
+  if(!sel){ zeigMsg('Bitte wählen Sie eine Antwort aus.'); return; }
+  var nein = sel.value.indexOf('Nein') === 0;
+  if(nein && !grund.value.trim()){ grund.classList.add('err'); zeigMsg('Bitte nennen Sie kurz den Grund der Absage.'); return; }
+
+  var data = { action: 'teilnahmeAntwort', mtknr: mtknr, name: name, projekt: projekt, teilnahme: sel.value, grund: nein ? grund.value.trim() : '' };
+  submitBtn.disabled = true; submitBtn.textContent = 'Wird gesendet …';
+
+  fetch(WEB_APP_URL, { method: 'POST', body: JSON.stringify(data) })
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      if(res && res.ok){ zeigErfolg(nein); }
+      else {
+        zeigMsg((res && res.error) ? res.error : 'Beim Speichern ist ein unbekannter Fehler aufgetreten.');
+        submitBtn.disabled = false; submitBtn.textContent = 'Antwort absenden';
+      }
+    })
+    .catch(function(){
+      zeigMsg('Die Verbindung ist fehlgeschlagen. Bitte versuchen Sie es erneut oder schreiben Sie mir eine E-Mail.');
+      submitBtn.disabled = false; submitBtn.textContent = 'Antwort absenden';
+    });
+});
+
+function zeigErfolg(nein){
+  var w = document.getElementById('cardWrap');
+  w.textContent = '';
+  var v = document.createElement('div'); v.className = 'success-view';
+  var i = document.createElement('div'); i.className = 'success-icon'; i.textContent = '✓';
+  var h = document.createElement('h2'); h.textContent = 'Vielen Dank, Ihre Antwort ist angekommen.';
+  var t = document.createElement('p');
+  t.textContent = nein ? 'Ich habe Ihre Absage erhalten und melde mich bei Ihnen.' : 'Ihre Teilnahme am Projekt ' + projektAnzeige(projekt) + ' ist vermerkt.';
+  var t2 = document.createElement('p'); t2.textContent = 'Sie können dieses Fenster jetzt schließen.';
+  v.appendChild(i); v.appendChild(h); v.appendChild(t); v.appendChild(t2);
+  w.appendChild(v);
+  document.getElementById('fuer').hidden = true;
+}
+</script>
+</body>
+</html>
