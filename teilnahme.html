@@ -189,7 +189,7 @@ function projektAnzeige(p){
 
 var form = document.getElementById('tnForm');
 var bad = document.getElementById('bad');
-if(!mtknr || !name || !projekt){
+if(!name || !projekt){
   bad.hidden = false;
 } else {
   form.hidden = false;
@@ -198,7 +198,7 @@ if(!mtknr || !name || !projekt){
   fuer.hidden = false;
   document.getElementById('frage').textContent = 'Nehmen Sie am Projekt ' + projektAnzeige(projekt) + ' teil?';
   var p = document.getElementById('person');
-  [['Name', name], ['Matrikelnummer', mtknr], ['Projekt', projektAnzeige(projekt)]].forEach(function(z){
+  [['Name', name], ['Matrikelnummer', mtknr], ['Projekt', projektAnzeige(projekt)]].filter(function(z){ return z[1]; }).forEach(function(z){
     var d = document.createElement('div');
     var a = document.createElement('span'); a.textContent = z[0];
     var b = document.createElement('span'); b.textContent = z[1];
