@@ -447,10 +447,10 @@ $('fChips').addEventListener('click',function(ev){
 });
 
 var PILL_FARBE={'Geplant':'#cfe2ff','Angefragt':'#ffe0b2','Bestätigt':'#d4edda','Abgesagt':'#f8d7da','Möchte':'#fff9c4','Könnte':'#d7efe9','Gast':'#e8d5f5'};
-function pill(x){
+function pill(x, ar){
   x=String(x||'').trim(); if(!x) return '';
   var st=x.split(' · ')[0].trim();
-  return '<span class="pill" style="background:'+(PILL_FARBE[st]||'#eee')+'">'+esc(x)+'</span>';
+  return '<span class="pill" style="background:'+(PILL_FARBE[st]||'#eee')+'">'+esc(x)+(ar?' <b style="color:#b3261e;font-size:11px" title="Absage über das Formular (Teilnahme-Seite)">Absage-Rückmeldung</b>':'')+'</span>';
 }
 function projIdx(){ var l=[]; S.d.projekte.forEach(function(n,i){ if(/HSO|13\/14/i.test(String(n))) l.push(i); }); return l; }
 // Handy: Auswahl der angezeigten Projekte (gemerkt in localStorage lehre_proj; ohne Eintrag alle)
@@ -502,7 +502,7 @@ function warnBox(p){ var w=projWarn(p); return w ? '<div class="warnbox">⚠ Zu 
 // Karte einer Person (Handy-Ansicht); gleiche Felder und derselbe Speicherweg wie in der Tabelle
 function karte(p){
   var at=' data-z="'+p.z+'" data-n="'+esc(p.n)+'"';
-  var pr=projIdxM().map(function(i){ var x=p.p[i]; return x ? '<div class="pr"><span class="pn">'+esc(projKurz(S.d.projekte[i]))+'</span>'+pill(x)+'</div>' : ''; }).join('');
+  var pr=projIdxM().map(function(i){ var x=p.p[i]; return x ? '<div class="pr"><span class="pn">'+esc(projKurz(S.d.projekte[i]))+'</span>'+pill(x,p.r&&p.r[i])+'</div>' : ''; }).join('');
   var m=[p.f?'FS '+esc(p.f):'', p.t?'Gesamt '+esc(p.t):'', p.b?'befreit bis '+esc(p.b):''].filter(Boolean).join(' · ');
   return '<div class="pc"><div class="pk"><b>'+esc(p.n)+'</b><span>'+esc([p.i,p.s].filter(Boolean).join(' · '))+'</span></div>'+(m?'<div class="pm">'+m+'</div>':'')+warnBox(p)+
     (pr?'<div class="pp">'+pr+'</div>':'')+
@@ -536,7 +536,7 @@ function hatEintrag(p){ return projIdx().some(function(i){ return !!String((p.p|
 function befreit(p){ var d=besDatum(p.b); if(!d) return false; var h=new Date(); h.setHours(0,0,0,0); return d>=h; }
 function zeile(p){
   var at=' data-z="'+p.z+'" data-n="'+esc(p.n)+'"';
-  var pq=projIdxM().map(function(i){ var x=p.p[i]; return x ? '<span><i>'+esc(projKurz(S.d.projekte[i]))+'</i> '+pill(x)+'</span>' : ''; }).join('');
+  var pq=projIdxM().map(function(i){ var x=p.p[i]; return x ? '<span><i>'+esc(projKurz(S.d.projekte[i]))+'</i> '+pill(x,p.r&&p.r[i])+'</span>' : ''; }).join('');
   return '<details class="pz"><summary><div class="pk"><b>'+esc(p.n)+'</b><span>'+esc([p.i,p.s].filter(Boolean).join(' · '))+'</span>'+warnKurz(p)+'</div>'+(pq?'<div class="pq">'+pq+'</div>':'')+'</summary>'+
     '<div class="pd">'+
     '<label>Abschluss</label><input'+at+' data-f="Abschluss" list="dlAbs" value="'+esc(p.a)+'">'+
@@ -574,7 +574,7 @@ function zeichnen(){
       '<td class="im">'+imStudienjahr(p)+'</td><td class="g">'+gesamtHtml(p)+'</td>'+
       '<td class="i" title="'+esc(p.i)+'">'+esc(p.i)+'</td><td title="'+esc(p.a)+'">'+esc(abKurz(p.a))+'</td><td>'+esc(p.f)+'</td>'+
       '<td class="s" title="'+esc(p.s)+'">'+esc(p.s)+'</td><td class="b">'+esc(p.b||'')+'</td>'+
-      PI.map(function(i){ return '<td class="p">'+pill(p.p[i])+'</td>'; }).join('')+'</tr>';
+      PI.map(function(i){ return '<td class="p">'+pill(p.p[i],p.r&&p.r[i])+'</td>'; }).join('')+'</tr>';
   }).join('');
 }
 $('fQ').oninput = zeichnen;
@@ -600,7 +600,7 @@ async function speichern(ev){
 // Kontaktkarte (Desktop): Klick auf den Namen. Ändern: E-Mail, Abschluss, LehrerIn (gleicher Speicherweg wie in der Tabelle); Projekte nur zur Ansicht.
 function kartenBauen(p){
   var at=' data-z="'+p.z+'" data-n="'+esc(p.n)+'"';
-  var pr=projIdxM().map(function(i){ var x=p.p[i]; return x ? '<div class="kkP"><span>'+esc(projKurz(S.d.projekte[i]))+'</span>'+pill(x)+'</div>' : ''; }).join('');
+  var pr=projIdxM().map(function(i){ var x=p.p[i]; return x ? '<div class="kkP"><span>'+esc(projKurz(S.d.projekte[i]))+'</span>'+pill(x,p.r&&p.r[i])+'</div>' : ''; }).join('');
   var g=[['Instrument',p.i],['Status',p.s],['Fachsemester',p.f],['Projekte gesamt',p.t],['Befreit bis',p.b]].filter(function(x){ return x[1]!==undefined && x[1]!==null && String(x[1])!==''; })
     .map(function(x){ return '<span>'+x[0]+'</span><span>'+esc(x[1])+'</span>'; }).join('');
   return '<h2>'+esc(p.n)+'</h2><div class="kkSub">'+esc([p.g,p.i].filter(function(x,k,a){ return x && a.indexOf(x)===k; }).join(' · '))+'</div>'+
