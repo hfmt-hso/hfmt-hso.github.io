@@ -179,6 +179,7 @@ document.addEventListener('click', function(e){
 function sauber(s){ return String(s || '').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,80); }
 var params = new URLSearchParams(location.search);
 var mtknr = sauber(params.get('m'));
+  if(!/^[0-9]+$/.test(mtknr)) mtknr = '';
 var name = sauber(params.get('n'));
 var projekt = sauber(params.get('p'));
 
