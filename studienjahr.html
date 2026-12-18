@@ -450,7 +450,7 @@ var PILL_FARBE={'Geplant':'#cfe2ff','Angefragt':'#ffe0b2','Bestätigt':'#d4edda'
 function pill(x, ar){
   x=String(x||'').trim(); if(!x) return '';
   var st=x.split(' · ')[0].trim();
-  return '<span class="pill" style="background:'+(PILL_FARBE[st]||'#eee')+'">'+esc(x)+(ar?' <b style="color:#b3261e;font-size:11px" title="Absage über das Formular (Teilnahme-Seite)">Absage-Rückmeldung</b>':'')+'</span>';
+  return '<span class="pill" style="background:'+(PILL_FARBE[st]||'#eee')+'">'+esc(x)+(ar?' <b style="color:#b3261e;font-size:11px" title="Absage über das Formular (Teilnahme-Seite)">'+(ar===2?'Rücksprache erbeten':'Absage-Rückmeldung')+'</b>':'')+'</span>';
 }
 function projIdx(){ var l=[]; S.d.projekte.forEach(function(n,i){ if(/HSO|13\/14/i.test(String(n))) l.push(i); }); return l; }
 // Zählung für das Höchstmaß: zusätzlich Ariadne (Anzeige der Spalten bleibt bei projIdx)
