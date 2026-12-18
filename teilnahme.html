@@ -110,7 +110,7 @@ dialog::backdrop{background:rgba(15,15,25,0.45)}
       <label class="opt" id="optNein"><input type="radio" name="tn" value="Nein, ich kann nicht teilnehmen und bitte um Rücksprache"><span>Ich bitte um Rücksprache</span></label>
 
       <div class="tfield" id="grundWrap" hidden>
-        <label for="grund">Grund der Absage</label>
+        <label for="grund">Grund / Anliegen</label>
         <textarea id="grund" maxlength="1500"></textarea>
         <div class="hint">Bitte nennen Sie kurz den Grund. Ich melde mich dann bei Ihnen.</div>
       </div>
@@ -134,7 +134,7 @@ dialog::backdrop{background:rgba(15,15,25,0.45)}
     <p>Thomas Dorsch, Hochschule für Musik und Theater Hamburg, Harvestehuder Weg 12, 20148 Hamburg, E-Mail <a href="mailto:thomas.dorsch@hfmt-hamburg.de">thomas.dorsch@hfmt-hamburg.de</a>.</p>
 
     <h3>Welche Daten werden erhoben?</h3>
-    <p>Ihre Antwort (Teilnahme ja oder nein), bei einer Absage der von Ihnen genannte Grund sowie Matrikelnummer, Name und Projekt, die im Link zu dieser Seite enthalten waren.</p>
+    <p>Ihre Antwort (Teilnahme oder Bitte um Rücksprache), bei einer Bitte um Rücksprache der von Ihnen genannte Grund sowie Matrikelnummer, Name und Projekt, die im Link zu dieser Seite enthalten waren.</p>
 
     <h3>Wofür werden die Daten verwendet?</h3>
     <p>Ausschließlich für die Planung und Organisation des Hochschulorchesters, insbesondere für die Besetzung des Projekts. Eine andere Verwendung, Werbung oder Weitergabe an Dritte außerhalb der Hochschule findet nicht statt.</p>
@@ -228,7 +228,7 @@ form.addEventListener('submit', function(ev){
   var sel = form.querySelector('input[name=tn]:checked');
   if(!sel){ zeigMsg('Bitte wählen Sie eine Antwort aus.'); return; }
   var nein = sel.value.indexOf('Nein') === 0;
-  if(nein && !grund.value.trim()){ grund.classList.add('err'); zeigMsg('Bitte nennen Sie kurz den Grund der Absage.'); return; }
+  if(nein && !grund.value.trim()){ grund.classList.add('err'); zeigMsg('Bitte nennen Sie kurz Ihren Grund.'); return; }
 
   var data = { action: 'teilnahmeAntwort', mtknr: mtknr, name: name, projekt: projekt, teilnahme: sel.value, grund: nein ? grund.value.trim() : '' };
   submitBtn.disabled = true; submitBtn.textContent = 'Wird gesendet …';
@@ -255,7 +255,7 @@ function zeigErfolg(nein){
   var i = document.createElement('div'); i.className = 'success-icon'; i.textContent = '✓';
   var h = document.createElement('h2'); h.textContent = 'Vielen Dank, Ihre Antwort ist angekommen.';
   var t = document.createElement('p');
-  t.textContent = nein ? 'Ich habe Ihre Absage erhalten und melde mich bei Ihnen.' : 'Ihre Teilnahme am Projekt ' + projektAnzeige(projekt) + ' ist vermerkt.';
+  t.textContent = nein ? 'Ich habe Ihre Rückmeldung erhalten und melde mich bei Ihnen.' : 'Ihre Teilnahme am Projekt ' + projektAnzeige(projekt) + ' ist vermerkt.';
   var t2 = document.createElement('p'); t2.textContent = 'Sie können dieses Fenster jetzt schließen.';
   v.appendChild(i); v.appendChild(h); v.appendChild(t); v.appendChild(t2);
   w.appendChild(v);
