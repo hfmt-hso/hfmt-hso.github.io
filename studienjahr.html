@@ -453,6 +453,8 @@ function pill(x, ar){
   return '<span class="pill" style="background:'+(PILL_FARBE[st]||'#eee')+'">'+esc(x)+(ar?' <b style="color:#b3261e;font-size:11px" title="Absage über das Formular (Teilnahme-Seite)">Absage-Rückmeldung</b>':'')+'</span>';
 }
 function projIdx(){ var l=[]; S.d.projekte.forEach(function(n,i){ if(/HSO|13\/14/i.test(String(n))) l.push(i); }); return l; }
+// Zählung für das Höchstmaß: zusätzlich Ariadne (Anzeige der Spalten bleibt bei projIdx)
+function projIdxZ(){ var l=[]; S.d.projekte.forEach(function(n,i){ if(/HSO|13\/14|Ariadne/i.test(String(n))) l.push(i); }); return l; }
 // Handy: Auswahl der angezeigten Projekte (gemerkt in localStorage lehre_proj; ohne Eintrag alle)
 function projAbw(){ try{ var a=JSON.parse(localStorage.getItem('lehre_proj')||'null'); return Array.isArray(a)?a:null; }catch(e){ return null; } }
 function projIdxM(){ var a=projAbw(); return projIdx().filter(function(i){ return !a || a.indexOf(S.d.projekte[i])>=0; }); }
@@ -491,10 +493,10 @@ function projGew(n){ var g=GEW[String(n||'').trim()]; return g>0?g:1; }
 function projLimit(p){ var g=abGr(p.a); var z=(p.zu?1:0); if(/^Master/.test(g)||g==='M.Ed.') return 4+z; if(/^Bachelor/.test(g)||g==='B.Ed.') return 9+z; return 0; }
 // Master: Zählung beginnt mit dem Semester, in dem der Master begann (aus Fachsemester und heutigem Semester); Projektdatum = Mitte der Kalendertermine (S.d.projSem vom Skript Verwaltung), sonst Ende des Studienjahrs. Gleiche Regel wie hs2MsStart in Eigenes.
 function msStart(p){ var g=abGr(p.a); if(!(/^Master/.test(g)||g==='M.Ed.')) return ''; var m0=String(p.f==null?'':p.f).match(/\d+/); var fs=m0?parseInt(m0[0],10):0; if(fs<1) return ''; var d=new Date(), y=d.getFullYear(), mo=d.getMonth()+1; var s=(mo>=10)?2*y:(mo<=3?2*(y-1):2*y+1); var st=s-(fs-1); return Math.floor(st/2)+((((st%2)+2)%2)?'-04-01':'-10-01'); }
-function projDatum(nm){ var ps=(S.d&&S.d.projSem)||{}; if(ps[nm]) return ps[nm]; var m=String(nm).match(/^(\d\d)_\d\d_/); return m?(2001+parseInt(m[1],10))+'-06-30':'9999-12-31'; }
+function projDatum(nm){ var ps=(S.d&&S.d.projSem)||{}; if(ps[nm]) return ps[nm]; var m=String(nm).match(/^(\d\d)_\d\d_/); if(m) return (2001+parseInt(m[1],10))+'-06-30'; m=String(nm).match(/^(\d\d)_/); return m?(2000+parseInt(m[1],10))+'-06-30':'9999-12-31'; }
 function projWarn(p){
   var l=projLimit(p); if(!l) return null; var n=(p.vp||0), ms=msStart(p);
-  projIdx().forEach(function(i){ var nm=S.d.projekte[i], x=String((p.p||[])[i]||'').split(' · ')[0].trim(); if(x==='Bestätigt'||x==='Angefragt'||x==='Geplant'){ if(ms&&projDatum(nm)<ms) return; n+=projGew(nm); } });
+  projIdxZ().forEach(function(i){ var nm=S.d.projekte[i], x=String((p.p||[])[i]||'').split(' · ')[0].trim(); if(x==='Bestätigt'||x==='Angefragt'||x==='Geplant'){ if(ms&&projDatum(nm)<ms) return; n+=projGew(nm); } });
   return n>l ? {n:n,l:l} : null;
 }
 function warnKurz(p){ var w=projWarn(p); return w ? ' <b class="warn" title="Mit angefragten und geplanten Projekten: '+w.n+'. Erlaubt höchstens '+w.l+'.">⚠ '+w.n+'/'+w.l+'</b>' : ''; }
