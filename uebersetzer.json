@@ -1,5 +1,5 @@
 {
-  "generiert": "2026-12-18T03:06:50.374Z",
+  "generiert": "2026-12-18T08:29:20.517Z",
   "events": [
     {
       "datum": "21.01.2027",
@@ -912,8 +912,8 @@
           "solisten": [
             {
               "instrument": "Klavier",
-              "name": "",
-              "zusatz": "offen"
+              "name": "Hin-Yat Tsang",
+              "zusatz": "Konzertexamen, Klasse Prof. Anna Vinnitskaya"
             }
           ],
           "schlagwerkAnzahl": 0
@@ -941,8 +941,8 @@
       "solisten": [
         {
           "instrument": "Klavier",
-          "name": "",
-          "zusatz": "offen"
+          "name": "Hin-Yat Tsang",
+          "zusatz": "Konzertexamen, Klasse Prof. Anna Vinnitskaya"
         }
       ],
       "ensemble": "Symphoniker Hamburg",
