@@ -1,30 +1,6 @@
 {
-  "generiert": "2026-12-18T08:29:23.824Z",
+  "generiert": "2026-12-19T03:10:44.967Z",
   "data": [
-    {
-      "id": "UT_20261211_40",
-      "datum": "11.12.2026",
-      "projekt": "Gruppenunterricht Böer",
-      "marker": "Gruppenunterricht",
-      "dozent": "Böer",
-      "uhrzeit": "10:00",
-      "ort": "Blau 206",
-      "slots": [
-        {
-          "slotId": "s_0",
-          "uhrzeit": "10:00"
-        },
-        {
-          "slotId": "s_1",
-          "uhrzeit": "11:00"
-        },
-        {
-          "slotId": "s_2",
-          "uhrzeit": "12:00"
-        }
-      ],
-      "notizen": ""
-    },
     {
       "id": "UT_20261214_42",
       "datum": "14.12.2026",
@@ -460,7 +436,7 @@
       "notizen": "",
       "verschobenAm": "2026-11-15",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Tue Jan 20 2026 09:00:00 GMT+0100 (Mitteleuropäische Normalzeit)"
+      "verschobenAlt": "Tue Jan 20 2026 09:00:00 GMT+0100 (Central European Standard Time)"
     },
     {
       "id": "UT_20270120_1",
@@ -750,7 +726,7 @@
         }
       ],
       "notizen": "",
-      "verschobenAm": "2026-12-18",
+      "verschobenAm": "2026-12-19",
       "verschobenArt": "zeit",
       "verschobenAlt": "Di 02.02., 15:30"
     },
@@ -873,7 +849,7 @@
         }
       ],
       "notizen": "",
-      "verschobenAm": "2026-12-18",
+      "verschobenAm": "2026-12-19",
       "verschobenArt": "zeit",
       "verschobenAlt": "Fr 05.02., 14:30"
     },
