@@ -1,5 +1,5 @@
 {
-  "generiert": "2026-12-19T03:10:44.967Z",
+  "generiert": "2026-12-20T03:06:41.539Z",
   "data": [
     {
       "id": "UT_20261214_42",
@@ -207,60 +207,26 @@
       "projekt": "Gruppenunterricht Wellber (Tschaikowsky 4.)",
       "marker": "Gruppenunterricht",
       "dozent": "Wellber (Tschaikowsky 4.)",
-      "uhrzeit": "11:00",
-      "ort": "Blau 206",
+      "uhrzeit": "12:00",
+      "ort": "Büro Omer in der Oper",
       "slots": [
         {
           "slotId": "s_0",
-          "uhrzeit": "11:00"
-        },
-        {
-          "slotId": "s_1",
           "uhrzeit": "12:00"
         },
         {
-          "slotId": "s_2",
+          "slotId": "s_1",
           "uhrzeit": "13:00"
         },
         {
-          "slotId": "s_3",
-          "uhrzeit": "14:00"
-        },
-        {
-          "slotId": "s_4",
-          "uhrzeit": "15:00"
-        },
-        {
-          "slotId": "s_5",
-          "uhrzeit": "16:00"
-        }
-      ],
-      "notizen": "",
-      "angelegtAm": "2026-12-03"
-    },
-    {
-      "id": "UT_20270112_1",
-      "datum": "12.01.2027",
-      "projekt": "Gruppenunterricht Wellber (Tschaikowsky 4.)",
-      "marker": "Gruppenunterricht",
-      "dozent": "Wellber (Tschaikowsky 4.)",
-      "uhrzeit": "14:00",
-      "ort": "Staatsoper",
-      "slots": [
-        {
-          "slotId": "s_0",
-          "uhrzeit": "14:00"
-        },
-        {
-          "slotId": "s_1",
-          "uhrzeit": "15:00"
-        },
-        {
           "slotId": "s_2",
-          "uhrzeit": "16:00"
+          "uhrzeit": "14:00"
         }
       ],
       "notizen": "",
+      "verschobenAm": "2026-12-20",
+      "verschobenArt": "zeit",
+      "verschobenAlt": "Mo 11.01., 11:00",
       "angelegtAm": "2026-12-03"
     },
     {
@@ -726,7 +692,7 @@
         }
       ],
       "notizen": "",
-      "verschobenAm": "2026-12-19",
+      "verschobenAm": "2026-12-20",
       "verschobenArt": "zeit",
       "verschobenAlt": "Di 02.02., 15:30"
     },
@@ -849,7 +815,7 @@
         }
       ],
       "notizen": "",
-      "verschobenAm": "2026-12-19",
+      "verschobenAm": "2026-12-20",
       "verschobenArt": "zeit",
       "verschobenAlt": "Fr 05.02., 14:30"
     },
