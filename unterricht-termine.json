@@ -1,5 +1,5 @@
 {
-  "generiert": "2026-12-20T03:06:41.539Z",
+  "generiert": "2026-12-21T03:07:03.037Z",
   "data": [
     {
       "id": "UT_20261214_42",
@@ -207,26 +207,26 @@
       "projekt": "Gruppenunterricht Wellber (Tschaikowsky 4.)",
       "marker": "Gruppenunterricht",
       "dozent": "Wellber (Tschaikowsky 4.)",
-      "uhrzeit": "12:00",
+      "uhrzeit": "12:30",
       "ort": "Büro Omer in der Oper",
       "slots": [
         {
           "slotId": "s_0",
-          "uhrzeit": "12:00"
+          "uhrzeit": "12:30"
         },
         {
           "slotId": "s_1",
-          "uhrzeit": "13:00"
+          "uhrzeit": "13:30"
         },
         {
           "slotId": "s_2",
-          "uhrzeit": "14:00"
+          "uhrzeit": "14:30"
         }
       ],
       "notizen": "",
-      "verschobenAm": "2026-12-20",
+      "verschobenAm": "2026-12-21",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Mo 11.01., 11:00",
+      "verschobenAlt": "Mo 11.01., 12:00",
       "angelegtAm": "2026-12-03"
     },
     {
@@ -692,7 +692,7 @@
         }
       ],
       "notizen": "",
-      "verschobenAm": "2026-12-20",
+      "verschobenAm": "2026-12-21",
       "verschobenArt": "zeit",
       "verschobenAlt": "Di 02.02., 15:30"
     },
@@ -815,7 +815,7 @@
         }
       ],
       "notizen": "",
-      "verschobenAm": "2026-12-20",
+      "verschobenAm": "2026-12-21",
       "verschobenArt": "zeit",
       "verschobenAlt": "Fr 05.02., 14:30"
     },
