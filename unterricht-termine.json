@@ -1,5 +1,5 @@
 {
-  "generiert": "2026-12-21T03:07:03.037Z",
+  "generiert": "2026-12-21T09:58:46.634Z",
   "data": [
     {
       "id": "UT_20261214_42",
@@ -135,23 +135,26 @@
       "projekt": "Gruppenunterricht Song",
       "marker": "Gruppenunterricht",
       "dozent": "Song",
-      "uhrzeit": "15:30",
+      "uhrzeit": "16:00",
       "ort": "Blau 206",
       "slots": [
         {
           "slotId": "s_0",
-          "uhrzeit": "15:30"
+          "uhrzeit": "16:00"
         },
         {
           "slotId": "s_1",
-          "uhrzeit": "16:30"
+          "uhrzeit": "17:00"
         },
         {
           "slotId": "s_2",
-          "uhrzeit": "17:30"
+          "uhrzeit": "18:00"
         }
       ],
-      "notizen": ""
+      "notizen": "",
+      "verschobenAm": "2026-12-21",
+      "verschobenArt": "zeit",
+      "verschobenAlt": "Di 05.01., 15:30"
     },
     {
       "id": "UT_20270106_47",
@@ -402,7 +405,7 @@
       "notizen": "",
       "verschobenAm": "2026-11-15",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Tue Jan 20 2026 09:00:00 GMT+0100 (Central European Standard Time)"
+      "verschobenAlt": "Tue Jan 20 2026 09:00:00 GMT+0100 (Mitteleuropäische Normalzeit)"
     },
     {
       "id": "UT_20270120_1",
@@ -675,20 +678,20 @@
       "projekt": "Gruppenunterricht Song",
       "marker": "Gruppenunterricht",
       "dozent": "Song",
-      "uhrzeit": "15:30",
+      "uhrzeit": "16:00",
       "ort": "",
       "slots": [
         {
           "slotId": "s_0",
-          "uhrzeit": "15:30"
+          "uhrzeit": "16:00"
         },
         {
           "slotId": "s_1",
-          "uhrzeit": "16:30"
+          "uhrzeit": "17:00"
         },
         {
           "slotId": "s_2",
-          "uhrzeit": "17:30"
+          "uhrzeit": "18:00"
         }
       ],
       "notizen": "",
@@ -1301,23 +1304,26 @@
       "projekt": "Gruppenunterricht Song",
       "marker": "Gruppenunterricht",
       "dozent": "Song",
-      "uhrzeit": "15:30",
+      "uhrzeit": "16:00",
       "ort": "",
       "slots": [
         {
           "slotId": "s_0",
-          "uhrzeit": "15:30"
+          "uhrzeit": "16:00"
         },
         {
           "slotId": "s_1",
-          "uhrzeit": "16:30"
+          "uhrzeit": "17:00"
         },
         {
           "slotId": "s_2",
-          "uhrzeit": "17:30"
+          "uhrzeit": "18:00"
         }
       ],
-      "notizen": ""
+      "notizen": "",
+      "verschobenAm": "2026-12-21",
+      "verschobenArt": "zeit",
+      "verschobenAlt": "Di 13.04., 15:30"
     },
     {
       "id": "UT_20270414_83",
@@ -1405,23 +1411,26 @@
       "projekt": "Gruppenunterricht Song",
       "marker": "Gruppenunterricht",
       "dozent": "Song",
-      "uhrzeit": "15:30",
+      "uhrzeit": "16:00",
       "ort": "",
       "slots": [
         {
           "slotId": "s_0",
-          "uhrzeit": "15:30"
+          "uhrzeit": "16:00"
         },
         {
           "slotId": "s_1",
-          "uhrzeit": "16:30"
+          "uhrzeit": "17:00"
         },
         {
           "slotId": "s_2",
-          "uhrzeit": "17:30"
+          "uhrzeit": "18:00"
         }
       ],
-      "notizen": ""
+      "notizen": "",
+      "verschobenAm": "2026-12-21",
+      "verschobenArt": "zeit",
+      "verschobenAlt": "Di 20.04., 15:30"
     },
     {
       "id": "UT_20270421_86",
@@ -1589,23 +1598,26 @@
       "projekt": "Gruppenunterricht Song",
       "marker": "Gruppenunterricht",
       "dozent": "Song",
-      "uhrzeit": "15:30",
+      "uhrzeit": "16:00",
       "ort": "",
       "slots": [
         {
           "slotId": "s_0",
-          "uhrzeit": "15:30"
+          "uhrzeit": "16:00"
         },
         {
           "slotId": "s_1",
-          "uhrzeit": "16:30"
+          "uhrzeit": "17:00"
         },
         {
           "slotId": "s_2",
-          "uhrzeit": "17:30"
+          "uhrzeit": "18:00"
         }
       ],
-      "notizen": ""
+      "notizen": "",
+      "verschobenAm": "2026-12-21",
+      "verschobenArt": "zeit",
+      "verschobenAlt": "Di 04.05., 15:30"
     },
     {
       "id": "UT_20270505_18",
@@ -1741,23 +1753,26 @@
       "projekt": "Gruppenunterricht Song",
       "marker": "Gruppenunterricht",
       "dozent": "Song",
-      "uhrzeit": "15:30",
+      "uhrzeit": "16:00",
       "ort": "",
       "slots": [
         {
           "slotId": "s_0",
-          "uhrzeit": "15:30"
+          "uhrzeit": "16:00"
         },
         {
           "slotId": "s_1",
-          "uhrzeit": "16:30"
+          "uhrzeit": "17:00"
         },
         {
           "slotId": "s_2",
-          "uhrzeit": "17:30"
+          "uhrzeit": "18:00"
         }
       ],
-      "notizen": ""
+      "notizen": "",
+      "verschobenAm": "2026-12-21",
+      "verschobenArt": "zeit",
+      "verschobenAlt": "Di 18.05., 15:30"
     },
     {
       "id": "UT_20270519_97",
@@ -1845,23 +1860,26 @@
       "projekt": "Gruppenunterricht Song",
       "marker": "Gruppenunterricht",
       "dozent": "Song",
-      "uhrzeit": "15:30",
+      "uhrzeit": "16:00",
       "ort": "",
       "slots": [
         {
           "slotId": "s_0",
-          "uhrzeit": "15:30"
+          "uhrzeit": "16:00"
         },
         {
           "slotId": "s_1",
-          "uhrzeit": "16:30"
+          "uhrzeit": "17:00"
         },
         {
           "slotId": "s_2",
-          "uhrzeit": "17:30"
+          "uhrzeit": "18:00"
         }
       ],
-      "notizen": ""
+      "notizen": "",
+      "verschobenAm": "2026-12-21",
+      "verschobenArt": "zeit",
+      "verschobenAlt": "Di 25.05., 15:30"
     },
     {
       "id": "UT_20270526_100",
@@ -2157,23 +2175,26 @@
       "projekt": "Gruppenunterricht Song",
       "marker": "Gruppenunterricht",
       "dozent": "Song",
-      "uhrzeit": "15:30",
+      "uhrzeit": "16:00",
       "ort": "",
       "slots": [
         {
           "slotId": "s_0",
-          "uhrzeit": "15:30"
+          "uhrzeit": "16:00"
         },
         {
           "slotId": "s_1",
-          "uhrzeit": "16:30"
+          "uhrzeit": "17:00"
         },
         {
           "slotId": "s_2",
-          "uhrzeit": "17:30"
+          "uhrzeit": "18:00"
         }
       ],
-      "notizen": ""
+      "notizen": "",
+      "verschobenAm": "2026-12-21",
+      "verschobenArt": "zeit",
+      "verschobenAlt": "Di 15.06., 15:30"
     },
     {
       "id": "UT_20270616_109",
@@ -2335,23 +2356,26 @@
       "projekt": "Gruppenunterricht Song",
       "marker": "Gruppenunterricht",
       "dozent": "Song",
-      "uhrzeit": "15:30",
+      "uhrzeit": "16:00",
       "ort": "",
       "slots": [
         {
           "slotId": "s_0",
-          "uhrzeit": "15:30"
+          "uhrzeit": "16:00"
         },
         {
           "slotId": "s_1",
-          "uhrzeit": "16:30"
+          "uhrzeit": "17:00"
         },
         {
           "slotId": "s_2",
-          "uhrzeit": "17:30"
+          "uhrzeit": "18:00"
         }
       ],
-      "notizen": ""
+      "notizen": "",
+      "verschobenAm": "2026-12-21",
+      "verschobenArt": "zeit",
+      "verschobenAlt": "Di 29.06., 15:30"
     },
     {
       "id": "UT_20270621_111",
