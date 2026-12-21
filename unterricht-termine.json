@@ -1,5 +1,5 @@
 {
-  "generiert": "2026-12-21T10:01:26.379Z",
+  "generiert": "2026-12-21T10:09:26.628Z",
   "data": [
     {
       "id": "UT_20261214_42",
@@ -130,6 +130,22 @@
       "notizen": "Fallt aus!"
     },
     {
+      "id": "UT_20270105_0",
+      "datum": "05.01.2027",
+      "projekt": "Einzelunterricht Song",
+      "marker": "Einzelunterricht",
+      "dozent": "Song",
+      "uhrzeit": "15:00",
+      "ort": "Blau 206",
+      "slots": [
+        {
+          "slotId": "s_0",
+          "uhrzeit": "15:00"
+        }
+      ],
+      "notizen": ""
+    },
+    {
       "id": "UT_20270105_46",
       "datum": "05.01.2027",
       "projekt": "Gruppenunterricht Song",
@@ -229,8 +245,24 @@
       "notizen": "",
       "verschobenAm": "2026-12-21",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Mo 11.01., 12:00",
+      "verschobenAlt": "Sun Jan 11 2026 12:00:00 GMT+0100 (Mitteleuropäische Normalzeit)",
       "angelegtAm": "2026-12-03"
+    },
+    {
+      "id": "UT_20270112_1",
+      "datum": "12.01.2027",
+      "projekt": "Einzelunterricht Song",
+      "marker": "Einzelunterricht",
+      "dozent": "Song",
+      "uhrzeit": "15:00",
+      "ort": "Blau 206",
+      "slots": [
+        {
+          "slotId": "s_0",
+          "uhrzeit": "15:00"
+        }
+      ],
+      "notizen": ""
     },
     {
       "id": "UT_20270112_49",
@@ -329,7 +361,23 @@
       "notizen": "",
       "verschobenAm": "2026-11-15",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Di 19.01., 09:00"
+      "verschobenAlt": "Mon Jan 19 2026 09:00:00 GMT+0100 (Mitteleuropäische Normalzeit)"
+    },
+    {
+      "id": "UT_20270119_2",
+      "datum": "19.01.2027",
+      "projekt": "Einzelunterricht Song",
+      "marker": "Einzelunterricht",
+      "dozent": "Song",
+      "uhrzeit": "15:00",
+      "ort": "Blau 206",
+      "slots": [
+        {
+          "slotId": "s_0",
+          "uhrzeit": "15:00"
+        }
+      ],
+      "notizen": ""
     },
     {
       "id": "UT_20270119_53",
@@ -553,6 +601,22 @@
       "notizen": ""
     },
     {
+      "id": "UT_20270126_3",
+      "datum": "26.01.2027",
+      "projekt": "Einzelunterricht Song",
+      "marker": "Einzelunterricht",
+      "dozent": "Song",
+      "uhrzeit": "15:00",
+      "ort": "Blau 206",
+      "slots": [
+        {
+          "slotId": "s_0",
+          "uhrzeit": "15:00"
+        }
+      ],
+      "notizen": ""
+    },
+    {
       "id": "UT_20270126_59",
       "datum": "26.01.2027",
       "projekt": "Gruppenunterricht Song",
@@ -668,6 +732,22 @@
         {
           "slotId": "s_8",
           "uhrzeit": "18:00"
+        }
+      ],
+      "notizen": ""
+    },
+    {
+      "id": "UT_20270202_4",
+      "datum": "02.02.2027",
+      "projekt": "Einzelunterricht Song",
+      "marker": "Einzelunterricht",
+      "dozent": "Song",
+      "uhrzeit": "15:00",
+      "ort": "Blau 206",
+      "slots": [
+        {
+          "slotId": "s_0",
+          "uhrzeit": "15:00"
         }
       ],
       "notizen": ""
@@ -820,7 +900,7 @@
       "notizen": "",
       "verschobenAm": "2026-12-21",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Fr 05.02., 14:30"
+      "verschobenAlt": "Thu Feb 05 2026 14:30:00 GMT+0100 (Mitteleuropäische Normalzeit)"
     },
     {
       "id": "UT_20270205_67",
@@ -1267,6 +1347,22 @@
       "notizen": ""
     },
     {
+      "id": "UT_20270413_5",
+      "datum": "13.04.2027",
+      "projekt": "Einzelunterricht Song",
+      "marker": "Einzelunterricht",
+      "dozent": "Song",
+      "uhrzeit": "15:00",
+      "ort": "Blau 206",
+      "slots": [
+        {
+          "slotId": "s_0",
+          "uhrzeit": "15:00"
+        }
+      ],
+      "notizen": ""
+    },
+    {
       "id": "UT_20270413_82",
       "datum": "13.04.2027",
       "projekt": "Gruppenunterricht Song",
@@ -1291,7 +1387,7 @@
       "notizen": "",
       "verschobenAm": "2026-12-21",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Di 13.04., 15:30"
+      "verschobenAlt": "Mon Apr 13 2026 15:30:00 GMT+0200 (Mitteleuropäische Sommerzeit)"
     },
     {
       "id": "UT_20270414_83",
@@ -1374,6 +1470,22 @@
       "notizen": ""
     },
     {
+      "id": "UT_20270420_6",
+      "datum": "20.04.2027",
+      "projekt": "Einzelunterricht Song",
+      "marker": "Einzelunterricht",
+      "dozent": "Song",
+      "uhrzeit": "15:00",
+      "ort": "Blau 206",
+      "slots": [
+        {
+          "slotId": "s_0",
+          "uhrzeit": "15:00"
+        }
+      ],
+      "notizen": ""
+    },
+    {
       "id": "UT_20270420_85",
       "datum": "20.04.2027",
       "projekt": "Gruppenunterricht Song",
@@ -1398,7 +1510,7 @@
       "notizen": "",
       "verschobenAm": "2026-12-21",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Di 20.04., 15:30"
+      "verschobenAlt": "Mon Apr 20 2026 15:30:00 GMT+0200 (Mitteleuropäische Sommerzeit)"
     },
     {
       "id": "UT_20270421_86",
@@ -1561,6 +1673,22 @@
       "notizen": ""
     },
     {
+      "id": "UT_20270504_7",
+      "datum": "04.05.2027",
+      "projekt": "Einzelunterricht Song",
+      "marker": "Einzelunterricht",
+      "dozent": "Song",
+      "uhrzeit": "15:00",
+      "ort": "Blau 206",
+      "slots": [
+        {
+          "slotId": "s_0",
+          "uhrzeit": "15:00"
+        }
+      ],
+      "notizen": ""
+    },
+    {
       "id": "UT_20270504_91",
       "datum": "04.05.2027",
       "projekt": "Gruppenunterricht Song",
@@ -1585,7 +1713,7 @@
       "notizen": "",
       "verschobenAm": "2026-12-21",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Di 04.05., 15:30"
+      "verschobenAlt": "Mon May 04 2026 15:30:00 GMT+0200 (Mitteleuropäische Sommerzeit)"
     },
     {
       "id": "UT_20270505_18",
@@ -1716,6 +1844,22 @@
       "notizen": ""
     },
     {
+      "id": "UT_20270518_8",
+      "datum": "18.05.2027",
+      "projekt": "Einzelunterricht Song",
+      "marker": "Einzelunterricht",
+      "dozent": "Song",
+      "uhrzeit": "15:00",
+      "ort": "Blau 206",
+      "slots": [
+        {
+          "slotId": "s_0",
+          "uhrzeit": "15:00"
+        }
+      ],
+      "notizen": ""
+    },
+    {
       "id": "UT_20270518_96",
       "datum": "18.05.2027",
       "projekt": "Gruppenunterricht Song",
@@ -1740,7 +1884,7 @@
       "notizen": "",
       "verschobenAm": "2026-12-21",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Di 18.05., 15:30"
+      "verschobenAlt": "Mon May 18 2026 15:30:00 GMT+0200 (Mitteleuropäische Sommerzeit)"
     },
     {
       "id": "UT_20270519_97",
@@ -1823,6 +1967,22 @@
       "notizen": ""
     },
     {
+      "id": "UT_20270525_9",
+      "datum": "25.05.2027",
+      "projekt": "Einzelunterricht Song",
+      "marker": "Einzelunterricht",
+      "dozent": "Song",
+      "uhrzeit": "15:00",
+      "ort": "Blau 206",
+      "slots": [
+        {
+          "slotId": "s_0",
+          "uhrzeit": "15:00"
+        }
+      ],
+      "notizen": ""
+    },
+    {
       "id": "UT_20270525_99",
       "datum": "25.05.2027",
       "projekt": "Gruppenunterricht Song",
@@ -1847,7 +2007,7 @@
       "notizen": "",
       "verschobenAm": "2026-12-21",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Di 25.05., 15:30"
+      "verschobenAlt": "Mon May 25 2026 15:30:00 GMT+0200 (Mitteleuropäische Sommerzeit)"
     },
     {
       "id": "UT_20270526_100",
@@ -2138,6 +2298,22 @@
       "notizen": ""
     },
     {
+      "id": "UT_20270615_10",
+      "datum": "15.06.2027",
+      "projekt": "Einzelunterricht Song",
+      "marker": "Einzelunterricht",
+      "dozent": "Song",
+      "uhrzeit": "15:00",
+      "ort": "Blau 206",
+      "slots": [
+        {
+          "slotId": "s_0",
+          "uhrzeit": "15:00"
+        }
+      ],
+      "notizen": ""
+    },
+    {
       "id": "UT_20270615_108",
       "datum": "15.06.2027",
       "projekt": "Gruppenunterricht Song",
@@ -2289,7 +2465,7 @@
       "notizen": "",
       "verschobenAm": "2026-12-16",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Mo 28.06., 13:00"
+      "verschobenAlt": "Sun Jun 28 2026 13:00:00 GMT+0200 (Mitteleuropäische Sommerzeit)"
     },
     {
       "id": "UT_20270323_74",
@@ -2316,7 +2492,23 @@
       "notizen": "",
       "verschobenAm": "2026-12-16",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Di 29.06., 12:30"
+      "verschobenAlt": "Mon Jun 29 2026 12:30:00 GMT+0200 (Mitteleuropäische Sommerzeit)"
+    },
+    {
+      "id": "UT_20270629_11",
+      "datum": "29.06.2027",
+      "projekt": "Einzelunterricht Song",
+      "marker": "Einzelunterricht",
+      "dozent": "Song",
+      "uhrzeit": "15:00",
+      "ort": "Blau 206",
+      "slots": [
+        {
+          "slotId": "s_0",
+          "uhrzeit": "15:00"
+        }
+      ],
+      "notizen": ""
     },
     {
       "id": "UT_20270629_2",
@@ -2343,7 +2535,7 @@
       "notizen": "",
       "verschobenAm": "2026-12-21",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Di 29.06., 15:30"
+      "verschobenAlt": "Mon Jun 29 2026 15:30:00 GMT+0200 (Mitteleuropäische Sommerzeit)"
     },
     {
       "id": "UT_20270621_111",
@@ -2442,7 +2634,7 @@
       "notizen": "",
       "verschobenAm": "2026-12-16",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Do 01.07., 13:00"
+      "verschobenAlt": "Wed Jul 01 2026 13:00:00 GMT+0200 (Mitteleuropäische Sommerzeit)"
     },
     {
       "id": "UT_20270701_4",
