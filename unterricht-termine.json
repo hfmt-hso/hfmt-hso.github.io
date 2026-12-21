@@ -1,5 +1,5 @@
 {
-  "generiert": "2026-12-21T09:58:46.634Z",
+  "generiert": "2026-12-21T10:01:26.379Z",
   "data": [
     {
       "id": "UT_20261214_42",
@@ -697,7 +697,7 @@
       "notizen": "",
       "verschobenAm": "2026-12-21",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Di 02.02., 15:30"
+      "verschobenAlt": "Di 02.02., 16:00"
     },
     {
       "id": "UT_20270203_64",
@@ -834,38 +834,6 @@
         {
           "slotId": "s_0",
           "uhrzeit": "17:30"
-        }
-      ],
-      "notizen": ""
-    },
-    {
-      "id": "UT_20270211_1",
-      "datum": "11.02.2027",
-      "projekt": "Einzelunterricht Song",
-      "marker": "Einzelunterricht",
-      "dozent": "Song",
-      "uhrzeit": "02:30",
-      "ort": "",
-      "slots": [
-        {
-          "slotId": "s_0",
-          "uhrzeit": "02:30"
-        },
-        {
-          "slotId": "s_1",
-          "uhrzeit": "03:30"
-        },
-        {
-          "slotId": "s_2",
-          "uhrzeit": "04:30"
-        },
-        {
-          "slotId": "s_3",
-          "uhrzeit": "05:30"
-        },
-        {
-          "slotId": "s_4",
-          "uhrzeit": "06:30"
         }
       ],
       "notizen": ""
