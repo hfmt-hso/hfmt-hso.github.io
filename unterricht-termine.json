@@ -1,5 +1,5 @@
 {
-  "generiert": "2026-12-22T08:39:51.151Z",
+  "generiert": "2026-12-23T03:07:02.959Z",
   "data": [
     {
       "id": "UT_20261216_43",
@@ -221,7 +221,7 @@
       "notizen": "",
       "verschobenAm": "2026-12-21",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Sun Jan 11 2026 12:00:00 GMT+0100 (Mitteleuropäische Normalzeit)",
+      "verschobenAlt": "Sun Jan 11 2026 12:00:00 GMT+0100 (Central European Standard Time)",
       "angelegtAm": "2026-12-03"
     },
     {
@@ -337,7 +337,7 @@
       "notizen": "",
       "verschobenAm": "2026-11-15",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Mon Jan 19 2026 09:00:00 GMT+0100 (Mitteleuropäische Normalzeit)"
+      "verschobenAlt": "Mon Jan 19 2026 09:00:00 GMT+0100 (Central European Standard Time)"
     },
     {
       "id": "UT_20270119_2",
@@ -429,7 +429,7 @@
       "notizen": "",
       "verschobenAm": "2026-11-15",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Tue Jan 20 2026 09:00:00 GMT+0100 (Mitteleuropäische Normalzeit)"
+      "verschobenAlt": "Tue Jan 20 2026 09:00:00 GMT+0100 (Central European Standard Time)"
     },
     {
       "id": "UT_20270120_1",
@@ -751,7 +751,7 @@
         }
       ],
       "notizen": "",
-      "verschobenAm": "2026-12-22",
+      "verschobenAm": "2026-12-23",
       "verschobenArt": "zeit",
       "verschobenAlt": "Di 02.02., 16:00"
     },
@@ -874,7 +874,7 @@
         }
       ],
       "notizen": "",
-      "verschobenAm": "2026-12-22",
+      "verschobenAm": "2026-12-23",
       "verschobenArt": "zeit",
       "verschobenAlt": "Fr 05.02., 14:30"
     },
@@ -1363,7 +1363,7 @@
       "notizen": "",
       "verschobenAm": "2026-12-21",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Mon Apr 13 2026 15:30:00 GMT+0200 (Mitteleuropäische Sommerzeit)"
+      "verschobenAlt": "Mon Apr 13 2026 15:30:00 GMT+0200 (Central European Summer Time)"
     },
     {
       "id": "UT_20270414_83",
@@ -1486,7 +1486,7 @@
       "notizen": "",
       "verschobenAm": "2026-12-21",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Mon Apr 20 2026 15:30:00 GMT+0200 (Mitteleuropäische Sommerzeit)"
+      "verschobenAlt": "Mon Apr 20 2026 15:30:00 GMT+0200 (Central European Summer Time)"
     },
     {
       "id": "UT_20270421_86",
@@ -1689,7 +1689,7 @@
       "notizen": "",
       "verschobenAm": "2026-12-21",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Mon May 04 2026 15:30:00 GMT+0200 (Mitteleuropäische Sommerzeit)"
+      "verschobenAlt": "Mon May 04 2026 15:30:00 GMT+0200 (Central European Summer Time)"
     },
     {
       "id": "UT_20270505_18",
@@ -1860,7 +1860,7 @@
       "notizen": "",
       "verschobenAm": "2026-12-21",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Mon May 18 2026 15:30:00 GMT+0200 (Mitteleuropäische Sommerzeit)"
+      "verschobenAlt": "Mon May 18 2026 15:30:00 GMT+0200 (Central European Summer Time)"
     },
     {
       "id": "UT_20270519_97",
@@ -1983,7 +1983,7 @@
       "notizen": "",
       "verschobenAm": "2026-12-21",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Mon May 25 2026 15:30:00 GMT+0200 (Mitteleuropäische Sommerzeit)"
+      "verschobenAlt": "Mon May 25 2026 15:30:00 GMT+0200 (Central European Summer Time)"
     },
     {
       "id": "UT_20270526_100",
@@ -2441,7 +2441,7 @@
       "notizen": "",
       "verschobenAm": "2026-12-16",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Sun Jun 28 2026 13:00:00 GMT+0200 (Mitteleuropäische Sommerzeit)"
+      "verschobenAlt": "Sun Jun 28 2026 13:00:00 GMT+0200 (Central European Summer Time)"
     },
     {
       "id": "UT_20270323_74",
@@ -2468,7 +2468,7 @@
       "notizen": "",
       "verschobenAm": "2026-12-16",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Mon Jun 29 2026 12:30:00 GMT+0200 (Mitteleuropäische Sommerzeit)"
+      "verschobenAlt": "Mon Jun 29 2026 12:30:00 GMT+0200 (Central European Summer Time)"
     },
     {
       "id": "UT_20270629_11",
@@ -2511,7 +2511,7 @@
       "notizen": "",
       "verschobenAm": "2026-12-21",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Mon Jun 29 2026 15:30:00 GMT+0200 (Mitteleuropäische Sommerzeit)"
+      "verschobenAlt": "Mon Jun 29 2026 15:30:00 GMT+0200 (Central European Summer Time)"
     },
     {
       "id": "UT_20270621_111",
@@ -2610,7 +2610,7 @@
       "notizen": "",
       "verschobenAm": "2026-12-16",
       "verschobenArt": "zeit",
-      "verschobenAlt": "Wed Jul 01 2026 13:00:00 GMT+0200 (Mitteleuropäische Sommerzeit)"
+      "verschobenAlt": "Wed Jul 01 2026 13:00:00 GMT+0200 (Central European Summer Time)"
     },
     {
       "id": "UT_20270701_4",
