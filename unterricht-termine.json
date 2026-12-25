@@ -1,38 +1,6 @@
 {
-  "generiert": "2026-12-24T03:06:46.065Z",
+  "generiert": "2026-12-25T03:06:50.455Z",
   "data": [
-    {
-      "id": "UT_20261218_44",
-      "datum": "17.12.2026",
-      "projekt": "Einzelunterricht Song",
-      "marker": "Einzelunterricht",
-      "dozent": "Song",
-      "uhrzeit": "14:30",
-      "ort": "Blau 206",
-      "slots": [
-        {
-          "slotId": "s_0",
-          "uhrzeit": "14:30"
-        },
-        {
-          "slotId": "s_1",
-          "uhrzeit": "15:30"
-        },
-        {
-          "slotId": "s_2",
-          "uhrzeit": "16:30"
-        },
-        {
-          "slotId": "s_3",
-          "uhrzeit": "17:30"
-        },
-        {
-          "slotId": "s_4",
-          "uhrzeit": "18:30"
-        }
-      ],
-      "notizen": ""
-    },
     {
       "id": "UT_20261221_45",
       "datum": "21.12.2026",
@@ -703,7 +671,7 @@
         }
       ],
       "notizen": "",
-      "verschobenAm": "2026-12-24",
+      "verschobenAm": "2026-12-25",
       "verschobenArt": "zeit",
       "verschobenAlt": "Di 02.02., 16:00"
     },
@@ -826,7 +794,7 @@
         }
       ],
       "notizen": "",
-      "verschobenAm": "2026-12-24",
+      "verschobenAm": "2026-12-25",
       "verschobenArt": "zeit",
       "verschobenAlt": "Fr 05.02., 14:30"
     },
