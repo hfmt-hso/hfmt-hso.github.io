@@ -1,0 +1,258 @@
+/* Studienordnung Dirigieren – gemeinsam für Eigenes und unterricht.html. Ohne Inhalte: Daten liegen auf dem Server. */
+(function(){
+'use strict';
+var SO={d:null,sg:'BA',tab:'plan'};
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function gtoast(t){ var d=document.createElement('div'); d.textContent=t; d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:8px 14px;border-radius:8px;z-index:9999;font-size:13px'; document.body.appendChild(d); setTimeout(function(){ d.remove(); },3500); }
+var SO_KEY='eigenes.so.v1';
+function soL(n,f,sw,cp,pr){ function a(s){ var o=String(s||'').split(','),r=[],i; for(i=0;i<8;i++) r.push(o[i]===undefined||o[i]===''?null:parseFloat(o[i])); return r; } return {n:n,f:f,sws:a(sw),cp:a(cp),pr:pr||{}}; }
+function soM(code,titel,kat,lv,mb,ko){ return {code:code,titel:titel,kat:kat,koord:ko||'',turnus:'',vorauss:'',ziele:'',inhalt:'',nachweis:'',lit:'',cpMB:mb==null?null:mb,lv:lv}; }
+var SO_TABS=[['plan','Studienplan'],['jahr','Studienjahr'],['mod','Module'],['pr','Prüfung'],['norm','Normwerte'],['bst','Bausteine'],['chk','Prüfen'],['dat','Daten']];
+var SO_KAT=['Kern','Abschluss','Projekt','Hauptfachergänzung','Instrumental','Theorie','Musikwissenschaft','Wahl','Sonstige'];
+var SO_FORM=['E','G','V','S','Ü','P'];
+var SO_STATUS=['Entwurf','Team abgestimmt','beschlossen','veröffentlicht'];
+function soSave(){ soSpaeter(); }
+function soGi(){ for(var i=0;i<SO.d.sg.length;i++) if(SO.d.sg[i].id===SO.sg) return i; return 0; }
+function soG(){ return SO.d.sg[soGi()]; }
+function soNum(v){ v=String(v==null?'':v).replace(',','.').trim(); if(v==='') return null; var n=parseFloat(v); return isNaN(n)?null:n; }
+function soFmt(n){ return (n==null||n==='')?'':String(n).replace('.',','); }
+function soR(n){ return Math.round(n*100)/100; }
+function soSet(path,val){ var p=path.split('.'), o=SO.d, i; for(i=0;i<p.length-1;i++) o=o[p[i]]; var k=p[p.length-1]; if(val===''&&p[p.length-2]==='pr') delete o[k]; else o[k]=val; }
+function soSums(g){ var c=[],s=[],i; for(i=0;i<8;i++){ c.push(0); s.push(0); } g.mod.forEach(function(m){ m.lv.forEach(function(l){ for(i=0;i<8;i++){ c[i]+=l.cp[i]||0; s[i]+=l.sws[i]||0; } }); }); var w=g.wahl||{cp:0,sem:[]}, wv=0, pf=0; for(i=0;i<8;i++){ wv+=(w.sem&&w.sem[i])||0; pf+=c[i]; } return {cp:c,sws:s,pflicht:soR(pf),wahl:w.cp||0,wahlSem:w.sem||[],wahlVerteilt:wv}; }
+function soModCp(m){ var t=0; m.lv.forEach(function(l){ l.cp.forEach(function(x){ t+=x||0; }); }); return soR(t); }
+function soChecks(g){
+  var R=[], N=SO.d.norm, S=soSums(g), n=g.sem||8, i, wsoll=(g.wahl&&g.wahl.cp)||0;
+  function add(l,t){ R.push({l:l,t:t}); }
+  if(g.cp==null) add('warn','Gesamt-Credits (Soll) sind noch nicht festgelegt.');
+  else { var ist=soR(S.pflicht+wsoll); add(ist===g.cp?'ok':'err','Gesamtsumme: '+S.pflicht+' Pflicht + '+wsoll+' Wahl = '+ist+' Credits (Soll '+g.cp+')'+(ist===g.cp?'.':', Differenz '+soR(ist-g.cp)+'.')); }
+  var wm=0; g.wahl.mod.forEach(function(x){ wm+=x.cp||0; }); if(g.wahl.mod.length&&wm!==wsoll) add('err','Wahlmodule ergeben '+wm+' Credits, der Wahlbereich ist mit '+wsoll+' angesetzt.');
+  var vert=S.wahlVerteilt>0, frei=0, bad=0;
+  for(i=0;i<n;i++){ var p=soR(S.cp[i]), w=S.wahlSem[i]||0, t=soR(p+(vert?w:0));
+    if(vert){ if(t!==N.cpSem){ bad++; add('err',(i+1)+'. Semester: '+t+' Credits (Pflicht '+p+(w?' + Wahl '+w:'')+'), Soll '+N.cpSem+'.'); } }
+    else { if(p>N.cpSem){ bad++; add('err',(i+1)+'. Semester: Pflichtteil allein '+p+' Credits, Soll '+N.cpSem+' (Wahl noch nicht verteilt).'); } else if(p<N.cpSem) frei+=N.cpSem-p; } }
+  if(!bad) add('ok','Alle '+n+' Semester liegen bei '+N.cpSem+' Credits'+(vert?'.':' oder darunter.'));
+  if(!vert&&wsoll) add(frei===wsoll?'ok':'warn','Wahlbereich ('+wsoll+' Credits) ist noch keinem Semester zugeordnet; freie Plätze in Semestern unter '+N.cpSem+': '+soR(frei)+' Credits.');
+  if(vert&&S.wahlVerteilt!==wsoll) add('err','Wahl-Verteilung ergibt '+S.wahlVerteilt+' Credits, der Wahlbereich ist mit '+wsoll+' angesetzt.');
+  g.mod.forEach(function(m){ var mc=soModCp(m), nm=(m.code||m.titel); if(m.cpMB!=null&&mc!==m.cpMB) add('err','Modul '+nm+': Plan '+mc+' Credits, Modulbeschreibung '+m.cpMB+'.'); });
+  g.wahl.mod.forEach(function(x){ if(x.cpMB!=null&&x.cp!==x.cpMB) add('err','Wahlmodul '+x.code+': Plan '+x.cp+' Credits, Modulbeschreibung '+x.cpMB+'.'); });
+  if(g.zpSem){ var kern=g.mod.filter(function(m){ return m.kat==='Kern'; }); var zp=kern.some(function(m){ return m.lv.some(function(l){ return l.pr&&l.pr[String(g.zpSem)]==='P'; }); }); add(zp?'ok':'err','Zwischenprüfung: im Kernmodul '+(zp?'ist in':'fehlt in')+' Semester '+g.zpSem+(zp?' eine Prüfung (P) eingetragen.':' eine Prüfung (P); die PO verlangt sie.')); }
+  var ab=g.mod.filter(function(m){ return m.kat==='Abschluss'; }); if(ab.length&&!ab.some(function(m){ return m.lv.some(function(l){ return l.pr&&l.pr[String(n)]==='P'; }); })) add('warn','Abschlussmodul: im '+n+'. Semester ist keine Prüfung (P) eingetragen.');
+  if(g.pruef.length){ var gw=0; g.pruef.forEach(function(x){ gw+=x.gew||0; }); if(gw!==100) add('err','Gewichtung der Prüfungsteile ergibt '+gw+' %, soll 100 %.'); } else add('warn','Abschlussprüfung: noch keine Prüfungsteile hinterlegt.');
+  var unv=[]; g.mod.forEach(function(m){ var f=[]; [['koord','Koordination'],['turnus','Turnus'],['ziele','Ziele'],['inhalt','Inhalt'],['nachweis','Leistungsnachweis']].forEach(function(k){ if(!String(m[k[0]]||'').trim()) f.push(k[1]); }); if(f.length) unv.push((m.code||m.titel)+' ('+f.join(', ')+')'); if(!m.lv.length) add('warn','Modul '+(m.code||m.titel)+': noch keine Lehrformen und Credits eingetragen.'); });
+  if(unv.length) add('warn','Modulbeschreibung unvollständig bei '+unv.length+' von '+g.mod.length+' Modulen: '+unv.join('; ')+'.');
+  return R;
+}
+function soBadge(g){ var R=soChecks(g), e=R.filter(function(x){ return x.l==='err'; }).length, w=R.filter(function(x){ return x.l==='warn'; }).length; return '<span class="so-b '+(e?'err':w?'warn':'ok')+'">'+(e?e+' Fehler':'keine Fehler')+(w?', '+w+' Hinweise':'')+'</span>'; }
+function soRender(t,g){ var N=SO.d.norm; var m={STUDIENGANG:g.name,SEM:g.sem,CP_GESAMT:g.cp==null?'?':g.cp,WAHL_CP:(g.wahl&&g.wahl.cp)||0,CP_SEM:N.cpSem,H_CP:N.hCp}; return String(t||'').replace(/\{([A-Z_]+)\}/g,function(a,k){ return m[k]!==undefined?m[k]:a; }); }
+function soInp(path,v,w,t,rd){ return '<input class="so-i" data-sp="'+path+'" data-t="'+(t||'s')+'"'+(rd?' data-rd="1"':'')+' value="'+esc(t==='n'?soFmt(v):(v==null?'':v))+'" style="width:'+(w||120)+'px">'; }
+function soSelH(path,v,opts,rd,leer){ return '<select class="so-i" data-sp="'+path+'" data-t="s"'+(rd?' data-rd="1"':'')+'>'+(leer?'<option value=""></option>':'')+opts.map(function(o){ return '<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>'; }).join('')+'</select>'; }
+function soFoot(g){
+  var S=soSums(g), n=g.sem||8, N=SO.d.norm, i, a='', b='', c='', vert=S.wahlVerteilt>0;
+  for(i=0;i<n;i++){ var w=S.wahlSem[i]||0, t=soR(S.cp[i]+(vert?w:0)), ok=(t===N.cpSem);
+    a+='<td class="so-s">'+soR(S.sws[i])+'</td><td class="so-s">'+soR(S.cp[i])+'</td><td></td>';
+    b+='<td></td><td class="so-s">'+(w||'')+'</td><td></td>';
+    c+='<td></td><td class="so-s '+(ok?'okc':(vert||S.cp[i]>N.cpSem?'errc':''))+'">'+t+'</td><td></td>'; }
+  var tot=soR(S.pflicht+S.wahl), okT=(g.cp!=null&&tot===g.cp);
+  return '<tr><td colspan="2"><b>Summe Pflicht (SWS · Credits)</b></td>'+a+'</tr><tr><td colspan="2">Wahlbereich ('+S.wahl+' Credits) je Semester</td>'+b+'</tr><tr><td colspan="2"><b>Summe Credits je Semester</b></td>'+c+'</tr><tr><td colspan="'+(2+3*n)+'" class="so-s '+(okT?'okc':'errc')+'" style="text-align:left">Gesamt: '+S.pflicht+' Pflicht + '+S.wahl+' Wahl = '+tot+' Credits'+(g.cp!=null?' (Soll '+g.cp+')':'')+'</td></tr>';
+}
+function soPlan(g,gi){
+  var n=g.sem||8, i, h='<div class="so-scroll"><table class="so-t"><thead><tr><th rowspan="2" style="text-align:left">Module / Lehrformen</th><th rowspan="2">Art</th>';
+  for(i=1;i<=n;i++) h+='<th colspan="3">'+i+'. Sem.</th>'; h+='</tr><tr>'; for(i=1;i<=n;i++) h+='<th>SWS</th><th>Cr</th><th>Prüf.</th>'; h+='</tr></thead><tbody>';
+  g.mod.forEach(function(m,mi){ var b='sg.'+gi+'.mod.'+mi;
+    h+='<tr class="so-mh"><td colspan="'+(2+3*n)+'">'+soInp(b+'.code',m.code,92)+' '+soInp(b+'.titel',m.titel,230)+' '+soSelH(b+'.kat',m.kat,SO_KAT)+' <span class="so-s">Plan: <b class="so-msum" data-mi="'+mi+'">'+soModCp(m)+'</b> Cr</span> <button class="btn so-sm" type="button" data-sa="addlv" data-mi="'+mi+'">+ Lehrform</button> <button class="btn so-sm" type="button" data-sa="mup" data-mi="'+mi+'" title="nach oben">↑</button><button class="btn so-sm" type="button" data-sa="mdn" data-mi="'+mi+'" title="nach unten">↓</button><button class="btn so-sm" type="button" data-sa="delmod" data-mi="'+mi+'" title="Modul löschen">×</button></td></tr>';
+    m.lv.forEach(function(l,li){ var p=b+'.lv.'+li; h+='<tr><td>'+soInp(p+'.n',l.n,230)+'</td><td>'+soSelH(p+'.f',l.f,SO_FORM)+' <button class="btn so-sm" type="button" data-sa="dellv" data-mi="'+mi+'" data-li="'+li+'" title="Lehrform löschen">×</button></td>';
+      for(var s=0;s<n;s++) h+='<td>'+soInp(p+'.sws.'+s,l.sws[s],34,'n')+'</td><td>'+soInp(p+'.cp.'+s,l.cp[s],34,'n')+'</td><td>'+soSelH(p+'.pr.'+(s+1),(l.pr||{})[String(s+1)]||'',['S','P'],false,true)+'</td>'; h+='</tr>'; });
+  });
+  h+='</tbody><tfoot id="so-foot">'+soFoot(g)+'</tfoot></table></div><div style="margin-top:8px"><button class="btn" type="button" data-sa="addmod">+ Modul</button></div><div class="muted" style="margin-top:8px;font-size:12px">E = Einzelunterricht, G = Gruppenunterricht, V = Vorlesung, S = Seminar, Ü = Übung, P = Praxis · SWS = Semesterwochenstunden · Cr = Credits (1 Cr = '+SO.d.norm.hCp+' h) · Prüf.: S = definierte Studienleistung, P = Prüfung vor Kommission. Mehrere Lehrformen eines Moduls teilen sich die Credits: sie werden einmal bei der führenden Lehrform eingetragen (z. B. Hauptfach E), die Gruppenform bleibt ohne Credits.</div>';
+  return h;
+}
+function soKarte(m,mi,gi,offen){
+  var b='sg.'+gi+'.mod.'+mi, f=function(k,l,rows){ return '<label class="so-f">'+l+'<textarea class="so-i" rows="'+(rows||2)+'" data-sp="'+b+'.'+k+'" data-t="s" style="width:100%">'+esc(m[k]||'')+'</textarea></label>'; };
+  return '<details class="so-card"'+(offen?' open':'')+'><summary><b>'+esc(m.code||'(ohne Code)')+'</b> · '+esc(m.titel)+' <span class="so-s">· Plan '+soModCp(m)+' Cr'+(m.cpMB!=null?' · Modulbeschreibung '+m.cpMB+' Cr':'')+'</span></summary><div class="so-grid">'
+    +'<label class="so-f">Koordination (Person)'+soInp(b+'.koord',m.koord,200)+'</label><label class="so-f">Turnus'+soInp(b+'.turnus',m.turnus,160)+'</label><label class="so-f">Credits laut Modulbeschreibung'+soInp(b+'.cpMB',m.cpMB,80,'n')+'</label><label class="so-f">Voraussetzungen'+soInp(b+'.vorauss',m.vorauss,220)+'</label></div>'
+    +f('ziele','Qualifikationsziele',3)+f('inhalt','Inhalte',3)+f('nachweis','Leistungsnachweis / Prüfungsform',2)+f('lit','Literatur',2)+'</details>';
+}
+/* Studienjahr: Creditrechnung und Modulbeschreibungen eines Jahres auf einer Seite */
+function soImJahr(l,a){ return [a,a+1].some(function(i){ return l.sws[i]!=null||l.cp[i]!=null||(l.pr||{})[String(i+1)]; }); }
+function soJahrCp(m,a){ var t=0; m.lv.forEach(function(l){ t+=(l.cp[a]||0)+(l.cp[a+1]||0); }); return soR(t); }
+function soJahrFoot(g,a){
+  var S=soSums(g), N=SO.d.norm, vert=S.wahlVerteilt>0, x='', y='', z='', j=0;
+  [a,a+1].forEach(function(i){ var w=S.wahlSem[i]||0, t=soR(S.cp[i]+(vert?w:0)); j+=t;
+    x+='<td class="so-s">'+soR(S.sws[i])+'</td><td class="so-s">'+soR(S.cp[i])+'</td><td></td>';
+    y+='<td></td><td class="so-s">'+(w||'')+'</td><td></td>';
+    z+='<td></td><td class="so-s '+(t===N.cpSem?'okc':(vert||S.cp[i]>N.cpSem?'errc':''))+'">'+t+'</td><td></td>'; });
+  return '<tr><td colspan="2"><b>Summe Pflicht (SWS · Credits)</b></td>'+x+'</tr><tr><td colspan="2">Wahlbereich je Semester</td>'+y+'</tr><tr><td colspan="2"><b>Summe Credits je Semester</b></td>'+z+'</tr><tr><td colspan="8" class="so-s" style="text-align:left">Studienjahr: <b>'+soR(j)+'</b> Credits (Soll '+(2*N.cpSem)+')'+(vert?'':', Wahlbereich noch nicht auf Semester verteilt')+'</td></tr>';
+}
+function soJahr(g,gi){
+  var J=Math.ceil((g.sem||8)/2), i, h='';
+  if(!(SO.jahr>=1&&SO.jahr<=J)) SO.jahr=1;
+  var a=2*(SO.jahr-1), liste=[];
+  g.mod.forEach(function(m,mi){ if(m.lv.some(function(l){ return soImJahr(l,a); })) liste.push([m,mi]); });
+  h+='<div class="chips" style="margin:0 0 10px">'; for(i=1;i<=J;i++) h+='<button class="chip" type="button" data-jahr="'+i+'" aria-pressed="'+(SO.jahr===i)+'">'+i+'. Studienjahr</button>'; h+='</div>';
+  if(!liste.length) return h+'<div class="muted">Für dieses Studienjahr sind noch keine Module eingetragen.</div>';
+  h+='<div class="so-scroll"><table class="so-t"><thead><tr><th rowspan="2" style="text-align:left">Module / Lehrformen</th><th rowspan="2">Art</th><th colspan="3">'+(a+1)+'. Sem.</th><th colspan="3">'+(a+2)+'. Sem.</th></tr><tr><th>SWS</th><th>Cr</th><th>Prüf.</th><th>SWS</th><th>Cr</th><th>Prüf.</th></tr></thead><tbody>';
+  liste.forEach(function(x){ var m=x[0], mi=x[1];
+    h+='<tr class="so-mh"><td colspan="8"><b>'+esc(m.code||'(ohne Code)')+'</b> · '+esc(m.titel)+' <span class="so-s">· in diesem Jahr <b class="so-jsum" data-mi="'+mi+'">'+soJahrCp(m,a)+'</b> Cr, gesamt <b class="so-msum" data-mi="'+mi+'">'+soModCp(m)+'</b> Cr</span></td></tr>';
+    m.lv.forEach(function(l,li){ if(!soImJahr(l,a)) return; var p='sg.'+gi+'.mod.'+mi+'.lv.'+li; h+='<tr><td style="text-align:left">'+esc(l.n)+'</td><td>'+esc(l.f)+'</td>';
+      [a,a+1].forEach(function(s){ h+='<td>'+soInp(p+'.sws.'+s,l.sws[s],40,'n')+'</td><td>'+soInp(p+'.cp.'+s,l.cp[s],40,'n')+'</td><td>'+soSelH(p+'.pr.'+(s+1),(l.pr||{})[String(s+1)]||'',['S','P'],false,true)+'</td>'; }); h+='</tr>'; });
+  });
+  h+='</tbody><tfoot id="so-jfoot" data-a="'+a+'">'+soJahrFoot(g,a)+'</tfoot></table></div><h3 style="margin:18px 0 8px;font-size:15px">Modulbeschreibungen</h3>';
+  return h+liste.map(function(x){ return soKarte(x[0],x[1],gi,true); }).join('');
+}
+function soMods(g,gi){
+  return g.mod.map(function(m,mi){ return soKarte(m,mi,gi,false); }).join('')||'<div class="muted">Noch keine Module.</div>';
+
+
+
+}
+/* Export: Modulbeschreibungen und Studienplan als Word (HTML-.doc) oder PDF (Druckdialog) */
+var SO_WOCHEN=17.5;
+function soTx(s){ return esc(s||'').replace(/\n/g,'<br>'); }
+function soDokument(g){
+  var N=SO.d.norm, n=g.sem||8, d=new Date(), MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+  var stand=d.getDate()+'. '+MON[d.getMonth()]+' '+d.getFullYear();
+  function sum(a){ var t=0,i; for(i=0;i<n;i++) t+=(a||[])[i]||0; return soR(t); }
+  function sems(m){ var r=[],i; for(i=0;i<n;i++) if(m.lv.some(function(l){ return l.sws[i]!=null||l.cp[i]!=null||(l.pr||{})[String(i+1)]; })) r.push(i+1); return r; }
+  function zeile(k,v){ return '<tr><td class="k">'+k+'</td><td colspan="5">'+v+'</td></tr>'; }
+  var h='<h1>Modulbeschreibungen '+esc(g.name)+'</h1><p>Hochschule für Musik und Theater Hamburg<br>'+esc(g.status)+' · '+esc(g.fassung)+' · Stand '+stand+'</p>';
+  h+='<h2>Inhalt</h2><p>'+g.mod.map(function(m,i){ return (i+1)+'. '+esc(m.titel)+(m.code?' ('+esc(m.code)+')':''); }).join('<br>')+'</p>';
+  h+='<p>Prüfungen: Es wird unterschieden zwischen Prüfungen und Studienleistungen. Prüfungen werden von einer Kommission abgenommen. Sie können einmal wiederholt werden und werden in der Regel am Ende eines Moduls durchgeführt. Studienleistungen werden von der Dozentin / dem Dozenten abgenommen. Sie können im Verlauf eines Moduls erbracht werden. Es handelt sich bei Studienleistungen z.B. um Referate, Hausarbeiten, Präsentationen, Klausuren, Tests verschiedener Art. Ihre Wiederholbarkeit ist nicht begrenzt. Beide Prüfungsarten werden in der Regel mit bestanden/nicht bestanden bewertet. Die Prüfungsleistungen in den Abschlussmodulen werden jedoch differenziert bewertet.</p>';
+  h+='<h2 class="neu">Studienplan</h2><table class="plan"><tr><th rowspan="2">Module / Lehrformen</th><th rowspan="2">Art</th>';
+  var i; for(i=1;i<=n;i++) h+='<th colspan="3">'+i+'. Sem.</th>'; h+='</tr><tr>'; for(i=1;i<=n;i++) h+='<th>SWS</th><th>Cr</th><th>Pr.</th>'; h+='</tr>';
+  g.mod.forEach(function(m){ h+='<tr><td colspan="'+(2+3*n)+'" class="k">'+esc(m.code?m.code+' · ':'')+esc(m.titel)+' ('+soModCp(m)+' Cr)</td></tr>';
+    m.lv.forEach(function(l){ if(!sum(l.sws)&&!sum(l.cp)) return; h+='<tr><td>'+esc(l.n)+'</td><td>'+esc(l.f)+'</td>'; for(var s=0;s<n;s++) h+='<td>'+soFmt(l.sws[s])+'</td><td>'+soFmt(l.cp[s])+'</td><td>'+esc((l.pr||{})[String(s+1)]||'')+'</td>'; h+='</tr>'; }); });
+  var S=soSums(g); h+='<tr><td class="k" colspan="2">Summe Pflicht (SWS · Credits)</td>'; for(i=0;i<n;i++) h+='<td>'+soFmt(soR(S.sws[i]))+'</td><td>'+soFmt(soR(S.cp[i]))+'</td><td></td>'; h+='</tr></table>';
+  h+='<p>Pflicht '+soFmt(S.pflicht)+' Credits, Wahlbereich '+soFmt(S.wahl)+' Credits, gesamt '+soFmt(soR(S.pflicht+S.wahl))+(g.cp!=null?' (Soll '+g.cp+')':'')+'.</p>';
+  g.mod.forEach(function(m,mi){
+    var sm=sems(m), lv=m.lv.filter(function(l){ return sum(l.sws)||sum(l.cp); });
+    h+='<h2'+(mi===0?' class="neu"':'')+'>'+(mi+1)+'. '+esc(m.titel)+'</h2><table class="mb">';
+    h+=zeile('Modulbezeichnung / -code',esc(m.titel)+' '+esc(m.code));
+    h+=zeile('ECTS-Punkte',soFmt(soModCp(m)));
+    h+=zeile('Studiensemester',sm.length?sm.map(function(x){ return x+'.'; }).join(' und ')+' Semester':'');
+    h+=zeile('Dauer / Art des Moduls',(sm.length?sm.length+' Semester / ':'')+(m.kat==='Wahl'?'Wahlmodul':'Pflichtmodul'));
+    h+=zeile('Häufigkeit des Angebots',soTx(m.turnus));
+    h+='<tr><td class="k">Lehrveranstaltungen (Art)</td><td class="k">Name</td><td class="k">Prüfungen</td><td class="k">Präsenzzeit</td><td class="k">Vor-/Nachbereitung</td><td class="k">Credits</td></tr>';
+    lv.forEach(function(l,li){ var pz=soR(sum(l.sws)*SO_WOCHEN), cp=sum(l.cp), pr=l.pr||{}, p=Object.keys(pr).map(function(k){ return pr[k]; });
+      var art=p.indexOf('P')>=0?'Prüfung':p.indexOf('S')>=0?'Studienleistung':'';
+      h+='<tr><td></td><td>'+(li+1)+'. '+esc(l.n)+' ('+esc(l.f)+')</td><td>'+art+'</td><td>'+soFmt(pz)+'</td><td>'+(cp?soFmt(Math.max(0,soR(cp*N.hCp-pz))):'')+'</td><td>'+soFmt(cp)+'</td></tr>'; });
+    h+=zeile('Inhalte',soTx(m.inhalt))+zeile('Qualifikationsziele',soTx(m.ziele))+zeile('Leistungsnachweis',soTx(m.nachweis))+zeile('Teilnahmevoraussetzungen',soTx(m.vorauss))+zeile('Koordination',soTx(m.koord))+zeile('Empfohlene Basisliteratur',soTx(m.lit));
+    h+='</table>';
+  });
+  h+='<p>Zusätzlich zu den Pflichtmodulen muss in jedem Jahr ein Wahlmodul belegt werden. Die Art bzw. Zahl der darin zu belegenden Lehrveranstaltungen wird bestimmt durch die Anzahl der Credits, die nach Abzug der Credits für Pflichtmodule an '+(2*N.cpSem)+' je Jahr fehlen. Die dem Wahlkatalog zugeordneten Veranstaltungen sowie deren Teilnahmevoraussetzungen werden mit jedem Vorlesungsverzeichnis festgelegt.</p>';
+  return '<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Modulbeschreibungen '+esc(g.name)+'</title><style>@page WordSection1{size:841.9pt 595.3pt;mso-page-orientation:landscape;margin:42pt}div.WordSection1{page:WordSection1}@page{size:A4 landscape;margin:15mm}body{font-family:Arial,sans-serif;font-size:10pt}h1{font-size:16pt}h2{font-size:12pt}h2.neu{page-break-before:always}table{border-collapse:collapse;width:100%;margin-bottom:12pt}td,th{border:1px solid #000;padding:2pt 4pt;vertical-align:top;text-align:left}table.plan{font-size:7pt}table.plan td,table.plan th{padding:1pt 2pt}.k{font-weight:bold;background:#eee}tr{page-break-inside:avoid}</style></head><body><div class="WordSection1">'+h+'</div></body></html>';
+}
+function soExport(art){
+  var g=soG(), html=soDokument(g);
+  if(art==='word'){ var u=URL.createObjectURL(new Blob(['\ufeff',html],{type:'application/msword'})), l=document.createElement('a'); l.href=u; l.download='Modulbeschreibungen '+g.name+'.doc'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },2000); return; }
+  var f=document.createElement('iframe'); f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
+  f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
+  setTimeout(function(){ f.contentWindow.focus(); f.contentWindow.print(); setTimeout(function(){ f.remove(); },60000); },300);
+}
+function soPruef(g,gi){
+  var h='<table class="so-t"><thead><tr><th style="text-align:left">Prüfungsteil der Abschlussprüfung</th><th style="text-align:left">Umfang</th><th>Gewicht %</th><th></th></tr></thead><tbody>';
+  g.pruef.forEach(function(x,i){ var p='sg.'+gi+'.pruef.'+i; h+='<tr><td>'+soInp(p+'.n',x.n,200)+'</td><td>'+soInp(p+'.umfang',x.umfang,340)+'</td><td>'+soInp(p+'.gew',x.gew,50,'n')+'</td><td><button class="btn so-sm" type="button" data-sa="delpr" data-i="'+i+'">×</button></td></tr>'; });
+  h+='</tbody></table><div style="margin:8px 0"><button class="btn" type="button" data-sa="addpr">+ Prüfungsteil</button></div>';
+  h+='<div class="so-grid"><label class="so-f">Zwischenprüfung nach Semester (leer = keine)'+soInp('sg.'+gi+'.zpSem',g.zpSem,60,'n')+'</label></div><label class="so-f">Aufnahmeprüfung (Inhalte, Umfang, Bewertung)<textarea class="so-i" rows="4" data-sp="sg.'+gi+'.aufn" data-t="s" style="width:100%">'+esc(g.aufn||'')+'</textarea></label>';
+  return h;
+}
+function soNorm(g,gi){
+  var b='sg.'+gi, h='<div class="so-card" style="padding:10px"><b>Gilt für alle Studiengänge</b><div class="so-grid"><label class="so-f">Credits je Semester (Soll)'+soInp('norm.cpSem',SO.d.norm.cpSem,60,'n',true)+'</label><label class="so-f">Arbeitsstunden je Credit'+soInp('norm.hCp',SO.d.norm.hCp,60,'n',true)+'</label></div></div>';
+  h+='<div class="so-card" style="padding:10px;margin-top:10px"><b>'+esc(g.name)+'</b><div class="so-grid">'
+   +'<label class="so-f">Bezeichnung'+soInp(b+'.name',g.name,260,'s',true)+'</label><label class="so-f">Regelstudienzeit (Semester, max. 8)'+soInp(b+'.sem',g.sem,60,'n',true)+'</label><label class="so-f">Credits gesamt (Soll)'+soInp(b+'.cp',g.cp,70,'n',true)+'</label>'
+   +'<label class="so-f">Status'+soSelH(b+'.status',g.status,SO_STATUS,true)+'</label><label class="so-f">Fassung'+soInp(b+'.fassung',g.fassung,280)+'</label><label class="so-f">Gremium'+soInp(b+'.gremium',g.gremium,160)+'</label><label class="so-f">Beschlossen am'+soInp(b+'.datum',g.datum,110)+'</label><label class="so-f">Quelle der Daten'+soInp(b+'.quelle',g.quelle,340)+'</label></div>'
+   +'<div style="margin-top:8px"><b>Wahlbereich</b><div class="so-grid"><label class="so-f">Wahl-Credits gesamt'+soInp(b+'.wahl.cp',g.wahl.cp,70,'n')+'</label>';
+  for(var i=0;i<(g.sem||8);i++) h+='<label class="so-f">Wahl im '+(i+1)+'. Sem.'+soInp(b+'.wahl.sem.'+i,g.wahl.sem[i],56,'n')+'</label>';
+  h+='</div><div class="muted" style="font-size:12px">Die Verteilung auf Semester kann leer bleiben, solange sie nicht festgelegt ist.</div>'
+   +'<table class="so-t" style="margin-top:6px"><thead><tr><th style="text-align:left">Code</th><th style="text-align:left">Wahlmodul</th><th>Credits (Plan)</th><th>Credits (Modulbeschr.)</th><th></th></tr></thead><tbody>';
+  g.wahl.mod.forEach(function(x,i){ var p=b+'.wahl.mod.'+i; h+='<tr><td>'+soInp(p+'.code',x.code,90)+'</td><td>'+soInp(p+'.titel',x.titel,260)+'</td><td>'+soInp(p+'.cp',x.cp,56,'n')+'</td><td>'+soInp(p+'.cpMB',x.cpMB,56,'n')+'</td><td><button class="btn so-sm" type="button" data-sa="delwm" data-i="'+i+'">×</button></td></tr>'; });
+  return h+'</tbody></table><div style="margin-top:6px"><button class="btn" type="button" data-sa="addwm">+ Wahlmodul</button></div></div></div>';
+}
+function soBst(g){
+  var h=(SO.d.bausteine||[]).map(function(x,i){ var p='bausteine.'+i; return '<div class="so-card" style="padding:10px;margin-bottom:8px">'+soInp(p+'.titel',x.titel,360)+' <button class="btn so-sm" type="button" data-sa="delbst" data-i="'+i+'">×</button><textarea class="so-i" rows="3" data-sp="'+p+'.text" data-t="s" style="width:100%;margin-top:6px">'+esc(x.text||'')+'</textarea><div class="so-s" style="margin-top:4px">Vorschau für '+esc(g.name)+': <span class="so-prev" data-i="'+i+'">'+esc(soRender(x.text,g))+'</span></div></div>'; }).join('');
+  return '<div class="muted" style="margin-bottom:8px;font-size:12.5px">Absätze, die in mehreren Studiengängen gleich lauten, stehen hier einmal. Platzhalter: {STUDIENGANG} {SEM} {CP_GESAMT} {WAHL_CP} {CP_SEM} {H_CP}. Die Prüfungsordnung wird später aus diesen Bausteinen und den Daten der anderen Reiter zusammengesetzt.</div>'+h+'<button class="btn" type="button" data-sa="addbst">+ Baustein</button>';
+}
+function soChk(g){ var R=soChecks(g), ic={ok:'✓',warn:'!',err:'✗'}; return '<div style="margin-bottom:8px">'+soBadge(g)+'</div>'+R.map(function(x){ return '<div class="so-ck '+x.l+'"><b>'+ic[x.l]+'</b> '+esc(x.t)+'</div>'; }).join(''); }
+function soDat(){ return '<div class="muted" style="margin-bottom:10px;font-size:12.5px">Die Daten liegen gemeinsam auf dem Server. Mit „Exportieren“ entsteht eine Sicherungsdatei, mit „Importieren“ lädst du sie wieder (auch auf einem anderen Gerät).</div><div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn primary" type="button" data-sa="exp">Exportieren (JSON)</button><label class="btn" style="cursor:pointer">Importieren …<input type="file" accept=".json,application/json" data-sf="imp" style="display:none"></label></div>'; }
+function soZeichnen(){
+  var r=document.getElementById('u-so'); if(!r||!SO.d) return; var g=soG(), gi=soGi(), h='';
+  h+='<div class="chips" style="margin:0 0 8px">'+SO.d.sg.map(function(x){ return '<button class="chip" type="button" data-sg="'+x.id+'" aria-pressed="'+(x.id===SO.sg)+'">'+esc(x.name.replace(/ Dirigieren$/,''))+'</button>'; }).join('')+'</div>';
+  h+='<div class="so-bar"><b>'+esc(g.name)+'</b> · '+esc(g.status)+' · '+esc(g.fassung)+' <span id="so-badge">'+soBadge(g)+'</span><button class="btn so-sm" type="button" data-sa="pdf" style="float:right;margin-left:6px">🖨 PDF</button><button class="btn so-sm" type="button" data-sa="word" style="float:right">⬇ Word</button></div>';
+  h+='<div class="chips" style="margin:8px 0 12px">'+SO_TABS.map(function(t){ return '<button class="chip" type="button" data-st="'+t[0]+'" aria-pressed="'+(SO.tab===t[0])+'">'+t[1]+'</button>'; }).join('')+'</div>';
+  var f={plan:soPlan,jahr:soJahr,mod:soMods,pr:soPruef,norm:soNorm,bst:soBst,chk:soChk,dat:soDat}[SO.tab]; h+=f(g,gi);
+  r.innerHTML=h;
+}
+function soRefresh(){ var g=soG(), b=document.getElementById('so-badge'), f=document.getElementById('so-foot'); if(b) b.innerHTML=soBadge(g); if(f) f.innerHTML=soFoot(g); document.querySelectorAll('.so-msum').forEach(function(e){ var m=g.mod[+e.getAttribute('data-mi')]; if(m) e.textContent=soModCp(m); }); var j=document.getElementById('so-jfoot'); if(j){ var a=+j.getAttribute('data-a'); j.innerHTML=soJahrFoot(g,a); document.querySelectorAll('.so-jsum').forEach(function(e){ var m=g.mod[+e.getAttribute('data-mi')]; if(m) e.textContent=soJahrCp(m,a); }); } document.querySelectorAll('.so-prev').forEach(function(e){ var x=(SO.d.bausteine||[])[+e.getAttribute('data-i')]; if(x) e.textContent=soRender(x.text,g); }); }
+function soEin(e){ var el=e.target; if(!el||!el.getAttribute) return; var p=el.getAttribute('data-sp'); if(!p) return; var t=el.getAttribute('data-t'); var v=(t==='n')?soNum(el.value):el.value; if(e.type==='input'&&(el.tagName==='SELECT'||t==='n')) return; soSet(p,v); soSave(); if(e.type==='change'&&el.getAttribute('data-rd')){ var g=soG(); if(g.sem>8) g.sem=8; if(g.sem<1) g.sem=1; soSave(); soZeichnen(); } else soRefresh(); }
+function soAkt(a,b){
+  var g=soG(), gi=soGi(), mi=+b.getAttribute('data-mi'), li=+b.getAttribute('data-li'), i=+b.getAttribute('data-i');
+  var leer=function(){ return [null,null,null,null,null,null,null,null]; };
+  if(a==='addmod') g.mod.push({code:'',titel:'Neues Modul',kat:'Kern',koord:'',turnus:'',vorauss:'',ziele:'',inhalt:'',nachweis:'',lit:'',cpMB:null,lv:[]});
+  else if(a==='delmod'){ if(confirm('Modul „'+(g.mod[mi].code||g.mod[mi].titel)+'“ mit allen Lehrformen löschen?')) g.mod.splice(mi,1); else return; }
+  else if(a==='mup'&&mi>0){ g.mod.splice(mi-1,0,g.mod.splice(mi,1)[0]); }
+  else if(a==='mdn'&&mi<g.mod.length-1){ g.mod.splice(mi+1,0,g.mod.splice(mi,1)[0]); }
+  else if(a==='addlv') g.mod[mi].lv.push({n:'Neue Lehrform',f:'E',sws:leer(),cp:leer(),pr:{}});
+  else if(a==='dellv') g.mod[mi].lv.splice(li,1);
+  else if(a==='addpr') g.pruef.push({n:'',umfang:'',gew:null});
+  else if(a==='delpr') g.pruef.splice(i,1);
+  else if(a==='addwm') g.wahl.mod.push({code:'',titel:'',cp:null,cpMB:null});
+  else if(a==='delwm') g.wahl.mod.splice(i,1);
+  else if(a==='addbst') SO.d.bausteine.push({titel:'Neuer Baustein',text:''});
+  else if(a==='delbst'){ if(confirm('Baustein löschen?')) SO.d.bausteine.splice(i,1); else return; }
+  else if(a==='word'||a==='pdf'){ soExport(a); return; }
+  else if(a==='exp'){ var bl=new Blob([JSON.stringify(SO.d,null,2)],{type:'application/json'}), u=URL.createObjectURL(bl), l=document.createElement('a'); l.href=u; l.download='studienordnung-'+new Date().toISOString().slice(0,10)+'.json'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },2000); return; }
+  else return;
+  soSave(); soZeichnen();
+}
+function soBind(r){
+  if(r._so) return; r._so=1;
+  if(!document.getElementById('so-css')){ var st=document.createElement('style'); st.id='so-css'; st.textContent='#u-so .so-scroll{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:8px}#u-so .so-t{border-collapse:collapse;font-size:12px;width:100%}#u-so .so-t th,#u-so .so-t td{padding:2px 3px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}#u-so .so-t th{font-size:11px;opacity:.75;font-weight:600}#u-so .so-i{font:inherit;font-size:12px;padding:2px 4px;border:1px solid var(--line);border-radius:5px;background:#fff;box-sizing:border-box}#u-so textarea.so-i{font-size:12.5px}#u-so .so-mh td{background:var(--accent-soft);text-align:left;padding:5px 6px}#u-so .so-s{font-size:12px}#u-so .okc{color:#1b7a3a;font-weight:600}#u-so .errc{color:#b3261e;font-weight:600}#u-so .so-sm{padding:0 7px;font-size:12px;min-height:22px}#u-so .so-card{border:1px solid var(--line);border-radius:8px;background:var(--panel);margin-bottom:8px;padding:6px 10px}#u-so .so-grid{display:flex;flex-wrap:wrap;gap:8px 14px;margin:6px 0}#u-so .so-f{display:flex;flex-direction:column;gap:2px;font-size:12px;margin:4px 0}#u-so .so-bar{font-size:13px}#u-so .so-b{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;margin-left:6px;border:1px solid var(--line)}#u-so .so-b.err{color:#b3261e;border-color:#b3261e}#u-so .so-b.warn{color:#8a5a00;border-color:#8a5a00}#u-so .so-b.ok{color:#1b7a3a;border-color:#1b7a3a}#u-so .so-ck{padding:4px 8px;margin:3px 0;border-radius:6px;font-size:13px}#u-so .so-ck.ok{background:#e8f5ec}#u-so .so-ck.warn{background:#fff4dd}#u-so .so-ck.err{background:#fde7e5}'; document.head.appendChild(st); }
+  r.addEventListener('click',function(e){ e.stopPropagation(); var b=e.target.closest&&e.target.closest('button'); if(!b) return; if(b.getAttribute('data-sg')){ SO.sg=b.getAttribute('data-sg'); soZeichnen(); } else if(b.getAttribute('data-jahr')){ SO.jahr=+b.getAttribute('data-jahr'); soZeichnen(); } else if(b.getAttribute('data-st')){ SO.tab=b.getAttribute('data-st'); soZeichnen(); } else if(b.getAttribute('data-sa')) soAkt(b.getAttribute('data-sa'),b); });
+  r.addEventListener('change',function(e){ e.stopPropagation(); var f=e.target; if(f&&f.getAttribute&&f.getAttribute('data-sf')==='imp'){ var fl=f.files&&f.files[0]; if(!fl) return; var rd=new FileReader(); rd.onload=function(){ try{ var d=JSON.parse(rd.result); if(!d||!d.sg||!d.norm) throw new Error('keine Studienordnungs-Daten'); SO.d=d; if(!soG()) SO.sg=d.sg[0].id; soSave(); soZeichnen(); gtoast('Daten importiert'); }catch(x){ gtoast('Import fehlgeschlagen: '+x.message); } }; rd.readAsText(fl); return; } soEin(e); });
+  r.addEventListener('input',function(e){ e.stopPropagation(); soEin(e); });
+}
+
+/* ── gemeinsamer Speicher ── */
+var NET={auth:null,rev:0,dirty:false,laeuft:false,timer:null,poll:null,gesperrt:false,gen:0};
+function soPost(action,extra){ var a=NET.auth(), p={action:action,nutzer:a.nutzer,pwHash:a.pwHash}, k; for(k in extra||{}) p[k]=extra[k]; return fetch(a.url,{method:'POST',body:JSON.stringify(p)}).then(function(r){ return r.json(); }); }
+function soLeiste(html){ var r=document.getElementById('u-so'); if(!r) return; var b=document.getElementById('so-net'); if(!b){ b=document.createElement('div'); b.id='so-net'; b.style.cssText='font-size:12px;margin:0 0 6px;opacity:.85'; r.parentNode.insertBefore(b,r); b.addEventListener('click',function(e){ var x=e.target.closest('button'); if(!x) return; if(x.getAttribute('data-net')==='neu'){ NET.dirty=false; NET.gesperrt=false; soHolen(); } if(x.getAttribute('data-net')==='hoch'){ NET.dirty=true; soSenden(); soZeichnen(); } }); } b.innerHTML=html; }
+function soStandText(j){ return j&&j.stand?'Gemeinsamer Stand: '+esc(j.stand)+' ('+esc(j.von||'')+')':'Gemeinsamer Speicher'; }
+function soKonflikt(j){ NET.gesperrt=true; soLeiste('<b style="color:#b3261e">'+esc((j&&j.von)||'Jemand anderes')+' hat inzwischen gespeichert. Deine letzte Änderung ist noch nicht gespeichert: Text bei Bedarf kopieren, dann </b><button type="button" data-net="neu">neu laden</button>'); }
+function soSpaeter(){ NET.dirty=true; NET.gen++; if(NET.gesperrt) return; soLeiste('Wird gespeichert …'); clearTimeout(NET.timer); NET.timer=setTimeout(soSenden,2000); }
+function soSenden(){
+  if(!NET.dirty||NET.gesperrt) return;
+  if(NET.laeuft){ clearTimeout(NET.timer); NET.timer=setTimeout(soSenden,1500); return; }
+  NET.laeuft=true; var gen=NET.gen;
+  soPost('soSpeichern',{rev:NET.rev,daten:SO.d}).then(function(j){
+    NET.laeuft=false;
+    if(j&&j.ok){ NET.rev=j.rev; if(NET.gen===gen){ NET.dirty=false; soLeiste('Gespeichert ✓ · '+soStandText(j)); } else soSenden(); }
+    else if(j&&j.konflikt) soKonflikt(j);
+    else soLeiste('<b style="color:#b3261e">Nicht gespeichert: '+esc((j&&j.error)||'Fehler')+'</b>');
+  }).catch(function(){ NET.laeuft=false; soLeiste('<b style="color:#b3261e">Keine Verbindung – neuer Versuch in 10 Sekunden.</b>'); clearTimeout(NET.timer); NET.timer=setTimeout(soSenden,10000); });
+}
+function soHolen(){
+  soLeiste('Lädt …');
+  return soPost('soLaden').then(function(j){
+    if(!j||!j.ok){ soLeiste('<b style="color:#b3261e">'+esc((j&&j.error)||'Laden fehlgeschlagen')+'</b>'); return; }
+    NET.rev=j.rev; var r=document.getElementById('u-so');
+    if(j.daten){ SO.d=j.daten; soBind(r); soZeichnen(); soLeiste(soStandText(j)); return; }
+    var lokal=null; try{ lokal=JSON.parse(localStorage.getItem('eigenes.so.v1')||'null'); }catch(e){}
+    if(lokal&&lokal.sg&&lokal.norm){ SO.d=lokal; soBind(r); soZeichnen(); NET.gesperrt=false; soLeiste('Noch nicht gemeinsam gespeichert. <button type="button" data-net="hoch">Diesen Stand aus meinem Browser hochladen</button>'); }
+    else soLeiste('Noch keine Daten hinterlegt.');
+  }).catch(function(){ soLeiste('<b style="color:#b3261e">Keine Verbindung.</b>'); });
+}
+function soPruefeStand(){
+  var r=document.getElementById('u-so'); if(!r||!r.offsetParent||document.hidden||NET.gesperrt||NET.laeuft) return;
+  soPost('soStand').then(function(j){
+    if(!j||!j.ok||j.rev===NET.rev||NET.laeuft) return;
+    var f=document.activeElement, tippt=f&&r.contains(f)&&/INPUT|TEXTAREA|SELECT/.test(f.tagName);
+    if(NET.dirty) soKonflikt(j); else if(!tippt) soHolen();
+  }).catch(function(){});
+}
+window.addEventListener('beforeunload',function(e){ if(NET.dirty){ e.preventDefault(); e.returnValue=''; } });
+window.HSO_SO={zeigen:function(el,auth){
+  NET.auth=auth; el.id='u-so';
+  if(!NET.poll) NET.poll=setInterval(soPruefeStand,30000);
+  if(SO.d&&el._so){ soPruefeStand(); return; }
+  soHolen();
+}};
+})();

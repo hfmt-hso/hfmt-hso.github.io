@@ -251,6 +251,14 @@ html{overflow-x:hidden}
   .btn{padding:12px}
   .field-input{padding:10px 12px}
 }
+body.breit{max-width:1100px}
+#so-huelle{--line:var(--border-solid);--panel:#fff;--accent-soft:#eef4ff;padding:4px 0}
+#so-huelle .btn{width:auto;padding:4px 10px;font-size:13px;font-weight:600;border:1px solid var(--border-solid);background:#fff;color:var(--text);margin:0}
+#so-huelle .btn.primary{background:var(--blue);color:#fff}
+#so-huelle .chips{display:flex;gap:6px;flex-wrap:wrap}
+#so-huelle .chip{font:inherit;font-size:13px;padding:4px 11px;border-radius:999px;border:1px solid var(--border-solid);background:#fff;color:var(--text);cursor:pointer}
+#so-huelle .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+#so-huelle .muted{color:var(--text-muted)}
 </style>
 </head>
 <body>
@@ -535,7 +543,11 @@ html{overflow-x:hidden}
     <button class="filter-tab" id="ftab-abwesenheiten" onclick="adminTab('abwesenheiten')">Abwesenheiten</button>
     <button class="filter-tab" id="ftab-termine" onclick="adminTab('termine')">Termine</button>
     <button class="filter-tab" id="ftab-anwesenheit" onclick="adminTab('anwesenheit')" style="display:none">Anwesenheit</button>
+    <button class="filter-tab" id="ftab-so" onclick="adminTab('so')" style="display:none">Studienordnung</button>
   </div>
+
+  <!-- Studienordnung (nur Hauptdozent); Programm in studienordnung.js, Daten auf dem Server -->
+  <div id="adm-so" style="display:none"><div id="so-huelle"><div id="so-ziel"></div></div></div>
 
   <!-- Buchungen -->
   <div id="adm-buchungen">
@@ -1674,6 +1686,8 @@ function oeffneAdminBereich() {
   document.getElementById('ftab-alle').style.display = istGastdozent ? 'none' : '';
   document.getElementById('aw-eigene-btn').style.display = aktuellerAdmin.rolle === 'Hauptdozent' ? '' : 'none';
   document.getElementById('ftab-anwesenheit').style.display = aktuellerAdmin.rolle === 'Hauptdozent' ? '' : 'none';
+  document.getElementById('ftab-so').style.display = aktuellerAdmin.rolle === 'Hauptdozent' ? '' : 'none';
+  if (hauptTabAktiv === 'so') adminTab('buchungen');
   // Gastdozenten sehen ohnehin nur ihre eigenen Buchungen: die Umschaltzeile "Alle | Meine" entfällt
   document.getElementById('ftabs-buchungen').style.display = istGastdozent ? 'none' : '';
   if (istGastdozent) { adminTab('buchungen'); buchungenTab('meine'); }
@@ -1786,14 +1800,28 @@ function adminTab(tab) {
   if (aktuellerAdmin && aktuellerAdmin.rolle === 'Gastdozent' && tab === 'abwesenheiten') return;
   hauptTabAktiv = tab;
   if (tab === 'anwesenheit' && !(aktuellerAdmin && aktuellerAdmin.rolle === 'Hauptdozent')) return;
-  ['buchungen','abwesenheiten','termine','anwesenheit'].forEach(t => {
+  if (tab === 'so' && !(aktuellerAdmin && aktuellerAdmin.rolle === 'Hauptdozent')) return;
+  document.body.classList.toggle('breit', tab === 'so');
+  ['buchungen','abwesenheiten','termine','anwesenheit','so'].forEach(t => {
     document.getElementById('adm-' + t).style.display = t === tab ? 'block' : 'none';
     document.getElementById('ftab-' + t).classList.toggle('active', t === tab);
   });
   if (tab !== 'anwesenheit') anwStop();
   if (tab === 'anwesenheit') anwStart();
+  if (tab === 'so') soOeffnen();
   if (tab === 'abwesenheiten') ladeAbwesenheitenAdmin(30000);
   if (tab === 'termine') { ladeAdminTermine(30000); if (!(aktuellerAdmin && aktuellerAdmin.rolle === 'Gastdozent')) ladeAbwesenheitenAdmin(30000); }
+}
+
+function soOeffnen() {
+  const zeigen = () => window.HSO_SO.zeigen(document.getElementById('so-ziel'),
+    () => ({ url: WEBAPP_URL, nutzer: aktuellerAdmin.nutzer, pwHash: _adminPwHash }));
+  if (window.HSO_SO) return zeigen();
+  const sk = document.createElement('script');
+  sk.src = 'studienordnung.js?v=1';
+  sk.onload = zeigen;
+  sk.onerror = () => toast('Studienordnung konnte nicht geladen werden.');
+  document.head.appendChild(sk);
 }
 
 function buchungenTab(tab) {
@@ -2401,6 +2429,7 @@ setInterval(abwesenheitenPoll, ABW_POLL_MS);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) abwesenheitenPoll(); });
 
 function adminLogout() {
+  document.body.classList.remove('breit');
   try { localStorage.removeItem(ADMIN_MERKEN_KEY); } catch(e) {}
   sessionStorage.removeItem('hso_admin_unterricht');
   aktuellerAdmin = null;
