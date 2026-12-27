@@ -149,7 +149,7 @@ function soDokument(g){
   function sum(a){ var t=0,i; for(i=0;i<n;i++) t+=(a||[])[i]||0; return soR(t); }
   function sems(m){ var r=[],i; for(i=0;i<n;i++) if(m.lv.some(function(l){ return l.sws[i]!=null||l.cp[i]!=null||(l.pr||{})[String(i+1)]; })) r.push(i+1); return r; }
   function zeile(k,v){ return '<tr><td class="k">'+k+'</td><td colspan="5">'+v+'</td></tr>'; }
-  var h='<h1>Modulbeschreibungen '+esc(g.name)+'</h1><p>Hochschule für Musik und Theater Hamburg<br>'+esc(g.status)+' · '+esc(g.fassung)+' · Stand '+stand+'</p>';
+  var h='<h1>Modulbeschreibungen '+esc(g.name)+'</h1><p>Hochschule für Musik und Theater Hamburg<br>'+esc(soStatusText(g))+' · Stand '+stand+'</p>';
   h+='<h2>Inhalt</h2><p>'+g.mod.map(function(m,i){ return (i+1)+'. '+esc(m.titel)+(m.code?' ('+esc(m.code)+')':''); }).join('<br>')+'</p>';
   h+='<p>Prüfungen: Es wird unterschieden zwischen Prüfungen und Studienleistungen. Prüfungen werden von einer Kommission abgenommen. Sie können einmal wiederholt werden und werden in der Regel am Ende eines Moduls durchgeführt. Studienleistungen werden von der Dozentin / dem Dozenten abgenommen. Sie können im Verlauf eines Moduls erbracht werden. Es handelt sich bei Studienleistungen z.B. um Referate, Hausarbeiten, Präsentationen, Klausuren, Tests verschiedener Art. Ihre Wiederholbarkeit ist nicht begrenzt. Beide Prüfungsarten werden in der Regel mit bestanden/nicht bestanden bewertet. Die Prüfungsleistungen in den Abschlussmodulen werden jedoch differenziert bewertet.</p>';
   h+='<h2 class="neu">Studienplan</h2><table class="plan"><tr><th rowspan="2">Module / Lehrformen</th><th rowspan="2">Art</th>';
@@ -207,7 +207,7 @@ function soXlsx(g){
   function zeile(werte,stile){ var r=zeilen.length, h=''; for(var c=0;c<W;c++) h+=zelle(r,c,werte[c],typeof stile==='function'?stile(c):stile); zeilen.push('<row r="'+(r+1)+'">'+h+'</row>'); return r+1; }
   function merge(r,c1,r2,c2){ merges.push(col(c1)+r+':'+col(c2)+r2); }
   var kopf=function(){ return {f:1,fill:2}; }, i, s, a;
-  zeilen.push('<row r="1">'+zelle(0,0,'Studienplan '+g.name+' · '+g.status+' · '+g.fassung+' · Stand '+new Date().toLocaleDateString('de-DE'),{f:2,li:1}).replace(/ s="\d+"/,' s="'+stil({f:2,li:1})+'"')+'</row>');
+  zeilen.push('<row r="1">'+zelle(0,0,'Studienplan '+g.name+' · '+soStatusText(g)+' · Stand '+new Date().toLocaleDateString('de-DE'),{f:2,li:1}).replace(/ s="\d+"/,' s="'+stil({f:2,li:1})+'"')+'</row>');
   var h1=['Module / Lehrformen','Art'], h2=[], h3=[];
   for(s=0;s<n;s++){ a=2+3*s; if(s%2===0) h1[a]=(s/2+1)+'. Studienjahr'; h2[a]=(s+1)+'. Sem.'; h3[a]='SWS'; h3[a+1]='Cr'; h3[a+2]='Prüf.'; }
   zeile(h1,kopf); zeile(h2,kopf); zeile(h3,kopf); merge(2,0,4,0); merge(2,1,4,1);
@@ -276,12 +276,17 @@ function soOrdnen(g){ g.mod.forEach(function(m){ var erst={}; m.lv.forEach(funct
 // Neutraler Start (27.12.2026): Thomas' Farbmarken bis zu diesem Zeitpunkt entfallen; spätere Änderungen werden wieder markiert
 var SO_NEUTRAL=1798371600000;
 function soNeutral(o){ var n=0; if(o&&typeof o==='object'){ Object.keys(o).forEach(function(k){ if(k==='_mk'){ Object.keys(o._mk||{}).forEach(function(f){ var m=o._mk[f]; if(m&&m.w==='T'&&m.z<=SO_NEUTRAL){ delete o._mk[f]; n++; } }); } else n+=soNeutral(o[k]); }); } return n; }
+// Kopfzeile: Häkchen „Entwurf“ mit Datum und freiem Zusatz, direkt in der Zeile zu bearbeiten
+function soDatum(d){ return d?String(d).split('-').reverse().join('.'):''; }
+function soStatusText(g){ return [g.status+(g.stand?' vom '+soDatum(g.stand):''),g.fassung].filter(Boolean).join(' · '); }
+function soKopf(g,gi){ var e=g.status==='Entwurf';
+  return '<label style="cursor:pointer"><input type="checkbox" data-entwurf'+(e?' checked':'')+'> Entwurf</label>'+(e?'':' ('+esc(g.status)+')')+' <input type="date" class="so-i" data-stand value="'+esc(g.stand||'')+'" title="Datum des Stands"> <input type="text" class="so-i" data-sp="sg.'+gi+'.fassung" value="'+esc(g.fassung||'')+'" placeholder="Zusatz, z. B. gültig ab WS 27/28" style="width:240px">'; }
 function soZeichnen(){
   var r=document.getElementById('u-so'); if(!r||!SO.d) return; var g=soG(), gi=soGi(), h='';
   soOrdnen(g);
   if(soNeutral(SO.d)&&soIch()==='T') soSave();
   h+='<div class="chips" style="margin:0 0 8px">'+SO.d.sg.map(function(x){ return '<button class="chip" type="button" data-sg="'+x.id+'" aria-pressed="'+(x.id===SO.sg)+'">'+esc(x.name.replace(/ Dirigieren$/,''))+'</button>'; }).join('')+'</div>';
-  h+='<div class="so-bar"><b>'+esc(g.name)+'</b> · '+esc(g.status)+' · '+esc(g.fassung)+' <span id="so-badge">'+soBadge(g)+'</span><button class="btn so-sm" type="button" data-sa="pdf" style="float:right;margin-left:6px">🖨 PDF</button><button class="btn so-sm" type="button" data-sa="word" style="float:right">⬇ Word</button><button class="btn so-sm" type="button" data-sa="xlsx" title="Studienplan als Excel-Datei" style="float:right;margin-right:6px">⬇ Excel</button><button class="btn so-sm" type="button" data-sa="exp" title="Sicherungsdatei des ganzen Stands herunterladen" style="float:right;margin-right:6px">⬇ Sicherung</button></div>';
+  h+='<div class="so-bar"><b>'+esc(g.name)+'</b> · '+soKopf(g,gi)+' <span id="so-badge">'+soBadge(g)+'</span><button class="btn so-sm" type="button" data-sa="pdf" style="float:right;margin-left:6px">🖨 PDF</button><button class="btn so-sm" type="button" data-sa="word" style="float:right">⬇ Word</button><button class="btn so-sm" type="button" data-sa="xlsx" title="Studienplan als Excel-Datei" style="float:right;margin-right:6px">⬇ Excel</button><button class="btn so-sm" type="button" data-sa="exp" title="Sicherungsdatei des ganzen Stands herunterladen" style="float:right;margin-right:6px">⬇ Sicherung</button></div>';
   h+='<div class="chips" style="margin:8px 0 12px">'+SO_TABS.map(function(t){ return '<button class="chip" type="button" data-st="'+t[0]+'" aria-pressed="'+(t[0]==='hilfe'?!!SO.hilfe:SO.tab===t[0])+'">'+t[1]+'</button>'; }).join('')+'</div>';
   var f={plan:soPlan,jahr:soJahr,mod:soMods,pr:soPruef,norm:soNorm,bst:soBst,chk:soChk}[SO.tab]||soPlan; h+=f(g,gi)+soPanel(g);
   var alt=document.getElementById('so-panel'), oben=alt?alt.scrollTop:0;
@@ -337,7 +342,9 @@ function soBind(r){
   if(r._so) return; r._so=1;
   if(!document.getElementById('so-css')){ var st=document.createElement('style'); st.id='so-css'; st.textContent='#u-so .so-scroll{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:8px}#u-so .so-t{border-collapse:collapse;font-size:12px;width:100%}#u-so .so-t th,#u-so .so-t td{padding:2px 3px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}#u-so .so-t th{font-size:11px;opacity:.75;font-weight:600}#u-so .so-i{font:inherit;font-size:12px;padding:2px 4px;border:1px solid var(--line);border-radius:5px;background:#fff;box-sizing:border-box}#u-so textarea.so-i{font-size:12.5px}#u-so .so-mh td{background:var(--accent-soft);text-align:left;padding:5px 6px}#u-so .so-s{font-size:12px}#u-so .okc{color:#1b7a3a;font-weight:600}#u-so .errc{color:#b3261e;font-weight:600}#u-so .so-sm{padding:0 7px;font-size:12px;min-height:22px}#u-so .so-card{border:1px solid var(--line);border-radius:8px;background:var(--panel);margin-bottom:8px;padding:6px 10px}#u-so .so-grid{display:flex;flex-wrap:wrap;gap:8px 14px;margin:6px 0}#u-so .so-f{display:flex;flex-direction:column;gap:2px;font-size:12px;margin:4px 0}#u-so .so-bar{font-size:13px}#u-so .so-b{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;margin-left:6px;border:1px solid var(--line)}#u-so .so-b.err{color:#b3261e;border-color:#b3261e}#u-so .so-b.warn{color:#8a5a00;border-color:#8a5a00}#u-so .so-b.ok{color:#1b7a3a;border-color:#1b7a3a}#u-so .so-ck{padding:4px 8px;margin:3px 0;border-radius:6px;font-size:13px}#u-so .so-ck.ok{background:#e8f5ec}#u-so .so-ck.warn{background:#fff4dd}#u-so .so-ck.err{background:#fde7e5}'; document.head.appendChild(st); }
   r.addEventListener('click',function(e){ e.stopPropagation(); var b=e.target.closest&&e.target.closest('button'); if(!b) return; if(b.getAttribute('data-ok')){ e.preventDefault(); var h=soOrt(b.getAttribute('data-ok')); if(h.o._mk) delete h.o._mk[h.k]; soSave(); soMarken(); } else if(b.getAttribute('data-sg')){ SO.sg=b.getAttribute('data-sg'); soZeichnen(); } else if(b.getAttribute('data-jahr')){ SO.jahr=+b.getAttribute('data-jahr'); soZeichnen(); } else if(b.getAttribute('data-sh')){ SO.hilfe=false; soZeichnen(); } else if(b.getAttribute('data-st')){ if(b.getAttribute('data-st')==='hilfe') SO.hilfe=!SO.hilfe; else SO.tab=b.getAttribute('data-st'); soZeichnen(); } else if(b.getAttribute('data-sa')) soAkt(b.getAttribute('data-sa'),b); });
-  r.addEventListener('change',function(e){ e.stopPropagation(); soEin(e); });
+  r.addEventListener('change',function(e){ e.stopPropagation(); var el=e.target, ent=el.hasAttribute('data-entwurf');
+    if(ent||el.hasAttribute('data-stand')){ var b='sg.'+soGi()+'.', d=new Date(); if(ent){ soSet(b+'status',el.checked?'Entwurf':'beschlossen'); soSet(b+'stand',new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)); } else soSet(b+'stand',el.value); soSave(); soZeichnen(); return; }
+    soEin(e); });
   r.addEventListener('input',function(e){ e.stopPropagation(); soEin(e); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&SO.hilfe){ SO.hilfe=false; soZeichnen(); } });
 }
