@@ -281,7 +281,7 @@ function soSchieben(lv,li,d){ var j=li+d, n=lv[li].n; if(lv[j]&&lv[j].n===n){ va
   return true; }
 // Kopfzeile fixieren: passt die Tabelle in die Breite, haftet sie beim Scrollen der Seite; sonst scrollt die Tabelle selbst
 function soPin(r){ var sc=r.querySelector('.so-pin'); if(!sc) return; var t=sc.querySelector('table'), h=t&&t.tHead; if(!h) return;
-  sc.style.overflow='visible'; sc.style.maxHeight='none'; h.style.top='0px';
+  sc.style.overflow='visible'; sc.style.maxHeight='none'; t.style.overflow='visible'; h.style.top='0px';
   if(t.offsetWidth>sc.clientWidth+1){ sc.style.overflow='auto'; sc.style.maxHeight='calc(100vh - 140px)'; return; }
   for(var e=sc.parentElement;e&&e!==document.body&&e!==document.documentElement;e=e.parentElement){ var c=getComputedStyle(e); if(/(auto|scroll)/.test(c.overflowY)){ h.style.top=(-(parseFloat(c.paddingTop)||0))+'px'; break; } } }
 function soOrdnen(g){ g.mod.forEach(function(m){ var erst={}; m.lv.forEach(function(l,i){ if(!(l.n in erst)) erst[l.n]=i; }); m.lv.sort(function(a,b){ return erst[a.n]-erst[b.n]; }); }); }
