@@ -179,10 +179,11 @@ function soZeichnen(){
   var r=document.getElementById('u-so'); if(!r||!SO.d) return; var g=soG(), gi=soGi(), h='';
   h+='<div class="chips" style="margin:0 0 8px">'+SO.d.sg.map(function(x){ return '<button class="chip" type="button" data-sg="'+x.id+'" aria-pressed="'+(x.id===SO.sg)+'">'+esc(x.name.replace(/ Dirigieren$/,''))+'</button>'; }).join('')+'</div>';
   h+='<div class="so-bar"><b>'+esc(g.name)+'</b> · '+esc(g.status)+' · '+esc(g.fassung)+' <span id="so-badge">'+soBadge(g)+'</span><button class="btn so-sm" type="button" data-sa="pdf" style="float:right;margin-left:6px">🖨 PDF</button><button class="btn so-sm" type="button" data-sa="word" style="float:right">⬇ Word</button></div>';
-  h+='<div class="chips" style="margin:8px 0 12px">'+SO_TABS.map(function(t){ return '<button class="chip" type="button" data-st="'+t[0]+'" aria-pressed="'+(SO.tab===t[0])+'">'+t[1]+'</button>'; }).join('')+'</div>';
-  h+=soLegende(g);
-  var f={plan:soPlan,jahr:soJahr,mod:soMods,pr:soPruef,norm:soNorm,bst:soBst,chk:soChk,dat:soDat,hilfe:soHilfe}[SO.tab]; h+=f(g,gi);
+  h+='<div class="chips" style="margin:8px 0 12px">'+SO_TABS.map(function(t){ return '<button class="chip" type="button" data-st="'+t[0]+'" aria-pressed="'+(t[0]==='hilfe'?!!SO.hilfe:SO.tab===t[0])+'">'+t[1]+'</button>'; }).join('')+'</div>';
+  var f={plan:soPlan,jahr:soJahr,mod:soMods,pr:soPruef,norm:soNorm,bst:soBst,chk:soChk,dat:soDat}[SO.tab]||soPlan; h+=f(g,gi)+soPanel(g);
+  var alt=document.getElementById('so-panel'), oben=alt?alt.scrollTop:0;
   r.innerHTML=h;
+  var neu=document.getElementById('so-panel'); if(neu) neu.scrollTop=oben;
 }
 /* Abkürzungsliste über allen Reitern; die Modulkürzel kommen aus den Daten des gewählten Studiengangs */
 function soLegende(g){
@@ -196,9 +197,15 @@ function soLegende(g){
   var art=[['E','Einzelunterricht'],['G','Gruppenunterricht'],['V','Vorlesung'],['S','Seminar'],['Ü','Übung'],['P','Praxis']].map(function(x){ return z(x[0],x[1]); }).join('');
   var sp=[['SWS','Semesterwochenstunden'],['Cr / ECTS','Credits (1 Cr = '+SO.d.norm.hCp+' Stunden)'],['Sem.','Semester'],['PO','Prüfungsordnung']].map(function(x){ return z(x[0],x[1]); }).join('');
   var pr=z('S','definierte Studienleistung')+z('P','Prüfung vor Kommission');
-  var zu=false; try{ zu=localStorage.getItem('so.abk.zu')==='1'; }catch(e){}
-  return '<details class="so-card" style="font-size:12px"'+(zu?'':' open')+' ontoggle="try{localStorage.setItem(\'so.abk.zu\',this.open?\'0\':\'1\')}catch(e){}"><summary><b>Abkürzungen</b></summary>'
-    +block('Module',mods)+block('Bestandteile der Modulkürzel',teile)+block('Spalte „Art“',art)+block('Spalte „Prüf.“',pr)+block('Weitere',sp)+'</details>';
+  return '<div class="so-card" style="font-size:13px;padding:12px 16px"><b>Abkürzungen</b>'
+    +block('Module',mods)+block('Bestandteile der Modulkürzel',teile)+block('Spalte „Art“',art)+block('Spalte „Prüf.“',pr)+block('Weitere',sp)+'</div>';
+}
+/* Anleitung als Fenster am rechten Rand; die Seite dahinter bleibt bedienbar */
+function soPanel(g){
+  if(!SO.hilfe) return '';
+  return '<aside id="so-panel" style="position:fixed;top:0;right:0;bottom:0;width:440px;max-width:92vw;z-index:60;overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:0 12px 16px;background:var(--panel,#fff);border-left:1px solid var(--line,#ddd);box-shadow:-8px 0 24px rgba(0,0,0,.14);text-align:left">'
+    +'<div style="position:sticky;top:0;background:var(--panel,#fff);display:flex;justify-content:space-between;align-items:center;padding:12px 0 8px"><b style="font-size:15px">Anleitung</b><button class="btn so-sm" type="button" data-sh="zu" title="Schließen (Esc)">×</button></div>'
+    +soLegende(g)+soHilfe()+'</aside>';
 }
 function soRefresh(){ var g=soG(), b=document.getElementById('so-badge'), f=document.getElementById('so-foot'); if(b) b.innerHTML=soBadge(g); if(f) f.innerHTML=soFoot(g); document.querySelectorAll('.so-msum').forEach(function(e){ var m=g.mod[+e.getAttribute('data-mi')]; if(m) e.textContent=soModCp(m); }); var j=document.getElementById('so-jfoot'); if(j){ var a=+j.getAttribute('data-a'); j.innerHTML=soJahrFoot(g,a); document.querySelectorAll('.so-jsum').forEach(function(e){ var m=g.mod[+e.getAttribute('data-mi')]; if(m) e.textContent=soJahrCp(m,a); }); } document.querySelectorAll('.so-prev').forEach(function(e){ var x=(SO.d.bausteine||[])[+e.getAttribute('data-i')]; if(x) e.textContent=soRender(x.text,g); }); }
 function soEin(e){ var el=e.target; if(!el||!el.getAttribute) return; var p=el.getAttribute('data-sp'); if(!p) return; var t=el.getAttribute('data-t'); var v=(t==='n')?soNum(el.value):el.value; if(e.type==='input'&&(el.tagName==='SELECT'||t==='n')) return; soSet(p,v); soSave(); if(e.type==='change'&&el.getAttribute('data-rd')){ var g=soG(); if(g.sem>8) g.sem=8; if(g.sem<1) g.sem=1; soSave(); soZeichnen(); } else soRefresh(); }
@@ -225,9 +232,10 @@ function soAkt(a,b){
 function soBind(r){
   if(r._so) return; r._so=1;
   if(!document.getElementById('so-css')){ var st=document.createElement('style'); st.id='so-css'; st.textContent='#u-so .so-scroll{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:8px}#u-so .so-t{border-collapse:collapse;font-size:12px;width:100%}#u-so .so-t th,#u-so .so-t td{padding:2px 3px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}#u-so .so-t th{font-size:11px;opacity:.75;font-weight:600}#u-so .so-i{font:inherit;font-size:12px;padding:2px 4px;border:1px solid var(--line);border-radius:5px;background:#fff;box-sizing:border-box}#u-so textarea.so-i{font-size:12.5px}#u-so .so-mh td{background:var(--accent-soft);text-align:left;padding:5px 6px}#u-so .so-s{font-size:12px}#u-so .okc{color:#1b7a3a;font-weight:600}#u-so .errc{color:#b3261e;font-weight:600}#u-so .so-sm{padding:0 7px;font-size:12px;min-height:22px}#u-so .so-card{border:1px solid var(--line);border-radius:8px;background:var(--panel);margin-bottom:8px;padding:6px 10px}#u-so .so-grid{display:flex;flex-wrap:wrap;gap:8px 14px;margin:6px 0}#u-so .so-f{display:flex;flex-direction:column;gap:2px;font-size:12px;margin:4px 0}#u-so .so-bar{font-size:13px}#u-so .so-b{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;margin-left:6px;border:1px solid var(--line)}#u-so .so-b.err{color:#b3261e;border-color:#b3261e}#u-so .so-b.warn{color:#8a5a00;border-color:#8a5a00}#u-so .so-b.ok{color:#1b7a3a;border-color:#1b7a3a}#u-so .so-ck{padding:4px 8px;margin:3px 0;border-radius:6px;font-size:13px}#u-so .so-ck.ok{background:#e8f5ec}#u-so .so-ck.warn{background:#fff4dd}#u-so .so-ck.err{background:#fde7e5}'; document.head.appendChild(st); }
-  r.addEventListener('click',function(e){ e.stopPropagation(); var b=e.target.closest&&e.target.closest('button'); if(!b) return; if(b.getAttribute('data-sg')){ SO.sg=b.getAttribute('data-sg'); soZeichnen(); } else if(b.getAttribute('data-jahr')){ SO.jahr=+b.getAttribute('data-jahr'); soZeichnen(); } else if(b.getAttribute('data-st')){ SO.tab=b.getAttribute('data-st'); soZeichnen(); } else if(b.getAttribute('data-sa')) soAkt(b.getAttribute('data-sa'),b); });
+  r.addEventListener('click',function(e){ e.stopPropagation(); var b=e.target.closest&&e.target.closest('button'); if(!b) return; if(b.getAttribute('data-sg')){ SO.sg=b.getAttribute('data-sg'); soZeichnen(); } else if(b.getAttribute('data-jahr')){ SO.jahr=+b.getAttribute('data-jahr'); soZeichnen(); } else if(b.getAttribute('data-sh')){ SO.hilfe=false; soZeichnen(); } else if(b.getAttribute('data-st')){ if(b.getAttribute('data-st')==='hilfe') SO.hilfe=!SO.hilfe; else SO.tab=b.getAttribute('data-st'); soZeichnen(); } else if(b.getAttribute('data-sa')) soAkt(b.getAttribute('data-sa'),b); });
   r.addEventListener('change',function(e){ e.stopPropagation(); var f=e.target; if(f&&f.getAttribute&&f.getAttribute('data-sf')==='imp'){ var fl=f.files&&f.files[0]; if(!fl) return; var rd=new FileReader(); rd.onload=function(){ try{ var d=JSON.parse(rd.result); if(!d||!d.sg||!d.norm) throw new Error('keine Studienordnungs-Daten'); SO.d=d; if(!soG()) SO.sg=d.sg[0].id; soSave(); soZeichnen(); gtoast('Daten importiert'); }catch(x){ gtoast('Import fehlgeschlagen: '+x.message); } }; rd.readAsText(fl); return; } soEin(e); });
   r.addEventListener('input',function(e){ e.stopPropagation(); soEin(e); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&SO.hilfe){ SO.hilfe=false; soZeichnen(); } });
 }
 
 /* ── gemeinsamer Speicher ── */
