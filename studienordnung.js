@@ -180,8 +180,25 @@ function soZeichnen(){
   h+='<div class="chips" style="margin:0 0 8px">'+SO.d.sg.map(function(x){ return '<button class="chip" type="button" data-sg="'+x.id+'" aria-pressed="'+(x.id===SO.sg)+'">'+esc(x.name.replace(/ Dirigieren$/,''))+'</button>'; }).join('')+'</div>';
   h+='<div class="so-bar"><b>'+esc(g.name)+'</b> · '+esc(g.status)+' · '+esc(g.fassung)+' <span id="so-badge">'+soBadge(g)+'</span><button class="btn so-sm" type="button" data-sa="pdf" style="float:right;margin-left:6px">🖨 PDF</button><button class="btn so-sm" type="button" data-sa="word" style="float:right">⬇ Word</button></div>';
   h+='<div class="chips" style="margin:8px 0 12px">'+SO_TABS.map(function(t){ return '<button class="chip" type="button" data-st="'+t[0]+'" aria-pressed="'+(SO.tab===t[0])+'">'+t[1]+'</button>'; }).join('')+'</div>';
+  h+=soLegende(g);
   var f={plan:soPlan,jahr:soJahr,mod:soMods,pr:soPruef,norm:soNorm,bst:soBst,chk:soChk,dat:soDat,hilfe:soHilfe}[SO.tab]; h+=f(g,gi);
   r.innerHTML=h;
+}
+/* Abkürzungsliste über allen Reitern; die Modulkürzel kommen aus den Daten des gewählten Studiengangs */
+function soLegende(g){
+  var alle=g.mod.concat((g.wahl&&g.wahl.mod)||[]).filter(function(m){ return m.code; });
+  var hat=function(re){ return alle.some(function(m){ return re.test(m.code); }); };
+  var z=function(k,t){ return '<div style="break-inside:avoid;padding:1px 0"><b>'+esc(k)+'</b> = '+esc(t)+'</div>'; };
+  var block=function(titel,zeilen){ return zeilen?'<div style="margin-top:8px"><div class="muted" style="font-size:11px;font-weight:600">'+titel+'</div><div style="columns:250px;column-gap:24px">'+zeilen+'</div></div>':''; };
+  var teile=[[/^K-/,'K','Kernmodul'],[/^Mth-/,'Mth','Musiktheorie'],[/^Mw-/,'Mw','Musikwissenschaft'],[/^HfE-/,'HfE','Hauptfachergänzung'],[/^Proj-/,'Proj','Projektmodul'],[/^W-/,'W','Wahlmodul'],[/-Dir/,'Dir','Dirigieren'],[/-MM$/,'MM','Master of Music']].filter(function(t){ return hat(t[0]); }).map(function(t){ return z(t[1],t[2]); }).join('');
+  if(teile) teile+=z('Zahl (z. B. K-2)','laufende Nummer des Moduls');
+  var mods=alle.map(function(m){ return z(m.code,m.titel); }).join('');
+  var art=[['E','Einzelunterricht'],['G','Gruppenunterricht'],['V','Vorlesung'],['S','Seminar'],['Ü','Übung'],['P','Praxis']].map(function(x){ return z(x[0],x[1]); }).join('');
+  var sp=[['SWS','Semesterwochenstunden'],['Cr / ECTS','Credits (1 Cr = '+SO.d.norm.hCp+' Stunden)'],['Sem.','Semester'],['PO','Prüfungsordnung']].map(function(x){ return z(x[0],x[1]); }).join('');
+  var pr=z('S','definierte Studienleistung')+z('P','Prüfung vor Kommission');
+  var zu=false; try{ zu=localStorage.getItem('so.abk.zu')==='1'; }catch(e){}
+  return '<details class="so-card" style="font-size:12px"'+(zu?'':' open')+' ontoggle="try{localStorage.setItem(\'so.abk.zu\',this.open?\'0\':\'1\')}catch(e){}"><summary><b>Abkürzungen</b></summary>'
+    +block('Module',mods)+block('Bestandteile der Modulkürzel',teile)+block('Spalte „Art“',art)+block('Spalte „Prüf.“',pr)+block('Weitere',sp)+'</details>';
 }
 function soRefresh(){ var g=soG(), b=document.getElementById('so-badge'), f=document.getElementById('so-foot'); if(b) b.innerHTML=soBadge(g); if(f) f.innerHTML=soFoot(g); document.querySelectorAll('.so-msum').forEach(function(e){ var m=g.mod[+e.getAttribute('data-mi')]; if(m) e.textContent=soModCp(m); }); var j=document.getElementById('so-jfoot'); if(j){ var a=+j.getAttribute('data-a'); j.innerHTML=soJahrFoot(g,a); document.querySelectorAll('.so-jsum').forEach(function(e){ var m=g.mod[+e.getAttribute('data-mi')]; if(m) e.textContent=soJahrCp(m,a); }); } document.querySelectorAll('.so-prev').forEach(function(e){ var x=(SO.d.bausteine||[])[+e.getAttribute('data-i')]; if(x) e.textContent=soRender(x.text,g); }); }
 function soEin(e){ var el=e.target; if(!el||!el.getAttribute) return; var p=el.getAttribute('data-sp'); if(!p) return; var t=el.getAttribute('data-t'); var v=(t==='n')?soNum(el.value):el.value; if(e.type==='input'&&(el.tagName==='SELECT'||t==='n')) return; soSet(p,v); soSave(); if(e.type==='change'&&el.getAttribute('data-rd')){ var g=soG(); if(g.sem>8) g.sem=8; if(g.sem<1) g.sem=1; soSave(); soZeichnen(); } else soRefresh(); }
