@@ -80,12 +80,19 @@ function soFoot(g){
   return '<tr><td colspan="2"><b>Summe Pflicht (SWS · Credits)</b></td>'+a+'</tr><tr><td colspan="2">Wahlbereich ('+S.wahl+' Credits) je Semester</td>'+b+'</tr><tr><td colspan="2"><b>Summe Credits je Semester</b></td>'+c+'</tr><tr><td colspan="'+(2+3*n)+'" class="so-s '+(okT?'okc':'errc')+'" style="text-align:left">Gesamt: '+S.pflicht+' Pflicht + '+S.wahl+' Wahl = '+tot+' Credits'+(g.cp!=null?' (Soll '+g.cp+')':'')+'</td></tr>';
 }
 function soPlan(g,gi){
-  var n=g.sem||8, i, h='<div class="so-scroll"><table class="so-t"><thead><tr><th rowspan="2" style="text-align:left">Module / Lehrformen</th><th rowspan="2">Art</th>';
-  for(i=1;i<=n;i++) h+='<th colspan="3">'+i+'. Sem.</th>'; h+='</tr><tr>'; for(i=1;i<=n;i++) h+='<th>SWS</th><th>Cr</th><th>Prüf.</th>'; h+='</tr></thead><tbody>';
+  var n=g.sem||8, i, q='#u-so .so-t ', css='<style>'+q+'.so-jl{border-left:1px solid #8a93a6}'+q+'.so-jr{border-right:1px solid #8a93a6}'+q+'td.so-blk{background:#eef3fb}'+q+'td.so-bo{border-top:2px solid #1f3f66}'+q+'td.so-bu{border-bottom:2px solid #1f3f66}'+q+'td.so-bl{border-left:2px solid #1f3f66}'+q+'td.so-br{border-right:2px solid #1f3f66}</style>', h=css+'<div class="so-scroll"><table class="so-t"><thead><tr><th rowspan="3" style="text-align:left">Module / Lehrformen</th><th rowspan="3">Art</th>';
+  for(i=1;i<=Math.ceil(n/2);i++) h+='<th class="so-jl so-jr" colspan="'+(3*Math.min(2,n-2*(i-1)))+'">'+i+'. Studienjahr</th>'; h+='</tr><tr>';
+  for(i=1;i<=n;i++) h+='<th colspan="3"'+(i%2?' class="so-jl"':' class="so-jr"')+'>'+i+'. Sem.</th>'; h+='</tr><tr>';
+  for(i=1;i<=n;i++) h+='<th'+(i%2?' class="so-jl"':'')+'>SWS</th><th>Cr</th><th'+(i%2?'':' class="so-jr"')+'>Prüf.</th>'; h+='</tr></thead><tbody>';
   g.mod.forEach(function(m,mi){ var b='sg.'+gi+'.mod.'+mi;
     h+='<tr class="so-mh"><td colspan="'+(2+3*n)+'">'+soInp(b+'.code',m.code,92)+' '+soInp(b+'.titel',m.titel,230)+' '+soSelH(b+'.kat',m.kat,SO_KAT)+' <span class="so-s">Plan: <b class="so-msum" data-mi="'+mi+'">'+soModCp(m)+'</b> Cr</span> <button class="btn so-sm" type="button" data-sa="addlv" data-mi="'+mi+'">+ Lehrform</button> <button class="btn so-sm" type="button" data-sa="mup" data-mi="'+mi+'" title="nach oben">↑</button><button class="btn so-sm" type="button" data-sa="mdn" data-mi="'+mi+'" title="nach unten">↓</button><button class="btn so-sm" type="button" data-sa="delmod" data-mi="'+mi+'" title="Modul löschen">×</button></td></tr>';
     m.lv.forEach(function(l,li){ var p=b+'.lv.'+li; h+='<tr><td>'+soInp(p+'.n',l.n,230)+'</td><td>'+soSelH(p+'.f',l.f,SO_FORM)+' <button class="btn so-sm" type="button" data-sa="dellv" data-mi="'+mi+'" data-li="'+li+'" title="Lehrform löschen">×</button></td>';
-      for(var s=0;s<n;s++) h+='<td>'+soInp(p+'.sws.'+s,l.sws[s],34,'n')+'</td><td>'+soInp(p+'.cp.'+s,l.cp[s],34,'n')+'</td><td>'+soSelH(p+'.pr.'+(s+1),(l.pr||{})[String(s+1)]||'',['S','P'],false,true)+'</td>'; h+='</tr>'; });
+      for(var s=0;s<n;s++){
+        // Rahmen um den Lehrblock: alle Zeilen des Moduls in einem Studienjahr, in dem es etwas enthält
+        var a=s-s%2, an=m.lv.some(function(x){ return soImJahr(x,a); }), c=an?'so-blk'+(li===0?' so-bo':'')+(li===m.lv.length-1?' so-bu':''):'';
+        var links=s%2===0?' so-jl'+(an?' so-bl':''):'', rechts=s%2===1?' so-jr'+(an?' so-br':''):'';
+        h+='<td class="'+c+links+'">'+soInp(p+'.sws.'+s,l.sws[s],34,'n')+'</td><td class="'+c+'">'+soInp(p+'.cp.'+s,l.cp[s],34,'n')+'</td><td class="'+c+rechts+'">'+soSelH(p+'.pr.'+(s+1),(l.pr||{})[String(s+1)]||'',['S','P'],false,true)+'</td>';
+      } h+='</tr>'; });
   });
   h+='</tbody><tfoot id="so-foot">'+soFoot(g)+'</tfoot></table></div><div style="margin-top:8px"><button class="btn" type="button" data-sa="addmod">+ Modul</button></div><div class="muted" style="margin-top:8px;font-size:12px">E = Einzelunterricht, G = Gruppenunterricht, V = Vorlesung, S = Seminar, Ü = Übung, P = Praxis · SWS = Semesterwochenstunden · Cr = Credits (1 Cr = '+SO.d.norm.hCp+' h) · Prüf.: S = definierte Studienleistung, P = Prüfung vor Kommission. Mehrere Lehrformen eines Moduls teilen sich die Credits: sie werden einmal bei der führenden Lehrform eingetragen (z. B. Hauptfach E), die Gruppenform bleibt ohne Credits.</div>';
   return h;
