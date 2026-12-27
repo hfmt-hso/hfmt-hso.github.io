@@ -274,7 +274,7 @@ function soHilfe(){ return '<div class="so-hilfe" style="max-width:760px;font-si
 // Gleichnamige Lehrformen eines Moduls (z. B. Hauptfach Einzel und Gruppe) stehen immer direkt untereinander
 function soOrdnen(g){ g.mod.forEach(function(m){ var erst={}; m.lv.forEach(function(l,i){ if(!(l.n in erst)) erst[l.n]=i; }); m.lv.sort(function(a,b){ return erst[a.n]-erst[b.n]; }); }); }
 // Neutraler Start (27.12.2026): Thomas' Farbmarken bis zu diesem Zeitpunkt entfallen; spätere Änderungen werden wieder markiert
-var SO_NEUTRAL=1798371360000;
+var SO_NEUTRAL=1798371600000;
 function soNeutral(o){ var n=0; if(o&&typeof o==='object'){ Object.keys(o).forEach(function(k){ if(k==='_mk'){ Object.keys(o._mk||{}).forEach(function(f){ var m=o._mk[f]; if(m&&m.w==='T'&&m.z<=SO_NEUTRAL){ delete o._mk[f]; n++; } }); } else n+=soNeutral(o[k]); }); } return n; }
 function soZeichnen(){
   var r=document.getElementById('u-so'); if(!r||!SO.d) return; var g=soG(), gi=soGi(), h='';
