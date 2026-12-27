@@ -226,7 +226,7 @@ function soLegende(g){
   if(teile) teile+=z('Zahl (z. B. K-2)','laufende Nummer des Moduls');
   var mods=alle.map(function(m){ return z(m.code,m.titel); }).join('');
   var art=[['E','Einzelunterricht'],['G','Gruppenunterricht'],['V','Vorlesung'],['S','Seminar'],['Ü','Übung'],['P','Praxis']].map(function(x){ return z(x[0],x[1]); }).join('');
-  var sp=[['SWS','Semesterwochenstunden'],['Cr / ECTS','Credits (1 Cr = '+SO.d.norm.hCp+' Stunden)'],['Sem.','Semester'],['PO','Prüfungsordnung']].map(function(x){ return z(x[0],x[1]); }).join('');
+  var sp=[['SWS','Semesterwochenstunden (1 SWS = 60 Minuten pro Woche)'],['Cr / ECTS','Credits (1 Cr = '+SO.d.norm.hCp+' Stunden)'],['Sem.','Semester'],['PO','Prüfungsordnung']].map(function(x){ return z(x[0],x[1]); }).join('');
   var pr=z('S','definierte Studienleistung')+z('P','Prüfung vor Kommission');
   return '<div class="so-card" style="font-size:13px;padding:12px 16px"><b>Abkürzungen</b>'
     +block('Module',mods)+block('Bestandteile der Modulkürzel',teile)+block('Spalte „Art“',art)+block('Spalte „Prüf.“',pr)+block('Weitere',sp)+'</div>';
